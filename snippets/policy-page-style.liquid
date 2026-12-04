@@ -92,6 +92,16 @@
   body .content-wrapper .shopify-policy__container .rte li::marker { color: #000; }
   body .content-wrapper .shopify-policy__container .rte a { color: #000; text-decoration: underline; text-underline-offset: 2px; }
 
+  /* Contact box appended to every /policies/* page */
+  body .content-wrapper .shopify-policy__container .pol-contact {
+    margin-top: 40px;
+    padding: 24px;
+    border-radius: 16px;
+    background: #f5f5fb;
+  }
+  body .content-wrapper .shopify-policy__container .pol-contact h3 { margin: 0 0 8px; }
+  body .content-wrapper .shopify-policy__container .pol-contact p { margin: 0; }
+
   @media (max-width: 749px) {
     body .content-wrapper .shopify-policy__container { padding: 24px 20px 56px; }
     body .content-wrapper .shopify-policy__container .shopify-policy__title { margin-bottom: 32px; }
@@ -133,3 +143,18 @@
     });
   })();
 </script>
+{%- if request.page_type == 'policy' -%}
+<template id="pol-contact-tpl">
+  <div class="pol-contact rte">
+    <h3>Questions? We’re here to help.</h3>
+    <p>Email us at <a href="mailto:hello@rejuvia.co">hello@rejuvia.co</a> and we’ll get back to you within 24 hours, guaranteed. You can also visit our <a href="/pages/contact">Contact page</a>.</p>
+  </div>
+</template>
+<script>
+  (function () {
+    var body = document.querySelector('.shopify-policy__body');
+    var tpl = document.getElementById('pol-contact-tpl');
+    if (body && tpl && !body.querySelector('.pol-contact')) body.appendChild(tpl.content.cloneNode(true));
+  })();
+</script>
+{%- endif -%}

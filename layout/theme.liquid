@@ -135,6 +135,7 @@
       }
     });
   </script>
+  {%- if request.page_type == 'policy' -%}{%- render 'policy-page-style' -%}{%- endif -%}
 </body>
 </html>
 {%- endcapture -%}

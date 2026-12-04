@@ -45,11 +45,11 @@
 {%- endfor -%}
 
 <style>
-  /* Thumb strip = exactly five thumbs, edge to edge under the main image
-     (same width as .pgal__main). The chevron arrows sit just outside it, at
-     the image box's left/right edges, with no circle. Thumb size is derived
-     from the strip width, so a sixth thumb is never shown cut in half. */
-  .pgal { --pgal-main-w: 93.5%; --pgal-gap: 22px; --pgal-arrow: 18px; }
+  /* Thumb row = arrow | five thumbs | arrow. The row is the image box's width
+     plus --pgal-out on each side, so the circle-less chevrons sit at the box
+     edges. Thumb size is derived from the strip width, so a sixth thumb is
+     never shown cut in half. */
+  .pgal { --pgal-main-w: 93.5%; --pgal-gap: 20px; --pgal-out: 18px; --pgal-arrow: 24px; --pgal-arrow-gap: 8px; --pgal-chev: 22px; }
 
   .pgal__main {
     /* Desktop: 93.5% of the gallery column -- the full-width square read as
@@ -78,9 +78,9 @@
   }
 
   .pgal__thumbrow {
-    display: flex; align-items: center;
-    width: calc(var(--pgal-main-w) + var(--pgal-arrow) * 2);
-    margin: 12px 0 0 calc((100% - var(--pgal-main-w)) / 2 - var(--pgal-arrow));
+    display: flex; align-items: center; gap: var(--pgal-arrow-gap);
+    width: calc(var(--pgal-main-w) + var(--pgal-out) * 2);
+    margin: 12px 0 0 calc((100% - var(--pgal-main-w)) / 2 - var(--pgal-out));
   }
 
   .pgal__arrow {
@@ -90,7 +90,7 @@
     cursor: pointer; padding: 0; transition: opacity .14s ease;
   }
   .pgal__arrow:hover { opacity: .65; }
-  .pgal__arrow svg { width: 18px; height: 18px; display: block; flex: none; }
+  .pgal__arrow svg { width: var(--pgal-chev); height: var(--pgal-chev); display: block; flex: none; }
 
   .pgal__thumbs {
     flex: 1 1 0; min-width: 0;
@@ -121,11 +121,10 @@
   .pgal__dot.is-active { background: var(--base-colour, #672666); }
 
   @media screen and (max-width: 749px) {
-    /* Main image is full width here; the arrows hang into the page's side
-       padding so the five thumbs span the full image width (~61px at 375). */
-    .pgal { --pgal-main-w: 100%; --pgal-gap: 8px; --pgal-arrow: 14px; }
+    /* Main image is full width here; the row hangs 14px into the page's side
+       padding so the arrows get room (thumbs ~56px at 375). */
+    .pgal { --pgal-main-w: 100%; --pgal-gap: 8px; --pgal-out: 14px; --pgal-arrow: 22px; --pgal-arrow-gap: 5px; --pgal-chev: 20px; }
     .pgal__main { border-radius: 14px; }
-    .pgal__arrow svg { width: 16px; height: 16px; }
     .pgal__dots { gap: 6px; margin-top: 12px; }
     .pgal__dot { width: 9px; height: 9px; }
 

@@ -1,6 +1,3 @@
-{%- comment -%} The whole page is captured and passed through rj-timing-scrub, which removes
-  specific-timing sleep claims (see that snippet). {%- endcomment -%}
-{%- capture rj_doc -%}
 <!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -82,8 +79,7 @@
     }
   </style>
 
-  {%- comment -%} BOGO / senior / persona landing pages use only vanilla-JS sections: skip jQuery + its plugins there (~70KB gz). {%- endcomment -%}
-  {%- unless template.suffix == 'bogo' or template.suffix == 'senior' or template.suffix == 'persona' -%}
+  {%- unless template.suffix == 'bogo' or template.suffix == 'senior' -%}
   <script src="{{ 'jquery.min.js' | asset_url }}" defer></script>
   <script src="{{ 'vendor.js' | asset_url }}" defer></script>
   <script src="{{ 'ProductJs.js' | asset_url }}" defer></script>
@@ -138,5 +134,3 @@
   {%- if request.page_type == 'policy' -%}{%- render 'policy-page-style' -%}{%- endif -%}
 </body>
 </html>
-{%- endcapture -%}
-{%- render 'rj-timing-scrub', doc: rj_doc -%}

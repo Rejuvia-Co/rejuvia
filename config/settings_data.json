@@ -878,7 +878,7 @@
           "swatch_tag_content": "",
           "preselected_item": 1,
           "show_trusted": true,
-          "trusted_title": "Used by  450,000+ customers",
+          "trusted_title": "Used by 500,000+ customers",
           "trusted_subtext": "to fall asleep faster and sleep the full night.",
           "trusted_image_1": "shopify://shop_images/customer_1.png",
           "trusted_image_2": "shopify://shop_images/customer_13.png",
@@ -987,8 +987,8 @@
         "settings": {
           "final_line": "Rejuvia.",
           "lead": "Rejuvia is the first-ever under-the-tongue sleep spray that works in 10–15 minutes.",
-          "body": "Gummies, pills and drink mixes all have to survive your stomach first. Two sprays under your tongue skip it — straight into your bloodstream, no waste.",
-          "body_mobile": "Gummies, pills and drink mixes all have to survive your stomach first. Two sprays under your tongue skip it.",
+          "body": "Pills, gummies and drink mixes have to get through your stomach first. A spray under your tongue skips it and goes straight into your bloodstream, with up to 75% more absorption.",
+          "body_mobile": "Pills, gummies and drink mixes have to get through your stomach first. A spray under your tongue skips it and goes straight into your bloodstream, with up to 75% more absorption.",
           "btn_text": "Shop Sleep Spray",
           "btn_url": "/products/sleep-spray",
           "guarantee_text": "90-Day Money-Back Guarantee",
@@ -1927,11 +1927,6 @@
       "855628211100114053": {
         "type": "shopify://apps/klaviyo-email-marketing-sms/blocks/klaviyo-onsite-embed/2632fe16-c075-4321-a88b-50b567f42507",
         "disabled": false,
-        "settings": {}
-      },
-      "2786716548061469553": {
-        "type": "shopify://apps/applovin/blocks/app-embed/baa0f014-62ea-462f-a8aa-a94befb1cbad",
-        "disabled": true,
         "settings": {}
       }
     }

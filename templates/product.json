@@ -110,7 +110,7 @@
         "swatch_tag_content": "",
         "preselected_item": 1,
         "show_trusted": true,
-        "trusted_title": "Used by 450,000+ customers",
+        "trusted_title": "Used by 500,000+ customers",
         "trusted_subtext": "to fall asleep faster and sleep the full night.",
         "trusted_image_1": "shopify://shop_images/customer_1.png",
         "trusted_image_2": "shopify://shop_images/customer_13.png",
@@ -202,6 +202,7 @@
       ],
       "name": "Video Testimonials",
       "settings": {
+        "product": "",
         "header": "Join 500,000 Getting Better Sleep With Rejuvia",
         "stars_label": "Backed By 90M+ Nights of Sleep",
         "stars_label_size": 18,
@@ -209,6 +210,7 @@
         "stars_label_color": "#672666",
         "stars_color": "#fab851",
         "pill_bg": "#ffffff",
+        "accent_color": "#672666",
         "bg_color": "#eaeaf7"
       }
     },
@@ -387,6 +389,7 @@
       ],
       "name": "Real Stories V2",
       "settings": {
+        "product": "",
         "trusted_count": "500,000+",
         "heading": "<p>Real Stories From People Who <em>Have Tried Everything</em></p>",
         "tp_avatar_color": "#d0ffdd",
@@ -397,9 +400,9 @@
     "key_ingredients_v2_1": {
       "type": "key-ingredients-v2",
       "settings": {
+        "product": "",
         "heading": "Key All-Natural Ingredients",
         "button_label": "View Supplement Label",
-        "button_url": "",
         "cta_text": "Try Rejuvia Risk-Free",
         "cta_subtext": "90-Day Money-Back Guarantee"
       }
@@ -408,6 +411,7 @@
       "type": "product-how-to-use",
       "name": "Product How To Use",
       "settings": {
+        "product": "",
         "background_color": "#eaeaf7",
         "heading": "How To Use Rejuvia",
         "backdrop_color": "#f7edec",
@@ -431,7 +435,8 @@
         "comp_2_image": "shopify://shop_images/REJUVIA_2.0_WEB_FINAL_GRAPHICS_6.png",
         "comp_3_image": "shopify://shop_images/REJUVIA_2.0_WEB_FINAL_GRAPHICS_8.png",
         "cta_text": "Try Rejuvia Risk-Free",
-        "cta_subtext": "90-Day Money-Back Guarantee"
+        "cta_subtext": "90-Day Money-Back Guarantee",
+        "cta_target": ""
       }
     },
     "guarantees_v2_1": {
@@ -463,6 +468,7 @@
       ],
       "name": "Guarantees V2",
       "settings": {
+        "product": "",
         "default_items": "8,500+ 5-Star Reviews | Free US Shipping Over $59 | 500,000+ Happy Customers",
         "anchor_id": "",
         "bg_color": "#f8efe4",
@@ -489,6 +495,7 @@
       "type": "product-faqs-v2",
       "name": "Product FAQs V2",
       "settings": {
+        "product": "",
         "eyebrow": "",
         "heading": "Frequently Asked Questions",
         "description": "",
@@ -512,6 +519,7 @@
     "feature_products_v2_1": {
       "type": "feature-products-v2",
       "settings": {
+        "product": "",
         "heading": "Explore More Rejuvia",
         "subheading": "<p>Shop all Rejuvia sublingual oral sprays for sleep, stress and daily wellness.</p>",
         "product_limit": 3
@@ -520,18 +528,23 @@
     "product_sticky_bar": {
       "type": "product-sticky-bar",
       "settings": {
+        "product": "",
+        "show_after": 500,
+        "lock_header_hidden": false,
+        "reveal_after_selector": "",
+        "persist_visible": false,
         "rating_text": "<b>{rating}</b> Stars | <b>8,500+</b> Reviews | <b>500,000+</b> Customers",
+        "rating_fallback": "4.6",
         "cta_text": "Save Up To {max_save}% Today",
+        "cta_fallback": "Shop Now",
         "pill_text": "2M+ Sprays Sold",
         "cta_action": "scroll",
         "scroll_target": ".product-widget-container .block-variant-selector, .product-widget-container .pss-supply, .product-widget-container",
         "text_color": "#141414",
-        "pill_bg": "#EAC78B",
+        "pill_bg": "#eac78b",
         "pill_text_color": "#2b0f2c",
         "bg_color": "#f4eef7",
-        "cta_color": "#672666",
-        "cta_fallback": "Shop Now",
-        "rating_fallback": "4.6"
+        "cta_color": "#672666"
       }
     }
   },

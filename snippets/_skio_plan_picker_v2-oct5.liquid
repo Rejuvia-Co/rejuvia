@@ -46,7 +46,7 @@
       "type": "shipping",
       "icon": "shipping",
       "name": "FREE US Shipping",
-      "original_price": {{ block.settings.shipping_original_price | json }},
+      "original_price": "$4.79",{%- comment -%} = the store's US rate for orders under $59 (Settings > Shipping). Hard-coded: the saved block setting held stale $4.95/$4.99 values. {%- endcomment -%}
       "sale_price": "FREE"
     },
   {% endif %}

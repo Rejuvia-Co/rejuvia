@@ -75,15 +75,19 @@
   /* Shopify's policy editor rewrites the "Last updated" h6 as <h6></h6><h2>Title</h2><h5><span underline>Last updated…</span></h5>:
      hide the empty h6 and show that h5 as the small grey date line. */
   body .content-wrapper .shopify-policy__container .rte > h6:empty { display: none; }
-  body .content-wrapper .shopify-policy__container .rte > h2 + h5 {
+  body .content-wrapper .shopify-policy__container .rte > p:empty { display: none; }
+  body .content-wrapper .shopify-policy__container .rte > h2 + h5,
+  body .content-wrapper .shopify-policy__container .rte > h6:empty + h5 {
     font-size: 14px;
     font-weight: 400;
     color: #707070;
     text-transform: none;
     margin: 0 0 20px;
   }
-  body .content-wrapper .shopify-policy__container .rte > h2 + h5 span { text-decoration: none !important; }
-  body .content-wrapper .shopify-policy__container .rte > h6:empty + h2 { margin-top: 0; }
+  body .content-wrapper .shopify-policy__container .rte > h2 + h5 span,
+  body .content-wrapper .shopify-policy__container .rte > h6:empty + h5 span { text-decoration: none !important; }
+  body .content-wrapper .shopify-policy__container .rte > h6:empty + h2,
+  body .content-wrapper .shopify-policy__container .rte > p:empty + * { margin-top: 0; }
   body .content-wrapper .shopify-policy__container .rte h6 {
     display: block;
     font-family: inherit;

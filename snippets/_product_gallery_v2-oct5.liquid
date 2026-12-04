@@ -45,12 +45,16 @@
 {%- endfor -%}
 
 <style>
-  .pgal { --pgal-thumb: 70px; --pgal-gap: 8px; }
+  /* Thumb strip = exactly five thumbs, edge to edge under the main image
+     (same width as .pgal__main). The chevron arrows sit just outside it, at
+     the image box's left/right edges, with no circle. Thumb size is derived
+     from the strip width, so a sixth thumb is never shown cut in half. */
+  .pgal { --pgal-main-w: 93.5%; --pgal-gap: 22px; --pgal-arrow: 18px; }
 
   .pgal__main {
     /* Desktop: 93.5% of the gallery column -- the full-width square read as
        oversized next to the buy box. Mobile stays full width below. */
-    max-width: 93.5%;
+    max-width: var(--pgal-main-w);
     margin: 0 auto;
     position: relative;
     background: #ffffff;
@@ -73,35 +77,41 @@
     text-align: center; pointer-events: none;
   }
 
-  .pgal__thumbrow { display: flex; align-items: center; justify-content: center; gap: var(--pgal-gap); margin-top: 12px; }
+  .pgal__thumbrow {
+    display: flex; align-items: center;
+    width: calc(var(--pgal-main-w) + var(--pgal-arrow) * 2);
+    margin: 12px 0 0 calc((100% - var(--pgal-main-w)) / 2 - var(--pgal-arrow));
+  }
 
   .pgal__arrow {
-    flex: none; width: 30px; height: 30px;
-    border: 1px solid #e3ddea; border-radius: 50%; background: #fff; color: var(--base-colour, #672666);
+    flex: none; width: var(--pgal-arrow); height: 44px;
+    border: 0; border-radius: 0; background: none; color: var(--base-colour, #672666);
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; padding: 0; transition: background .14s ease;
+    cursor: pointer; padding: 0; transition: opacity .14s ease;
   }
-  .pgal__arrow:hover { background: #f6eef6; }
-  .pgal__arrow svg { width: 14px; height: 14px; display: block; }
+  .pgal__arrow:hover { opacity: .65; }
+  .pgal__arrow svg { width: 18px; height: 18px; display: block; flex: none; }
 
-  /* Desktop shows every thumb; mobile keeps the five-visible cap. */
   .pgal__thumbs {
+    flex: 1 1 0; min-width: 0;
     display: flex; gap: var(--pgal-gap);
     /* No scroll-behavior: smooth. Animating the strip means a fast run of
        arrow clicks keeps restarting the animation, so the active thumb lags
        behind the main image. An instant jump reads as snappier and is what
-       the arrows need. Finger-scrolling the strip is unaffected. */
+       the arrows need. Snap keeps finger-swipes on whole thumbs. */
     overflow-x: auto;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none; -ms-overflow-style: none;
-    max-width: 100%;
   }
   .pgal__thumbs::-webkit-scrollbar { display: none; }
 
   .pgal__thumb {
-    flex: none; width: var(--pgal-thumb); height: var(--pgal-thumb);
+    flex: 0 0 calc((100% - var(--pgal-gap) * 4) / 5);
+    aspect-ratio: 1 / 1; height: auto;
     border: 1px solid #e9e4f0; border-radius: 10px; background: #f3f0f9;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden; cursor: pointer; padding: 0;
+    scroll-snap-align: start;
   }
   .pgal__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .pgal__thumb.is-active { border: 1.5px solid var(--base-colour, #672666); background: #fff; }
@@ -111,16 +121,11 @@
   .pgal__dot.is-active { background: var(--base-colour, #672666); }
 
   @media screen and (max-width: 749px) {
-    /* Touch sizing. The old row was 5 thumbs @48 + 30px arrows = 348px inside
-       343px, i.e. already overflowing, which is why the arrows were awkward
-       to hit. Four visible thumbs buys the room: 4x54 + 3 gaps + 2x40 arrows
-       + 2 gaps = 336px, so the swatches grow 48 -> 54, the arrows 30 -> 40
-       (a proper touch target) and it still fits with room to spare. */
-    .pgal { --pgal-thumb: 54px; }
-    .pgal__main { max-width: 100%; border-radius: 14px; }
-    .pgal__thumbs { max-width: min(100%, calc(var(--pgal-thumb) * 4 + var(--pgal-gap) * 3)); }
-    .pgal__arrow { width: 40px; height: 40px; }
-    .pgal__arrow svg { width: 17px; height: 17px; }
+    /* Main image is full width here; the arrows hang into the page's side
+       padding so the five thumbs span the full image width (~61px at 375). */
+    .pgal { --pgal-main-w: 100%; --pgal-gap: 8px; --pgal-arrow: 14px; }
+    .pgal__main { border-radius: 14px; }
+    .pgal__arrow svg { width: 16px; height: 16px; }
     .pgal__dots { gap: 6px; margin-top: 12px; }
     .pgal__dot { width: 9px; height: 9px; }
 
@@ -178,7 +183,7 @@
               <button type="button" class="pgal__thumb{% if t == 1 %} is-active{% endif %}" data-pgal-thumb aria-label="View image {{ t }}">
                 <img src="{{ img | image_url: width: 120, format: 'webp' }}"
                      srcset="{{ img | image_url: width: 120, format: 'webp' }} 120w, {{ img | image_url: width: 180, format: 'webp' }} 180w"
-                     sizes="56px" width="56" height="56"
+                     sizes="96px" width="96" height="96"
                      alt="" loading="lazy" decoding="async">
               </button>
             {%- endunless -%}

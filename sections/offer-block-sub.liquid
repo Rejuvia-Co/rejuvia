@@ -222,34 +222,34 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
       {%- comment -%} Every BOGO page (bogo-2, bogo-mom, anniversary, Black Friday, welcome-kit, 3am, night shift, bogo-sub, listicle, fall-asleep-faster, travel, menopause) runs on this section and differs in headline and subtitle (3am, night shift, travel and menopause also in their trusted-by line and tab leads below; fall-asleep-faster keeps the old bogosub2 trusted-by line), set here by page URL because template JSON edits don't deploy. {%- endcomment -%}
       {%- assign obs_headline = section.settings.headline -%}{%- assign obs_subtitle = section.settings.subtitle -%}
       {%- if page.handle == 'black-friday' -%}
-        {%- assign obs_headline = 'Black Friday Sale: Buy 1, Get 1 FREE' -%}
-        {%- assign obs_subtitle = 'For a limited time, claim our Black Friday BOGO free offer on Rejuvia Sleep Spray to get the best sleep of your entire life.' -%}
+        {%- assign obs_headline = 'Holiday Sale: Buy 1, Get 1 FREE' -%}
+        {%- assign obs_subtitle = 'For a limited time, claim our holiday BOGO free offer on Rejuvia Sleep Spray to get the best sleep of your entire life.' -%}
       {%- elsif page.handle == 'bogo-2' -%}
         {%- assign obs_headline = "Try America's Fastest Growing Sleep Spray - Buy 1, Get 1 FREE" -%}
-        {%- capture obs_subtitle -%}6-8 sprays under your tongue and you'll be asleep fast. Claim our Black Friday BOGO free offer on a one-time purchase with our 90-day guarantee.{%- endcapture -%}
+        {%- capture obs_subtitle -%}6-8 sprays under your tongue and you'll be asleep fast. Claim our holiday BOGO free offer on a one-time purchase with our 90-day guarantee.{%- endcapture -%}
       {%- elsif page.handle == 'bogo-mom' -%}
         {%- assign obs_headline = "Try The Sleep Spray That Solved My Mom's Sleep - Buy 1, Get 1 FREE" -%}
-        {%- capture obs_subtitle -%}6-8 sprays under your tongue and you'll be asleep fast. Claim our Black Friday BOGO free offer on a one-time purchase with our 90-day guarantee.{%- endcapture -%}
+        {%- capture obs_subtitle -%}6-8 sprays under your tongue and you'll be asleep fast. Claim our holiday BOGO free offer on a one-time purchase with our 90-day guarantee.{%- endcapture -%}
       {%- elsif page.handle == 'welcome-kit' -%}
         {%- assign obs_headline = 'Rejuvia Welcome Kit' -%}
-        {%- assign obs_subtitle = 'For a limited time, claim our Black Friday BOGO free offer on our Welcome Kit today!' -%}
+        {%- assign obs_subtitle = 'For a limited time, claim our holiday BOGO free offer on our Welcome Kit today!' -%}
       {%- elsif page.handle == 'nightshift-bogo' -%}
         {%- assign obs_headline = 'The Night Shift Discount: Buy 1, Get 1 FREE' -%}
-        {%- capture obs_subtitle -%}For everyone who works while the rest of us sleep. Get home at 7am and be asleep fast, then wake up clear for your next shift. Just $15 a bottle, with a 90-day money-back guarantee. Claim our Black Friday BOGO free offer today!{%- endcapture -%}
+        {%- capture obs_subtitle -%}For everyone who works while the rest of us sleep. Get home at 7am and be asleep fast, then wake up clear for your next shift. Just $15 a bottle, with a 90-day money-back guarantee. Claim our holiday BOGO free offer today!{%- endcapture -%}
       {%- elsif page.handle == '3am-wake-up-bogo' -%}
         {%- assign obs_headline = 'Stop Waking Up at 3AM: Buy 1, Get 1 FREE' -%}
-        {%- capture obs_subtitle -%}Wide awake at 3am doing the sleep math? 6–8 sprays under your tongue at bedtime and you're asleep fast, then sleep straight through to morning. Just $15 a bottle, about 50¢ a night, with a 90-day money-back guarantee. Claim our Black Friday BOGO free offer today!{%- endcapture -%}
+        {%- capture obs_subtitle -%}Wide awake at 3am doing the sleep math? 6–8 sprays under your tongue at bedtime and you're asleep fast, then sleep straight through to morning. Just $15 a bottle, about 50¢ a night, with a 90-day money-back guarantee. Claim our holiday BOGO free offer today!{%- endcapture -%}
       {%- elsif page.handle == 'bogo-fall-asleep-faster' -%}
         {%- assign obs_headline = 'Claim Your Buy One, Get One Free on Rejuvia Today' -%}
-        {%- assign obs_subtitle = 'Claim our Black Friday BOGO free offer today! Free sprays automatically added to your cart. One-time purchase, backed by our 90-day money-back guarantee.' -%}
+        {%- assign obs_subtitle = 'Claim our holiday BOGO free offer today! Free sprays automatically added to your cart. One-time purchase, backed by our 90-day money-back guarantee.' -%}
       {%- elsif page.handle == 'travel-bogo' -%}
         {%- capture obs_headline -%}Sleep Like You're in First Class With Rejuvia{%- endcapture -%}
-        {%- capture obs_subtitle -%}Spray it under your tongue before takeoff and drift off fast, on red-eyes, long-haul flights and in unfamiliar hotel rooms. Claim our Black Friday BOGO free offer risk-free today, as long as stock is still available.{%- endcapture -%}
+        {%- capture obs_subtitle -%}Spray it under your tongue before takeoff and drift off fast, on red-eyes, long-haul flights and in unfamiliar hotel rooms. Claim our holiday BOGO free offer risk-free today, as long as stock is still available.{%- endcapture -%}
       {%- elsif page.handle == 'menopause-bogo' -%}
         {%- capture obs_headline -%}Sleep Like You Did Before Menopause with Rejuvia{%- endcapture -%}
-        {%- capture obs_subtitle -%}Rejuvia started as a sleep spray for our founder's mom, who couldn't sleep going through menopause. 6-8 sprays under your tongue and you drift off fast. Claim our Black Friday BOGO free offer risk-free today, as long as stock is still available.{%- endcapture -%}
+        {%- capture obs_subtitle -%}Rejuvia started as a sleep spray for our founder's mom, who couldn't sleep going through menopause. 6-8 sprays under your tongue and you drift off fast. Claim our holiday BOGO free offer risk-free today, as long as stock is still available.{%- endcapture -%}
       {%- else -%}
-        {%- assign obs_subtitle = 'For a limited time, claim our Black Friday BOGO free offer on our Sleep Spray today!' -%}
+        {%- assign obs_subtitle = 'For a limited time, claim our holiday BOGO free offer on our Sleep Spray today!' -%}
       {%- endif -%}
       {%- if obs_headline != blank -%}<h2 class="obs__headline">{{ obs_headline }}</h2>{%- endif -%}
       {%- comment -%} Pre-select the middle box; page.bogo pre-selects the first box (Buy 1, Get 1 FREE). Done in code, not the settings, because Shopify reverts template JSON edits from git. {%- endcomment -%}
@@ -635,7 +635,7 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
       "type": "text",
       "id": "subtitle",
       "label": "Subtitle",
-      "default": "For a limited time, claim our Black Friday BOGO free offer on our Sleep Spray today!"
+      "default": "For a limited time, claim our holiday BOGO free offer on our Sleep Spray today!"
     },
     {
       "type": "header",

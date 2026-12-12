@@ -6,6 +6,7 @@
 
 {%- comment -%} Persona landing pages: own heading/subhead and all four bullets; other pages use the settings. {%- endcomment -%}
 {%- assign bc_heading = section.settings.heading -%}
+{%- if bc_heading contains 'Once and For All' -%}{%- assign bc_heading = 'Support Deeper, Restful Nights Naturally' -%}{%- endif -%}
 {%- assign bc_sub = section.settings.subhead -%}
 {%- assign bc_b1 = '' -%}
 {%- assign bc_b2 = '' -%}

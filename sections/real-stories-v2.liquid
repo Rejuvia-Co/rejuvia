@@ -534,7 +534,9 @@
                             <p class="rs-v2-tp-title">{{ block.settings.title }}</p>
                         </div>
                     </div>
-                    <p class="rs-v2-tp-text">{{ block.settings.text }}</p>
+                    {%- assign rs_tp_text = block.settings.text -%}
+                    {%- if rs_tp_text contains 'get me off my sleeping pills' -%}{%- assign rs_tp_text = 'This is the first product I have found that finally lets me fall asleep fast and sleep the whole night. I had struggled with my sleep for 30 years and now I wake up rested. I will be a forever customer.' -%}{%- endif -%}
+                    <p class="rs-v2-tp-text">{{ rs_tp_text }}</p>
                     <div class="rs-v2-tp-stars">
                         {% assign star_count = block.settings.stars | default: 5 %}
                         {% for i in (1..star_count) %}

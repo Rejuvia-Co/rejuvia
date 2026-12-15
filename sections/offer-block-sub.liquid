@@ -91,6 +91,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 
 
 /* ---- B1G1 header (template.suffix b1g1) ---- */
+.obs__b1-rb { gap: 8px; color: #171512; }
 .obs__tm { font-size: .38em; font-weight: 600; vertical-align: top; position: relative; top: .3em; margin-left: 1px; line-height: 0; }
 .obs__headline.obs__b1-title { font-size: 38px; --ls: -0.8px; line-height: 1.08; margin-top: 12px; }
 .obs__b1-price { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 12px 0 0; }
@@ -265,6 +266,14 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
   <div class="obs__wrap">
 
     <div class="obs__header">
+      {%- if template.suffix == 'b1g1' -%}
+      <div class="obs__reviewbar obs__b1-rb">
+        <span class="obs__stars" role="img" aria-label="5 stars">{{ obs_star }}{{ obs_star }}{{ obs_star }}{{ obs_star }}{{ obs_star }}</span>
+        <strong>4.6</strong>
+        <span class="obs__rb-sep" aria-hidden="true">|</span>
+        <span>500,000+ Happy Customers</span>
+      </div>
+      {%- else -%}
       <div class="obs__reviewbar">
         {%- if section.settings.show_stars -%}<span class="obs__stars" role="img" aria-label="5 stars">{{ obs_star }}{{ obs_star }}{{ obs_star }}{{ obs_star }}{{ obs_star }}</span>{%- endif -%}
         {%- if section.settings.rb_rating != blank -%}{%- assign rb_num = section.settings.rb_rating | split: ' ' | first -%}<span class="obs__rb-strong"><strong>{{ rb_num }}</strong> {{ section.settings.rb_rating | remove_first: rb_num | strip }}</span>{%- endif -%}
@@ -277,6 +286,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
           <span class="obs__rb-customers">{{ section.settings.rb_customers }}</span>
         {%- endif -%}
       </div>
+      {%- endif -%}
       {%- comment -%} Every BOGO page (bogo-2, bogo-mom, anniversary, Black Friday, welcome-kit, 3am, night shift, bogo-sub, listicle, fall-asleep-faster, travel, menopause) runs on this section and differs in headline and subtitle (3am, night shift, travel and menopause also in their trusted-by line and tab leads below; fall-asleep-faster keeps the old bogosub2 trusted-by line), set here by page URL because template JSON edits don't deploy. {%- endcomment -%}
       {%- assign obs_headline = section.settings.headline -%}{%- assign obs_subtitle = section.settings.subtitle -%}
       {%- if page.handle == 'black-friday' -%}

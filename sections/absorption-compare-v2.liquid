@@ -68,8 +68,8 @@
         {%- endif -%}
 
         <div class="abs-cmp-v2__footer">
-          <span class="abs-cmp-v2__stat">{{ section.settings.pill_stat | default: 'Up to 80%' }}</span>
-          <span class="abs-cmp-v2__stat-label">{{ section.settings.pill_stat_label | default: 'of ingredients lost in digestion' }}</span>
+          <span class="abs-cmp-v2__stat">{{ section.settings.pill_stat | default: '64 min' }}</span>
+          <span class="abs-cmp-v2__stat-label">{{ section.settings.pill_stat_label | default: 'average wait for pills and gummies to kick in' }}</span>
         </div>
       </div>
 
@@ -107,8 +107,8 @@
         {%- endif -%}
 
         <div class="abs-cmp-v2__footer">
-          <span class="abs-cmp-v2__stat">{{ section.settings.spray_stat | default: 'Up to 85%' }}</span>
-          <span class="abs-cmp-v2__stat-label">{{ section.settings.spray_stat_label | default: 'more bioavailability than pills and gummies' }}</span>
+          <span class="abs-cmp-v2__stat">{{ section.settings.spray_stat | default: '3x faster' }}</span>
+          <span class="abs-cmp-v2__stat-label">{{ section.settings.spray_stat_label | default: 'absorption than pills and gummies, clinically proven' }}</span>
         </div>
       </div>
 
@@ -221,13 +221,13 @@
       "type": "text",
       "id": "pill_stat",
       "label": "Footer stat",
-      "default": "Up to 80%"
+      "default": "64 min"
     },
     {
       "type": "text",
       "id": "pill_stat_label",
       "label": "Footer label",
-      "default": "of ingredients lost in digestion"
+      "default": "average wait for pills and gummies to kick in"
     },
     {
       "type": "header",
@@ -243,13 +243,13 @@
       "type": "text",
       "id": "spray_stat",
       "label": "Footer stat",
-      "default": "Up to 85%"
+      "default": "3x faster"
     },
     {
       "type": "text",
       "id": "spray_stat_label",
       "label": "Footer label",
-      "default": "more bioavailability than pills and gummies"
+      "default": "absorption than pills and gummies, clinically proven"
     }
   ],
   "blocks": [

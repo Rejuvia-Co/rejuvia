@@ -145,13 +145,22 @@
   .psb__stars svg { width: clamp(10px, 2.8vw, 15px); height: auto; }
   .psb__text { font-size: clamp(12px, 3.5vw, 16px); }
 }
+/* Slim bar (B1G1): one centered button. */
+.psb--slim .psb__inner { justify-content: center; padding-top: 12px; padding-bottom: 12px; }
+.psb--slim .psb__cta { height: 56px; min-width: 420px; }
+@media (max-width: 749px) {
+  .psb--slim .psb__inner { padding: 10px 14px max(10px, env(safe-area-inset-bottom)); }
+  .psb--slim .psb__cta { height: 50px; min-width: 0; font-size: 17px; }
+}
 </style>
 
-<div class="psb" data-psb{% if section.settings.lock_header_hidden %} data-psb-no-reveal{% endif %}
+{%- comment -%} B1G1 page: slim bar, one button, no rating line or pill (code, because template JSON edits don't deploy). {%- endcomment -%}
+{%- assign psb_slim = false -%}{%- if template.suffix == 'b1g1' -%}{%- assign psb_slim = true -%}{%- assign psb_cta_text = 'Buy 1, Get 1 FREE — $15 Each' -%}{%- endif -%}
+<div class="psb{% if psb_slim %} psb--slim{% endif %}" data-psb{% if section.settings.lock_header_hidden %} data-psb-no-reveal{% endif %}
      style="--psb-bg: {{ psb_bg }}; --psb-cta: {{ psb_cta }}; --psb-text: {{ section.settings.text_color }}; --psb-pill-bg: {{ section.settings.pill_bg }}; --psb-pill-text: {{ section.settings.pill_text_color }};">
   <div class="psb__bar">
     <div class="psb__inner">
-      {%- if section.settings.rating_text != blank -%}
+      {%- if section.settings.rating_text != blank and psb_slim == false -%}
         <div class="psb__rating">
           <span class="psb__stars" aria-hidden="true">
             {%- for i in (1..5) -%}
@@ -162,7 +171,7 @@
         </div>
       {%- endif -%}
       <button type="button" class="psb__cta" data-psb-cta>
-        {%- if section.settings.pill_text != blank -%}<span class="psb__pill">{{ section.settings.pill_text }}</span>{%- endif -%}
+        {%- if section.settings.pill_text != blank and psb_slim == false -%}<span class="psb__pill">{{ section.settings.pill_text }}</span>{%- endif -%}
         <span data-psb-cta-text>{%- if psb_cta_text contains '{max_save}' -%}{{ section.settings.cta_fallback }}{%- else -%}{{ psb_cta_text }}{%- endif -%}</span>
       </button>
     </div>

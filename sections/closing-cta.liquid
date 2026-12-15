@@ -191,10 +191,10 @@ html { scroll-behavior: smooth; }
           {%- endif -%}
 
           {%- comment -%} Reviewer — circular photo + name hardcoded (with picker override) so the testimonial is consistent and always renders live. {%- endcomment -%}
-          {%- assign rev_name = 'Susann M Thoens' -%}{%- if fc_b1 -%}{%- assign rev_name = 'Lindsey' -%}{%- endif -%}
-          {%- assign rev_since = section.settings.reviewer_since | default: 'Verified Customer' -%}
+          {%- assign rev_name = 'Susann M Thoens' -%}{%- if fc_b1 -%}{%- assign rev_name = 'Lindsey W.' -%}{%- endif -%}
+          {%- assign rev_since = section.settings.reviewer_since | default: 'Verified Customer' -%}{%- if fc_b1 -%}{%- assign rev_since = 'Verified Customer Since 2023' -%}{%- endif -%}
           <div class="fcta__reviewer">
-            {%- unless fc_b1 -%}<img class="fcta__avatar" src="{% if section.settings.reviewer_photo != blank %}{{ section.settings.reviewer_photo | image_url: width: 96 }}{% else %}{{ 'reviewer-avatar.jpg' | asset_url }}{% endif %}" width="44" height="44" alt="{{ rev_name | escape }}" loading="lazy" decoding="async">{%- endunless -%}
+            <img class="fcta__avatar" src="{% if section.settings.reviewer_photo != blank %}{{ section.settings.reviewer_photo | image_url: width: 96 }}{% else %}{{ 'reviewer-avatar.jpg' | asset_url }}{% endif %}" width="44" height="44" alt="{{ rev_name | escape }}" loading="lazy" decoding="async">
             <div class="fcta__reviewer-meta">
               <span class="fcta__reviewer-name">&ndash; {{ rev_name }}</span>
               <span class="fcta__reviewer-since">{{ rev_since }}</span>

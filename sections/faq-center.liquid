@@ -100,7 +100,8 @@
     {%- if section.settings.subheading != blank -%}<div class="fc__sub">{{ section.settings.subheading }}</div>{%- endif -%}
     <div class="fc__list">
       {%- comment -%} B1G1 page: its own 8 questions, 3 AM wake-ups first (code, because template JSON edits don't deploy). {%- endcomment -%}
-      {%- if template.suffix == 'b1g1' -%}
+      {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}
+      {%- assign fc_aud = false -%}{%- if template.suffix == 'sc-bogo-v2' -%}{%- assign fc_aud = true -%}{%- endif -%}
         <div class="fc__item{% if section.settings.open_first %} is-open{% endif %}">
           <button class="fc__q" type="button" aria-expanded="{% if section.settings.open_first %}true{% else %}false{% endif %}">
             <span>What if I fall asleep fine but wake up at 3 AM?</span>
@@ -170,7 +171,7 @@
             <svg class="fc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="fc__a">
-            <div class="fc__a-inner"><p>Each bottle contains 240 sprays, enough for approximately 30&ndash;40 nights of use at 6&ndash;8 sprays per night.</p><p>With our current Buy One, Get One FREE offer:</p><ul><li><strong>2 bottles</strong> &mdash; $30 (2-month supply)</li><li><strong>4 bottles</strong> &mdash; $60 (4-month supply)</li><li><strong>6 bottles</strong> &mdash; $90 (6-month supply)</li></ul><p>That&rsquo;s just $15 per bottle, or $0.50 per night at eight sprays per night.</p></div>
+            <div class="fc__a-inner"><p>Each bottle contains 240 sprays, enough for approximately 30&ndash;40 nights of use at 6&ndash;8 sprays per night.</p><p>With our current Buy One, Get One FREE offer{% if fc_aud %} and your extra 10% off{% endif %}:</p><ul>{% if fc_aud %}<li><strong>2 bottles</strong> &mdash; $27 (2-month supply)</li><li><strong>4 bottles</strong> &mdash; $54 (4-month supply)</li><li><strong>6 bottles</strong> &mdash; $81 (6-month supply)</li>{% else %}<li><strong>2 bottles</strong> &mdash; $30 (2-month supply)</li><li><strong>4 bottles</strong> &mdash; $60 (4-month supply)</li><li><strong>6 bottles</strong> &mdash; $90 (6-month supply)</li>{% endif %}</ul><p>{% if fc_aud %}That&rsquo;s just $13.50 per bottle, or about $0.45 per night at eight sprays per night.{% else %}That&rsquo;s just $15 per bottle, or $0.50 per night at eight sprays per night.{% endif %}</p></div>
           </div>
         </div>
       {%- else -%}

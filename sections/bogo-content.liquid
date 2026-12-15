@@ -66,7 +66,7 @@
 {%- comment -%} B1G1 page: own heading, two-line subhead, bullets and button text (code, because template JSON edits don't deploy). {%- endcomment -%}
 {%- assign bc_sub2 = '' -%}
 {%- assign bc_cta = section.settings.cta_text -%}
-{%- if template.suffix == 'b1g1' -%}
+{%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}
   {%- assign bc_heading = 'Remember When You Could Just Fall Asleep?' -%}
   {%- capture bc_sub -%}Your body is exhausted, but your brain won't shut off. And when you finally fall asleep, you're wide awake at 3 AM, counting how many hours you have left before your alarm goes off.{%- endcapture -%}
   {%- assign bc_sub2 = "That's exactly why we created Rejuvia." -%}
@@ -75,10 +75,11 @@
   {%- assign bc_b3 = 'Wake up feeling rested instead of exhausted' -%}
   {%- assign bc_b4 = '13 natural ingredients in a fast-absorbing oral spray' -%}
   {%- assign bc_cta = 'Buy 1, Get 1 FREE — $15 Each' -%}
+  {%- if template.suffix == 'sc-bogo-v2' -%}{%- assign bc_cta = 'BOGO + 10% Off — $13.50 Each' -%}{%- endif -%}
 {%- endif -%}
 
 <section
-  class="bogo-content{% if section.settings.image_side == 'right' %} bogo-content--img-right{% endif %}{% if template.suffix == 'b1g1' %} bogo-content--b1{% endif %}"
+  class="bogo-content{% if section.settings.image_side == 'right' %} bogo-content--img-right{% endif %}{% if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' %} bogo-content--b1{% endif %}"
   style="--bgc-bg: {{ section.settings.bg_color | default: '#fafafa' }}; --bgc-accent: {{ section.settings.accent_color | default: '#672666' }};">
   <div class="bogo-content__inner">
 

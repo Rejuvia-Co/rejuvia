@@ -70,7 +70,7 @@
 {%- comment -%} B1G1 page: objection-led copy (code, because template JSON edits don't deploy). {%- endcomment -%}
 {%- liquid
   assign gs_b1 = false
-  if template.suffix == 'b1g1'
+  if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2'
     assign gs_b1 = true
   endif
   assign gs_title = section.settings.title
@@ -79,6 +79,9 @@
   if gs_b1
     assign gs_title = "What If Rejuvia Doesn't Work for Me?"
     assign gs_btn = 'Try Rejuvia for $15 Per Bottle'
+    if template.suffix == 'sc-bogo-v2'
+      assign gs_btn = 'Try Rejuvia for $13.50 Per Bottle'
+    endif
     assign gs_sub = '90-Day Money-Back Guarantee · No Subscription'
   endif
 -%}

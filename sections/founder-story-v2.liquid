@@ -121,7 +121,7 @@
 {%- comment -%} B1G1 page: personal founder story (code, because template JSON edits don't deploy). Photo, signature and stats unchanged. {%- endcomment -%}
 {%- liquid
   assign fs_b1 = false
-  if template.suffix == 'b1g1'
+  if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2'
     assign fs_b1 = true
   endif
   assign fs_headline = section.settings.headline

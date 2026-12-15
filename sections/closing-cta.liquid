@@ -16,7 +16,7 @@
 {%- comment -%} B1G1 page: Lindsey's review, rating line, button, guarantee and callout (code, because template JSON edits don't deploy). {%- endcomment -%}
 {%- liquid
   assign fc_b1 = false
-  if template.suffix == 'b1g1'
+  if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2'
     assign fc_b1 = true
   endif
   assign fc_l1 = section.settings.callout_line_1
@@ -30,6 +30,10 @@
     assign fc_btn = 'Get 2 Bottles for $30'
     assign fc_guar = '90-Day Money-Back Guarantee · No Subscription'
     assign fc_customers = '500,000+'
+    if template.suffix == 'sc-bogo-v2'
+      assign fc_l3 = '+ 10% Off: $13.50 Each'
+      assign fc_btn = 'Get 2 Bottles for $27'
+    endif
   endif
 -%}
 

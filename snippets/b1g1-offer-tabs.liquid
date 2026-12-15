@@ -6,6 +6,19 @@
 {%- endcomment -%}
 {%- capture ck -%}<svg class="b1acc-ck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#f1e7f3"/><path d="M6 10.3l2.6 2.6L14 7.4" fill="none" stroke="#672666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
 
+{%- comment -%} aud (sc-bogo-v2 pages: senior / military / nurse): the live audience pages' lead line in "Why Rejuvia Works" and lead FAQ, carried over, plus the $27 / 45¢ order math. {%- endcomment -%}
+{%- assign aud_why = '' -%}{%- assign aud_faq = '' -%}
+{%- case aud -%}
+  {%- when 'senior' -%}
+    {%- assign aud_why = '<p>No pills to swallow: just 6–8 sprays under your tongue.</p>' -%}
+    {%- capture aud_faq -%}<div class="b1acc-faq__item"><p class="b1acc-faq__q">Is it really just $13.50 a bottle?</p><p>Yes. Your extra 10% senior discount comes off automatically at checkout, so Buy 1, Get 1 FREE works out to $13.50 a bottle, about 45¢ a night. It's a one-time purchase, not a subscription.</p></div>{%- endcapture -%}
+  {%- when 'military' -%}
+    {%- assign aud_why = '<p>Works the same at home, on deployment or across time zones: 6–8 sprays under your tongue, and most people fall asleep fast.</p>' -%}
+    {%- assign aud_faq = '<div class="b1acc-faq__item"><p class="b1acc-faq__q">Who gets the military discount?</p><p>Everyone who has served: active duty and veterans. Your extra 10% comes off automatically at checkout.</p></div>' -%}
+  {%- when 'nurse' -%}
+    {%- assign aud_why = '<p>Coming off a night shift? It works whenever you need to sleep, day or night, and the low 2mg dose means you wake up clear for your next shift.</p>' -%}
+    {%- capture aud_faq -%}<div class="b1acc-faq__item"><p class="b1acc-faq__q">I work nights. Can I use it during the day?</p><p>Yes. Use 6–8 sprays whenever you're ready to sleep, day or night. With just 2mg of melatonin, you wake up clear, not groggy.</p></div>{%- endcapture -%}
+{%- endcase -%}
 {%- capture t1 -%}
   <p>We know how frustrating it is to spend money on sleep products that leave you staring at the ceiling at 3 AM.</p>
   <p>That's why we're giving you <strong>90 days to try Rejuvia for yourself.</strong></p>
@@ -15,6 +28,7 @@
 {%- endcapture -%}
 
 {%- capture t2 -%}
+  {{ aud_why }}
   <p>Your body is exhausted, but your mind won't shut off. And when you finally fall asleep, you're wide awake again at 3 AM, wondering how many hours you have left before your alarm goes off.</p>
   <p class="b1acc-kicker">Sound familiar?</p>
   <p>We designed Rejuvia to help with three of the most common sleep struggles:</p>
@@ -66,6 +80,7 @@
 
 {%- capture t6 -%}
   <div class="b1acc-faq">
+    {{ aud_faq }}
     <div class="b1acc-faq__item"><p class="b1acc-faq__q">What if I've already tried everything?</p><p>Many of our customers came to us after trying melatonin, magnesium, gummies, teas and other sleep aids without getting the results they wanted. Rejuvia combines 13 ingredients with an under-the-tongue delivery system, giving you a different approach to bedtime. And your first order is backed by our 90-day money-back guarantee.</p></div>
     <div class="b1acc-faq__item"><p class="b1acc-faq__q">Is this an automatic subscription?</p><p>Absolutely not. This is a one-time purchase. No recurring charges, automatic shipments or subscriptions. You decide when to order again.</p></div>
     <div class="b1acc-faq__item"><p class="b1acc-faq__q">What if I fall asleep fine but wake up at 3 AM?</p><p>You're not alone. Waking up in the middle of the night and struggling to fall back asleep is the most common sleep struggle our customers report. Rejuvia is formulated to help you both fall asleep and stay asleep longer. Always follow the serving directions on your bottle.</p></div>
@@ -73,7 +88,7 @@
     <div class="b1acc-faq__item"><p class="b1acc-faq__q">What if I can't shut my brain off at night?</p><p>Being physically exhausted but mentally wide awake is one of the most common frustrations we hear from our customers. Rejuvia combines ingredients including passionflower, chamomile, lemon balm and valerian root to help support relaxation before bed.</p></div>
     <div class="b1acc-faq__item"><p class="b1acc-faq__q">Does Rejuvia contain sleeping medication?</p><p>No. Rejuvia is a dietary supplement made with melatonin, 5-HTP and botanical ingredients.</p></div>
     <div class="b1acc-faq__item"><p class="b1acc-faq__q">What does Rejuvia taste like?</p><p>A light, refreshing peppermint flavor with no added sugar.</p></div>
-    <div class="b1acc-faq__item"><p class="b1acc-faq__q">How long does one bottle last?</p><p>Each bottle contains 240 sprays, enough for approximately 30–40 nights of use at 6–8 sprays per night.</p><p>With our current Buy One, Get One FREE offer, that's approximately two months of nightly use for just <strong>$30, or $0.50 per night.</strong></p></div>
+    <div class="b1acc-faq__item"><p class="b1acc-faq__q">How long does one bottle last?</p><p>Each bottle contains 240 sprays, enough for approximately 30–40 nights of use at 6–8 sprays per night.</p><p>With our current Buy One, Get One FREE offer, that's approximately two months of nightly use for just <strong>{% if aud != '' %}$27 with your extra 10% off, or about $0.45 per night.{% else %}$30, or $0.50 per night.{% endif %}</strong></p></div>
   </div>
 {%- endcapture -%}
 

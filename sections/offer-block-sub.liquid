@@ -99,6 +99,9 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 .obs__b1-amt small { font-size: 17px; font-weight: 500; color: #4a4550; margin-left: 2px; }
 .obs__b1-was { font-size: 20px; color: #a9a6ae; text-decoration: line-through; line-height: 1; }
 .obs__b1-pill { --tt: uppercase; font-size: 14px; font-weight: 700; letter-spacing: .4px; color: #fff; background: #672666; border-radius: 6px; padding: 7px 10px 6px; line-height: 1; white-space: nowrap; }
+.obs__aud-deal { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 0; padding: 11px 14px; background: #f4ecf6; border: 1px dashed #b48fb8; border-radius: 10px; font-size: 15.5px; line-height: 1.4; color: #2b2730; }
+.obs__aud-deal svg { flex: none; width: 19px; height: 19px; margin-top: 1px; color: #672666; }
+.obs__aud-deal strong { color: #672666; font-weight: 700; }
 .obs__b1-tag { font-size: 19px; line-height: 1.3; font-weight: 700; color: #171512; margin: 20px 0 0; }
 .obs__b1-checks { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
 .obs__b1-checks li { display: flex; align-items: center; gap: 9px; font-size: 16.5px; line-height: 1.3; color: #2b2730; }
@@ -182,6 +185,12 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
   .obs__b1-tiers .obs__ship { font-size: 14px; }
   .obs__b1-tiers .obs__badge { font-size: 11.5px; padding: 6px 10px 3px; }
 }
+/* Narrow phones (360-389px): smaller bottle shot and supply line so "$13.50/Bottle" (sc-bogo-v2) fits without pushing the box off-screen. */
+@media (max-width: 389px) {
+  .obs__b1-tiers .obs__tier { gap: 10px; }
+  .obs__b1-tiers .obs__bundle { width: 66px; }
+  .obs__b1-tiers .obs__b1-supply { font-size: 13.5px; }
+}
 
 /* ---- CTA (purple, with arrow) ---- */
 .obs__cta-wrap { margin-top: 18px; }
@@ -245,6 +254,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
   .obs__b1-was { font-size: 18.5px; }
   .obs__b1-pill { font-size: 13.5px; padding: 6px 9px 5px; }
   .obs__b1-tag { font-size: 18px; margin-top: 16px; }
+  .obs__aud-deal { font-size: 14.5px; padding: 10px 12px; margin-top: 12px; }
   .obs__b1-checks { gap: 7px; margin-top: 9px; }
   .obs__b1-checks li { font-size: 16px; gap: 8px; }
   .obs__b1-checks svg { width: 17px; height: 17px; }
@@ -288,12 +298,45 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 
 
 
+{%- comment -%} sc-bogo-v2 template (the B1G1 design for audience discount pages): the audience comes from the page URL, military or nurse if the handle says so, otherwise senior. {%- endcomment -%}
+{%- liquid
+  assign aud = ''
+  if template.suffix == 'sc-bogo-v2'
+    assign aud = 'senior'
+    if page.handle contains 'military'
+      assign aud = 'military'
+    elsif page.handle contains 'nurse'
+      assign aud = 'nurse'
+    endif
+  endif
+-%}
+{%- liquid
+  assign obs_code = section.settings.checkout_discount_code | strip
+  assign obs_manual = section.settings.use_manual_prices
+  case aud
+    when 'senior'
+      assign obs_code = 'SENIOR10'
+      assign aud_label = 'Senior'
+      assign aud_fav = 'SENIOR FAVORITE'
+    when 'military'
+      assign obs_code = 'MILITARY10'
+      assign aud_label = 'Military'
+      assign aud_fav = 'VETERAN FAVORITE'
+    when 'nurse'
+      assign obs_code = 'NURSE10'
+      assign aud_label = 'Nurse'
+      assign aud_fav = 'NURSE FAVORITE'
+  endcase
+  if aud != ''
+    assign obs_manual = true
+  endif
+-%}
 <section class="obs obs-{{ section.id }}" id="obs-{{ section.id }}">
   <span id="offer" aria-hidden="true" style="display:block;scroll-margin-top:80px;"></span>
   <div class="obs__wrap">
 
     <div class="obs__header">
-      {%- if template.suffix == 'b1g1' -%}
+      {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}
       <div class="obs__reviewbar obs__b1-rb">
         <span class="obs__stars" role="img" aria-label="5 stars">{{ obs_star }}{{ obs_star }}{{ obs_star }}{{ obs_star }}{{ obs_star }}</span>
         <strong>4.6</strong>
@@ -346,25 +389,54 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
       {%- else -%}
         {%- assign obs_subtitle = 'For a limited time, claim our holiday BOGO free offer on our Sleep Spray today!' -%}
       {%- endif -%}
-      {%- if template.suffix == 'b1g1' -%}{%- assign obs_headline = 'Rejuvia Sleep Spray' -%}{%- endif -%}
-      {%- if template.suffix == 'b1g1' -%}<h2 class="obs__headline obs__b1-title">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray</h2>
+      {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign obs_headline = 'Rejuvia Sleep Spray' -%}{%- endif -%}
+      {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}<h2 class="obs__headline obs__b1-title">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray</h2>
       {%- elsif obs_headline != blank -%}<h2 class="obs__headline">{{ obs_headline }}</h2>{%- endif -%}
       {%- comment -%} Pre-select the middle box; page.bogo pre-selects the first box (Buy 1, Get 1 FREE). Done in code, not the settings, because Shopify reverts template JSON edits from git. {%- endcomment -%}
-      {%- assign pb_per_spray = false -%}{%- if template.suffix == 'bogo' or template.suffix == 'b1g1' -%}{%- assign pb_per_spray = true -%}{%- endif -%}
+      {%- assign pb_per_spray = false -%}{%- if template.suffix == 'bogo' or template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign pb_per_spray = true -%}{%- endif -%}
       {%- assign ob_tier_count = 0 -%}{%- for b in section.blocks -%}{%- if b.type == 'tier' -%}{%- assign ob_tier_count = ob_tier_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
       {%- assign ob_default_tier = ob_tier_count | plus: 1 | divided_by: 2 -%}
       {%- if pb_per_spray -%}{%- assign ob_default_tier = 1 -%}{%- endif -%}
-      {%- if template.suffix == 'b1g1' -%}
-        {%- comment -%} B1G1 page: tagline, sub-sentence, checkmarks, offer line and batch bar (BioRoot-style header). In code because template JSON edits don't deploy. {%- endcomment -%}
+      {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}
+        {%- comment -%} B1G1 design header: price row, tagline and checkmarks. sc-bogo-v2 shows the audience price ($13.50 with the extra 10%), a discount callout and audience checkmarks. In code because template JSON edits don't deploy. {%- endcomment -%}
         {%- capture obs_b1_check -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3"/></svg>{%- endcapture -%}
+        {%- if aud != '' -%}
+        <div class="obs__b1-price"><span class="obs__b1-amt">$13.50<small>/bottle</small></span><span class="obs__b1-was">$30</span><span class="obs__b1-pill">BOGO + 10% Off</span></div>
+        <div class="obs__aud-deal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+          <span><strong>{{ aud_label }} Discount Unlocked:</strong> Buy 1, Get 1 FREE <strong>+ an extra 10% off</strong>, applied automatically at checkout.</span>
+        </div>
+        {%- else -%}
         <div class="obs__b1-price"><span class="obs__b1-amt">$15<small>/bottle</small></span><span class="obs__b1-was">$30</span><span class="obs__b1-pill">Buy 1, Get 1 Free</span></div>
+        {%- endif -%}
         <p class="obs__b1-tag">Get a Full Night's Sleep Again</p>
         <ul class="obs__b1-checks">
+          {%- case aud -%}
+            {%- when 'senior' -%}
+          <li>{{ obs_b1_check }}<span>Quiet your racing mind at bedtime</span></li>
+          <li>{{ obs_b1_check }}<span>Fall asleep faster and stay asleep longer</span></li>
+          <li>{{ obs_b1_check }}<span>Get back to sleep after bathroom trips</span></li>
+          <li>{{ obs_b1_check }}<span>Wake up rested, not groggy</span></li>
+          <li>{{ obs_b1_check }}<span>No pills to swallow, just 6–8 sprays</span></li>
+            {%- when 'military' -%}
+          <li>{{ obs_b1_check }}<span>Quiet your racing mind at bedtime</span></li>
+          <li>{{ obs_b1_check }}<span>Fall asleep faster and stay asleep longer</span></li>
+          <li>{{ obs_b1_check }}<span>Sleep anywhere, in any time zone</span></li>
+          <li>{{ obs_b1_check }}<span>Wake up clear, not groggy</span></li>
+          <li>{{ obs_b1_check }}<span>13 natural ingredients in one easy spray</span></li>
+            {%- when 'nurse' -%}
+          <li>{{ obs_b1_check }}<span>Quiet your racing mind after a shift</span></li>
+          <li>{{ obs_b1_check }}<span>Fall asleep fast, day or night</span></li>
+          <li>{{ obs_b1_check }}<span>Stay asleep longer, even in daylight</span></li>
+          <li>{{ obs_b1_check }}<span>Wake up clear for your next shift</span></li>
+          <li>{{ obs_b1_check }}<span>13 natural ingredients in one easy spray</span></li>
+            {%- else -%}
           <li>{{ obs_b1_check }}<span>Quiet your racing mind at bedtime</span></li>
           <li>{{ obs_b1_check }}<span>Fall asleep faster and stay asleep longer</span></li>
           <li>{{ obs_b1_check }}<span>Get back to sleep after 3 AM wake-ups</span></li>
           <li>{{ obs_b1_check }}<span>Wake up feeling rested and refreshed</span></li>
           <li>{{ obs_b1_check }}<span>13 natural ingredients in one easy spray</span></li>
+          {%- endcase -%}
         </ul>
       {%- elsif obs_subtitle != blank -%}<p class="obs__subtitle">{{ obs_subtitle }}</p>{%- endif -%}
     </div>
@@ -379,7 +451,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 
 
       {%- comment -%} Tier rows — each carries its own variant + Skio selling plan {%- endcomment -%}
-      <div class="obs__tiers{% if template.suffix == 'b1g1' %} obs__b1-tiers{% endif %}" role="radiogroup" aria-label="Choose your bundle">
+      <div class="obs__tiers{% if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' %} obs__b1-tiers{% endif %}" role="radiogroup" aria-label="Choose your bundle">
         {%- assign tier_n = 0 -%}
         {%- for b in section.blocks -%}{%- if b.type == 'tier' -%}
           {%- assign tier_n = tier_n | plus: 1 -%}
@@ -402,7 +474,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
           {%- if tplan != blank and tier_variant != blank -%}{%- for al in tier_variant.selling_plan_allocations -%}{%- assign alid = al.selling_plan.id | append: '' -%}{%- if alid == tplan -%}{%- assign tplan_total = al.price | times: tqty -%}{%- assign tplan_ok = tplan -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}
 
           {%- capture tier_price -%}
-            {%- if section.settings.use_manual_prices and b.settings.price != blank -%}{{ b.settings.price }}
+            {%- if obs_manual and b.settings.price != blank -%}{{ b.settings.price }}
             {%- elsif tplan_total != blank -%}{{ tplan_total | money_without_trailing_zeros }}
             {%- elsif tier_variant != blank -%}{{ tier_variant.price | money_without_trailing_zeros }}
             {%- else -%}{{ b.settings.price }}{%- endif -%}
@@ -426,7 +498,8 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
                    data-price="{{ tier_price | strip }}"
                    data-qty="{{ b.settings.quantity | default: section.settings.add_quantity | default: 1 }}"
                    data-plan="{{ tplan_ok }}"{% if tplan != blank and tplan_ok == blank %} data-plan-missing="true"{% endif %} {% if tier_sel %}checked{% endif %}>
-            {%- if b.settings.badge != blank -%}<span class="obs__badge obs__badge--{{ b.settings.badge_style | default: 'plum' }}">{{ b.settings.badge }}</span>{%- endif -%}
+            {%- assign t_badge = b.settings.badge -%}{%- if aud != '' and t_badge == 'MOST POPULAR' -%}{%- assign t_badge = aud_fav -%}{%- endif -%}
+            {%- if t_badge != blank -%}<span class="obs__badge obs__badge--{{ b.settings.badge_style | default: 'plum' }}">{{ t_badge }}</span>{%- endif -%}
             <span class="obs__radio" aria-hidden="true"></span>
             {%- if b.settings.image != blank -%}
               <img class="obs__bundle" src="{{ b.settings.image | image_url: width: 290, format: 'webp' }}" width="290" height="320" alt="" loading="lazy" decoding="async">
@@ -440,7 +513,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
                 {%- if tc != blank -%}<span class="obs__struck">{{ tc }}</span>{%- endif -%}
                 {%- if t_save != blank -%}<span class="obs__save">{{ t_save }}</span>{%- endif -%}
               </span>
-              {%- if template.suffix == 'b1g1' -%}
+              {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}
                 {%- comment -%} B1G1: supply + per-bottle line (2 bottles a month's worth each), then free shipping on boxes 2 and 3. {%- endcomment -%}
                 {%- assign t_bottles = t_pw[1] | plus: 0 | times: 2 -%}
                 {%- if t_bottles > 0 -%}
@@ -459,7 +532,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 
       <div class="obs__cta-wrap">
         {% render 'shipping-bar', extra_class: 'ship-bar--stack' %}
-        <button type="button" class="obs__buy" data-obs-buy data-obs-discount="{{ section.settings.checkout_discount_code | strip }}">
+        <button type="button" class="obs__buy" data-obs-buy data-obs-discount="{{ obs_code }}">
           <span class="obs__spinner" aria-hidden="true"></span>
           <span class="obs__buy-label">BUY NOW</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -493,8 +566,8 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 
       {%- assign has_tabs = false -%}
       {%- for b in section.blocks -%}{%- if b.type == 'tab' and b.settings.title != blank -%}{%- assign has_tabs = true -%}{%- endif -%}{%- endfor -%}
-      {%- if template.suffix == 'b1g1' -%}
-        {% render 'b1g1-offer-tabs', chevron: obs_chevron, product: section.settings.product, open_first: section.settings.open_first_tab %}
+      {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}
+        {% render 'b1g1-offer-tabs', chevron: obs_chevron, product: section.settings.product, open_first: section.settings.open_first_tab, aud: aud %}
       {%- elsif has_tabs -%}
         <div class="obs__tabs">
           {%- assign obs_why_lead = '' -%}{%- assign obs_faq_lead = '' -%}
@@ -525,6 +598,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 
       {%- if section.settings.show_trusted -%}
         {%- assign obs_tb_sub = section.settings.trusted_subtext -%}
+        {%- case aud -%}{%- when 'senior' -%}{%- assign obs_tb_sub = 'to fall asleep faster and get right back to sleep after the 3am bathroom trip.' -%}{%- when 'military' -%}{%- assign obs_tb_sub = 'to fall asleep faster and wake up clear, not groggy.' -%}{%- when 'nurse' -%}{%- assign obs_tb_sub = 'to fall asleep faster after any shift, even when you sleep during the day.' -%}{%- endcase -%}
         {%- if page.handle == '3am-wake-up-bogo' -%}{%- assign obs_tb_sub = 'who now sleep straight through the night, without the 3am wake-ups' -%}{%- elsif page.handle == 'nightshift-bogo' -%}{%- assign obs_tb_sub = 'who now fall asleep fast, even when their bedtime is 8am' -%}{%- elsif page.handle == 'travel-bogo' -%}{%- assign obs_tb_sub = 'who use Rejuvia to beat jet lag and fall asleep in any time zone' -%}{%- elsif page.handle == 'menopause-bogo' -%}{%- assign obs_tb_sub = 'who use Rejuvia to fall asleep faster and get right back to sleep after a 3am wake-up' -%}{%- elsif page.handle == 'bogo-fall-asleep-faster' -%}{%- assign obs_tb_sub = 'who use Rejuvia to sleep through the entire night' -%}{%- endif -%}
         {% render 'trusted-by',
           title: section.settings.trusted_title,

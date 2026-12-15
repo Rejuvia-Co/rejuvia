@@ -25,8 +25,17 @@
   .bgal__dots { display: flex; gap: 5px; justify-content: center; margin-top: 10px; }
   .bgal__dot { width: 6px; height: 6px; border-radius: 50%; background: #ddd7e6; transition: background .14s ease; }
   .bgal__dot.is-active { background: #672666; }
+  @media (min-width: 901px) {
+    /* Thumbs sized to the row so exactly 8 show in full (no half-cut last thumb). */
+    .bgal__thumbs { flex: 1 1 auto; min-width: 0; }
+    .bgal__thumb { width: calc((100% - 56px) / 8); height: auto; aspect-ratio: 1 / 1; }
+  }
   @media (max-width: 900px) {
-    .bgal__thumbrow { margin-top: 6px; }
+    /* Arrows pushed out into the side padding and thumbs sized to the row, so exactly 5 thumbs show in full on any phone width. */
+    .bgal__thumbrow { gap: 4px; margin: 6px -10px 0; }
+    .bgal__arrow { width: 22px; }
+    .bgal__thumbs { flex: 1 1 auto; min-width: 0; gap: 7px; }
+    .bgal__thumb { width: calc((100% - 28px) / 5); height: auto; aspect-ratio: 1 / 1; }
   }
 </style>
 <div class="bgal" id="{{ bgal_id }}">

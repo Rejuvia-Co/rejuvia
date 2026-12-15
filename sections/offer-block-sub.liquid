@@ -104,12 +104,37 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 .obs__b1-checks li { display: flex; align-items: center; gap: 9px; font-size: 16.5px; line-height: 1.3; color: #2b2730; }
 .obs__b1-checks svg { flex: none; width: 18px; height: 18px; color: #672666 !important; }
 .obs__b1-supply { font-size: 18px; font-weight: 400; color: #4a4550; line-height: 1.3; }
-.obs__b1-why .obs__b1-why-h { font-size: 1.2em; font-weight: 800; line-height: 1.25; color: #171512; }
-.obs__b1-why .obs__b1-why-sub { font-weight: 700; color: #672666; }
-.obs__b1-why ul { margin: 0 0 0 1.1em; padding: 0; }
-.obs__b1-why li { margin: 0 0 8px; }
-.obs__b1-why .obs__b1-note { font-size: .88em; color: #7a7580; }
-.obs__b1-why .obs__b1-ing p, .obs__b1-why .obs__b1-faq p { margin-bottom: 14px; }
+/* ---- B1G1 accordion content (snippets/b1g1-offer-tabs.liquid) ---- */
+.b1acc { max-width: none; }
+.b1acc p { margin: 0 0 12px; }
+.b1acc .b1acc-kicker { font-weight: 700; color: #672666; margin: 4px 0 6px; }
+.b1acc .b1acc-closer { font-weight: 700; color: #171512; }
+.b1acc .b1acc-note { font-size: .86em; line-height: 1.5; color: #8a8590; margin-top: 4px; }
+.b1acc-ck { flex: none; width: 20px; height: 20px; margin-top: .15em; display: block; }
+.b1acc .b1acc-callout { display: flex; align-items: center; gap: 10px; background: #f7f1f8; border-radius: 10px; padding: 12px 14px; font-weight: 700; color: #171512; margin-top: 4px; }
+.b1acc .b1acc-callout .b1acc-ck { margin-top: 0; }
+.b1acc .b1acc-callout .b1acc-ck circle { fill: #672666; }
+.b1acc .b1acc-callout .b1acc-ck path { stroke: #fff; }
+.b1acc-list { list-style: none; margin: 4px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.b1acc-list li { display: flex; align-items: flex-start; gap: 10px; margin: 0; }
+.b1acc-list--terms { gap: 12px; }
+.b1acc-list--terms li strong { display: block; color: #171512; }
+.b1acc-list--grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 16px; }
+.b1acc-ing { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 14px; }
+.b1acc-ing__row { border-left: 3px solid #672666; background: #faf7fb; border-radius: 0 10px 10px 0; padding: 11px 14px; }
+.b1acc .b1acc-ing__row p { margin: 0; }
+.b1acc .b1acc-ing__name { font-weight: 800; color: #171512; margin-bottom: 2px !important; }
+.b1acc-ing__name span { display: inline-block; font-size: .78em; font-weight: 700; color: #672666; background: #f1e7f3; border-radius: 100px; padding: 2px 8px 1px; margin-left: 6px; vertical-align: 1px; }
+.b1acc-faq__item { padding: 14px 0; border-bottom: 1px solid #efebf2; }
+.b1acc-faq__item:first-child { padding-top: 2px; }
+.b1acc-faq__item:last-child { border-bottom: none; padding-bottom: 0; }
+.b1acc .b1acc-faq__item p { margin: 0 0 6px; }
+.b1acc .b1acc-faq__item p:last-child { margin-bottom: 0; }
+.b1acc .b1acc-faq__q { font-weight: 800; color: #171512; }
+@media (max-width: 900px) {
+  .b1acc-list--grid { grid-template-columns: 1fr; }
+  .b1acc-ck { width: 18px; height: 18px; }
+}
 
 /* ---- Tier boxes: the bogo-og design (Nov 2026; that page is retired). Buy 3 is plain Buy 3, Get 3 FREE, so the automatic B3G3 discount applies at checkout. ---- */
 .obs__tiers { display: flex; flex-direction: column; gap: 22px; margin-top: 18px; }

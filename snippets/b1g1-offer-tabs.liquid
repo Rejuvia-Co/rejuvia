@@ -1,74 +1,89 @@
 {%- comment -%}
   B1G1 page (/pages/b1g1) product-info accordion, rendered by offer-block-sub in place of the section's tab blocks.
   Kept in code because template JSON edits don't deploy. Same markup/classes as the block tabs so the section's accordion JS works.
+  Styles: .b1acc-* rules in sections/offer-block-sub.liquid.
   Params: chevron (svg), product (for the supplement-label button), open_first (bool)
 {%- endcomment -%}
+{%- capture ck -%}<svg class="b1acc-ck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#f1e7f3"/><path d="M6 10.3l2.6 2.6L14 7.4" fill="none" stroke="#672666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+
 {%- capture t1 -%}
-  <p>We know you've probably already spent money on sleep products that didn't work. The last thing you want is another bottle sitting unused in your nightstand.</p>
-  <p>That's why your first Rejuvia order comes with a <strong>90-day money-back guarantee.</strong></p>
-  <p>Open it. Try it. Make it part of your nightly routine. If you're not sleeping better, simply contact us within 90 days of purchase to arrange a return and refund.</p>
-  <p><strong>Even opened and used bottles are covered.</strong></p>
+  <p>We know how frustrating it is to spend money on sleep products that leave you staring at the ceiling at 3 AM.</p>
+  <p>That's why we're giving you <strong>90 days to try Rejuvia for yourself.</strong></p>
+  <p>See how quickly you fall asleep, how often you're waking up throughout the night and how you feel when your alarm goes off in the morning.</p>
+  <p>If you're not sleeping better, simply contact us within 90 days of your first purchase to arrange a return and refund.</p>
+  <p class="b1acc-callout">{{ ck }}<span>Even opened and used bottles are covered.</span></p>
 {%- endcapture -%}
+
 {%- capture t2 -%}
-  <p>If you've tried melatonin gummies before and been disappointed, you might be wondering what makes Rejuvia different.</p>
-  <p class="obs__b1-why-sub">It starts with how you take it.</p>
-  <p>Instead of swallowing a pill or chewing a gummy, you spray Rejuvia directly under your tongue, where ingredients can be absorbed through the lining of your mouth.</p>
-  <p>We combine just <strong>2mg of melatonin</strong> per full serving with <strong>12 other natural ingredients</strong> in a liquid formula designed to help you quiet your racing mind, fall asleep faster and stay asleep longer.</p>
-  <p>And because it's a spray, you have more control over your serving, one spray at a time.</p>
+  <p>Your body is exhausted, but your mind won't shut off. And when you finally fall asleep, you're wide awake again at 3 AM, wondering how many hours you have left before your alarm goes off.</p>
+  <p class="b1acc-kicker">Sound familiar?</p>
+  <p>We designed Rejuvia to help with three of the most common sleep struggles:</p>
+  <ul class="b1acc-list b1acc-list--terms">
+    <li>{{ ck }}<span><strong>Falling asleep</strong>Help quiet your racing mind and unwind before bed.</span></li>
+    <li>{{ ck }}<span><strong>Staying asleep</strong>Support a longer, more restful night's sleep.</span></li>
+    <li>{{ ck }}<span><strong>Waking up rested</strong>Help you feel like yourself again in the morning.</span></li>
+  </ul>
+  <p>Unlike traditional pills and gummies, Rejuvia sprays directly under your tongue, where ingredients can be absorbed through the lining of your mouth.</p>
+  <p class="b1acc-closer">13 natural ingredients. One simple bedtime routine.</p>
 {%- endcapture -%}
+
 {%- capture t3 -%}
-  <p>We know that when you're struggling to sleep, you don't want to wait another week for help.</p>
-  <ul>
-    <li>Ships within <strong>1 business day</strong> from our U.S. warehouses.</li>
-    <li>Typically arrives in <strong>2–3 business days.</strong></li>
-    <li><strong>FREE shipping</strong> on orders over $59.</li>
-    <li><strong>90-day money-back guarantee</strong> on your first order.</li>
+  <p>When you're struggling to sleep, the last thing you want to do is wait another week for help.</p>
+  <ul class="b1acc-list">
+    <li>{{ ck }}<span>Ships within <strong>1 business day</strong> from our U.S. warehouses.</span></li>
+    <li>{{ ck }}<span>Typically arrives in <strong>2–3 business days.</strong></span></li>
+    <li>{{ ck }}<span><strong>FREE shipping</strong> on orders over $59.</span></li>
+    <li>{{ ck }}<span><strong>90-day money-back guarantee</strong> on your first order.</span></li>
   </ul>
   <p>Every bottle of Rejuvia is proudly made in the USA.</p>
 {%- endcapture -%}
+
 {%- capture t4 -%}
-  <p>You should feel comfortable knowing exactly what you're taking before bed, especially when it's something you're adding to your nightly routine.</p>
-  <p>Every full serving of Rejuvia contains just <strong>2mg of melatonin, 5-HTP</strong> and a blend of botanical ingredients, including chamomile, valerian root and passionflower.</p>
-  <ul>
-    <li>Triple lab-tested for purity</li>
-    <li>No artificial dyes</li>
-    <li>No added sugars</li>
-    <li>No synthetic fillers</li>
-    <li>Made in the USA</li>
+  <p>We know many people come to Rejuvia because they're tired of relying on sleeping pills or waking up feeling like a zombie after taking high-dose melatonin gummies.</p>
+  <p>That's why we formulated Rejuvia with <strong>just 2mg of melatonin</strong> per full serving, alongside 12 other natural ingredients.</p>
+  <p>Our goal is to help you get a good night's sleep and still feel like yourself the next morning.</p>
+  <ul class="b1acc-list b1acc-list--grid">
+    <li>{{ ck }}<span>Triple lab-tested for purity</span></li>
+    <li>{{ ck }}<span>No prescription sleeping medication</span></li>
+    <li>{{ ck }}<span>No artificial dyes or added sugars</span></li>
+    <li>{{ ck }}<span>No synthetic fillers</span></li>
+    <li>{{ ck }}<span>Made in the USA</span></li>
   </ul>
-  <p class="obs__b1-note">If you take medication or have a medical condition, consult your healthcare professional before use.</p>
+  <p class="b1acc-note">If you take medication or have a medical condition, consult your healthcare professional before use.</p>
 {%- endcapture -%}
+
 {%- capture t5 -%}
-  <p class="obs__b1-why-h">More than just melatonin.</p>
-  <p>Most people recognize melatonin, but it's only one of the 13 ingredients in Rejuvia.</p>
-  <p>Our formula combines natural sleep ingredients in one convenient, mint-flavored oral spray.</p>
-  <div class="obs__b1-ing">
-    <p><strong>Melatonin (2mg)</strong><br>Helps support your body's natural sleep-wake cycle.</p>
-    <p><strong>5-HTP (500mcg)</strong><br>An amino acid derivative involved in your body's production of serotonin.</p>
-    <p><strong>11 Botanical Ingredients</strong><br>Valerian root, passionflower, chamomile, lemon balm, skullcap, magnolia bark, hops, cramp bark, ginkgo biloba, peppermint and feverfew.</p>
+  <p class="b1acc-kicker">Already tried melatonin without much success?</p>
+  <p>Melatonin is just one of the 13 ingredients in Rejuvia. Our formula combines a small serving of melatonin with 5-HTP and 11 botanicals traditionally used in wellness and bedtime routines.</p>
+  <div class="b1acc-ing">
+    <div class="b1acc-ing__row"><p class="b1acc-ing__name">Melatonin <span>2mg</span></p><p>Helps support your body's natural sleep-wake cycle.</p></div>
+    <div class="b1acc-ing__row"><p class="b1acc-ing__name">5-HTP <span>500mcg</span></p><p>An amino acid derivative involved in your body's natural production of serotonin.</p></div>
+    <div class="b1acc-ing__row"><p class="b1acc-ing__name">11 Natural Botanicals</p><p>Valerian root, passionflower, chamomile, lemon balm, skullcap, magnolia bark, hops, cramp bark, ginkgo biloba, peppermint and feverfew.</p></div>
   </div>
-  <p>All in one convenient spray you can keep right on your nightstand.</p>
+  <p>All in one convenient, mint-flavored spray you can keep right on your nightstand.</p>
   {% render 'supplement-label-button', product: product %}
 {%- endcapture -%}
+
 {%- capture t6 -%}
-  <div class="obs__b1-faq">
-    <p><strong>What if I've already tried everything?</strong><br>We understand the hesitation. Your first order is covered by our 90-day money-back guarantee, even if you've opened and used your bottles.</p>
-    <p><strong>Am I signing up for a subscription?</strong><br>Absolutely not. You pay once, receive your bottles and decide when you want to order again. No recurring charges or automatic shipments.</p>
-    <p><strong>What if I wake up at 3 AM?</strong><br>Rejuvia is designed to support both falling asleep and staying asleep. Follow the directions on your bottle and do not exceed the recommended serving.</p>
-    <p><strong>Will I wake up feeling groggy?</strong><br>Rejuvia contains just 2mg of melatonin per full serving and is formulated to help you wake up feeling refreshed. Individual experiences may vary.</p>
-    <p><strong>Does Rejuvia contain sleeping medication?</strong><br>No. Rejuvia is a dietary supplement made with melatonin, 5-HTP and botanical ingredients.</p>
-    <p><strong>What does Rejuvia taste like?</strong><br>A light, refreshing mint flavor with no added sugar.</p>
-    <p><strong>How long does one bottle last?</strong><br>Each bottle contains 240 sprays, enough for approximately 30–40 nights at 6–8 sprays per night.</p>
-    <p>With our current Buy One, Get One FREE offer, that's approximately two months of better sleep for just $30, or $0.50 per night.</p>
+  <div class="b1acc-faq">
+    <div class="b1acc-faq__item"><p class="b1acc-faq__q">What if I've already tried everything?</p><p>Many of our customers came to us after trying melatonin, magnesium, gummies, teas and other sleep aids without getting the results they wanted. Rejuvia combines 13 ingredients with an under-the-tongue delivery system, giving you a different approach to bedtime. And your first order is backed by our 90-day money-back guarantee.</p></div>
+    <div class="b1acc-faq__item"><p class="b1acc-faq__q">Is this an automatic subscription?</p><p>Absolutely not. This is a one-time purchase. No recurring charges, automatic shipments or subscriptions. You decide when to order again.</p></div>
+    <div class="b1acc-faq__item"><p class="b1acc-faq__q">What if I fall asleep fine but wake up at 3 AM?</p><p>You're not alone. Waking up in the middle of the night and struggling to fall back asleep is the most common sleep struggle our customers report. Rejuvia is formulated to help you both fall asleep and stay asleep longer. Always follow the serving directions on your bottle.</p></div>
+    <div class="b1acc-faq__item"><p class="b1acc-faq__q">Will I wake up feeling groggy?</p><p>We believe getting a full night's sleep should mean waking up feeling rested, too. That's why Rejuvia contains just 2mg of melatonin per full serving and is formulated with better mornings in mind. Individual experiences may vary.</p></div>
+    <div class="b1acc-faq__item"><p class="b1acc-faq__q">What if I can't shut my brain off at night?</p><p>Being physically exhausted but mentally wide awake is one of the most common frustrations we hear from our customers. Rejuvia combines ingredients including passionflower, chamomile, lemon balm and valerian root to help support relaxation before bed.</p></div>
+    <div class="b1acc-faq__item"><p class="b1acc-faq__q">Does Rejuvia contain sleeping medication?</p><p>No. Rejuvia is a dietary supplement made with melatonin, 5-HTP and botanical ingredients.</p></div>
+    <div class="b1acc-faq__item"><p class="b1acc-faq__q">What does Rejuvia taste like?</p><p>A light, refreshing peppermint flavor with no added sugar.</p></div>
+    <div class="b1acc-faq__item"><p class="b1acc-faq__q">How long does one bottle last?</p><p>Each bottle contains 240 sprays, enough for approximately 30–40 nights of use at 6–8 sprays per night.</p><p>With our current Buy One, Get One FREE offer, that's approximately two months of nightly use for just <strong>$30, or $0.50 per night.</strong></p></div>
   </div>
 {%- endcapture -%}
-{%- assign titles = '90-Day Money-Back Guarantee|Why a Spray Instead of a Gummy?|Shipping & Returns|Quality & Safety|Ingredients|Frequently Asked Questions' | split: '|' -%}
+
+{%- assign titles = '90-Day Money-Back Guarantee|Why Rejuvia Works|Shipping & Returns|Is Rejuvia Safe?|Ingredients|Frequently Asked Questions' | split: '|' -%}
 <div class="obs__tabs">
   {%- for title in titles -%}
     {%- assign tab_open = false -%}{%- if forloop.first and open_first -%}{%- assign tab_open = true -%}{%- endif -%}
     <div class="obs__tab{% if tab_open %} is-open{% endif %}">
       <button type="button" class="obs__tab-q" aria-expanded="{% if tab_open %}true{% else %}false{% endif %}"><span>{{ title }}</span>{{ chevron }}</button>
-      <div class="obs__tab-a"><div class="obs__tab-a-inner"><div class="obs__tab-body obs__b1-why">
+      <div class="obs__tab-a"><div class="obs__tab-a-inner"><div class="obs__tab-body b1acc">
         {%- case forloop.index -%}
           {%- when 1 -%}{{ t1 }}
           {%- when 2 -%}{{ t2 }}

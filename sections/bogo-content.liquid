@@ -63,6 +63,19 @@
     {%- assign bc_b3 = 'Wake up clear for your next shift with 2mg, not the 10-12mg in many gummies' -%}
     {%- assign bc_b4 = 'Non-habit-forming, made with 13 all-natural ingredients' -%}
 {%- endcase -%}
+{%- comment -%} B1G1 page: own heading, two-line subhead, bullets and button text (code, because template JSON edits don't deploy). {%- endcomment -%}
+{%- assign bc_sub2 = '' -%}
+{%- assign bc_cta = section.settings.cta_text -%}
+{%- if template.suffix == 'b1g1' -%}
+  {%- assign bc_heading = 'Remember When You Could Just Fall Asleep?' -%}
+  {%- capture bc_sub -%}Your body is exhausted, but your brain won't shut off. And when you finally fall asleep, you're wide awake at 3 AM, counting how many hours you have left before your alarm goes off.{%- endcapture -%}
+  {%- assign bc_sub2 = "That's exactly why we created Rejuvia." -%}
+  {%- capture bc_b1 -%}Help quiet your mind when you can't stop thinking{%- endcapture -%}
+  {%- assign bc_b2 = 'Fall asleep faster and stay asleep longer' -%}
+  {%- assign bc_b3 = 'Wake up feeling rested instead of exhausted' -%}
+  {%- assign bc_b4 = '13 natural ingredients in a fast-absorbing oral spray' -%}
+  {%- assign bc_cta = 'Buy 1, Get 1 FREE — $15 Each' -%}
+{%- endif -%}
 
 <section
   class="bogo-content{% if section.settings.image_side == 'right' %} bogo-content--img-right{% endif %}"
@@ -95,6 +108,9 @@
       {%- if bc_sub != blank -%}
         <p class="bogo-content__sub">{{ bc_sub }}</p>
       {%- endif -%}
+      {%- if bc_sub2 != '' -%}
+        <p class="bogo-content__sub bogo-content__sub--strong">{{ bc_sub2 }}</p>
+      {%- endif -%}
 
       {%- if section.blocks.size > 0 -%}
         <ul class="bogo-content__bullets">
@@ -117,8 +133,8 @@
       {%- endif -%}
 
       <div class="bogo-content__cta">
-        {%- if section.settings.cta_text != blank -%}
-          <a class="bogo-content__btn" href="{{ section.settings.cta_link | default: '#offer' }}" data-cta-scroll="{{ section.settings.scroll_target }}">{{ section.settings.cta_text }}</a>
+        {%- if bc_cta != blank -%}
+          <a class="bogo-content__btn" href="{{ section.settings.cta_link | default: '#offer' }}" data-cta-scroll="{{ section.settings.scroll_target }}">{{ bc_cta }}</a>
         {%- endif -%}
         {%- if section.settings.show_guarantee and section.settings.guarantee_text != blank -%}
           <span class="bogo-content__guarantee">
@@ -191,6 +207,8 @@
     text-wrap: balance;
     font-size: {{ section.settings.heading_size | default: 36 }}px;
   }
+  .bogo-content__sub:has(+ .bogo-content__sub--strong) { margin-bottom: 12px; }
+  .bogo-content__sub--strong { font-weight: 700; color: #171512 !important; }
   .bogo-content__sub {
     margin: 0 0 30px;
     max-width: 460px;
@@ -278,6 +296,7 @@
     .bogo-content__text .bogo-content__heading { display: none; }
     .bogo-content__bed { aspect-ratio: 4 / 3; }
     .bogo-content__sub { font-size: {{ section.settings.subhead_size_mobile | default: 16 }}px; margin-bottom: 24px; }
+    .bogo-content__sub:has(+ .bogo-content__sub--strong) { margin-bottom: 10px; }
     .bogo-content__bullet-text { font-size: {{ section.settings.bullet_size_mobile | default: 17 }}px; }
     .bogo-content__btn { font-size: 18px; padding: 20px 28px; }
   }

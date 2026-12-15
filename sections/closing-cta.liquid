@@ -13,6 +13,25 @@
   assign accent = section.settings.accent_color | default: '#672666'
   assign accent_hover = '#4a1b49'
 -%}
+{%- comment -%} B1G1 page: Lindsey's review, rating line, button, guarantee and callout (code, because template JSON edits don't deploy). {%- endcomment -%}
+{%- liquid
+  assign fc_b1 = false
+  if template.suffix == 'b1g1'
+    assign fc_b1 = true
+  endif
+  assign fc_l1 = section.settings.callout_line_1
+  assign fc_l2 = section.settings.callout_line_2
+  assign fc_l3 = ''
+  assign fc_btn = section.settings.button_text
+  assign fc_guar = section.settings.guarantee_text
+  assign fc_customers = section.settings.customers_value | default: '500K+'
+  if fc_b1
+    assign fc_l3 = 'Just $15 Each'
+    assign fc_btn = 'Get 2 Bottles for $30'
+    assign fc_guar = '90-Day Money-Back Guarantee · No Subscription'
+    assign fc_customers = '500,000+'
+  endif
+-%}
 
 {% style %}
 html { scroll-behavior: smooth; }
@@ -42,6 +61,7 @@ html { scroll-behavior: smooth; }
   transform: rotate(-7deg); font-family: 'Caveat', cursive; font-weight: 700;
   font-size: var(--callout-size); line-height: .95; color: {{ accent }}; white-space: nowrap;
 }
+.cta-{{ section.id }} .fcta__callout-sub { display: inline-block; margin-top: 6px; font-size: .78em; color: #171512; }
 .cta-{{ section.id }} .fcta__arrow { position: absolute; left: var(--arrow-x); top: var(--arrow-y); z-index: 3; overflow: visible; }
 
 .cta-{{ section.id }} .fcta__rating { grid-column: 2; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 18px; color: #3d3a36; }
@@ -109,7 +129,7 @@ html { scroll-behavior: smooth; }
   {%- comment -%} ===== NEW Final CTA (BOGO) design ===== {%- endcomment -%}
   {%- if section.settings.show_callout -%}
     {%- comment -%} Subset Caveat to just the callout's glyphs (a few KB instead of the full font). {%- endcomment -%}
-    {%- capture caveat_text -%}{{ section.settings.callout_line_1 }}{{ section.settings.callout_line_2 }}{%- endcapture -%}
+    {%- capture caveat_text -%}{{ fc_l1 }}{{ fc_l2 }}{{ fc_l3 }}{%- endcapture -%}
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap&text={{ caveat_text | url_encode | replace: '+', '%20' }}">
   {%- endif -%}
   {%- capture fcta_star -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c.4 0 .8.2 1 .6l2.5 5.1 5.6.8c.9.1 1.2 1.2.6 1.8l-4 3.9 1 5.6c.1.9-.8 1.5-1.6 1.1L12 18.9l-5 2.6c-.8.4-1.7-.2-1.6-1.1l1-5.6-4-3.9c-.6-.6-.3-1.7.6-1.8l5.6-.8 2.5-5.1c.2-.4.6-.6 1-.6Z" fill="#FFB547" stroke="#FFB547" stroke-width="1.2" stroke-linejoin="round"/></svg>{%- endcapture -%}
@@ -120,7 +140,7 @@ html { scroll-behavior: smooth; }
         <div class="fcta__grid">
 
           {%- comment -%} Image box with BOGO callout + arrow {%- endcomment -%}
-          <div class="fcta__media" role="img" aria-label="{{ section.settings.callout_line_1 }} {{ section.settings.callout_line_2 }}">
+          <div class="fcta__media" role="img" aria-label="{{ fc_l1 }} {{ fc_l2 }} {{ fc_l3 }}">
             {%- if section.settings.image_desktop != blank -%}
               <picture>
                 {%- assign m_img = section.settings.image_mobile | default: section.settings.image_desktop -%}
@@ -145,8 +165,8 @@ html { scroll-behavior: smooth; }
                 <path d="M66 104c10-14 4-26-6-28-9-2-12 8-4 10 10 3 14-16 6-34C55 34 36 20 12 12" stroke="{{ accent }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M12 12l17-1M12 12l6 15" stroke="{{ accent }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              {%- if section.settings.callout_line_1 != blank or section.settings.callout_line_2 != blank -%}
-                <div class="fcta__callout">{{ section.settings.callout_line_1 }}<br>{{ section.settings.callout_line_2 }}</div>
+              {%- if fc_l1 != blank or fc_l2 != blank -%}
+                <div class="fcta__callout">{{ fc_l1 }}<br>{{ fc_l2 }}{% if fc_l3 != '' %}<br><span class="fcta__callout-sub">{{ fc_l3 }}</span>{% endif %}</div>
               {%- endif -%}
             {%- endif -%}
           </div>
@@ -154,21 +174,27 @@ html { scroll-behavior: smooth; }
           {%- comment -%} Rating bar {%- endcomment -%}
           <div class="fcta__rating">
             <span class="fcta__stars">{{ fcta_star }}{{ fcta_star }}{{ fcta_star }}{{ fcta_star }}{{ fcta_star }}</span>
+            {%- unless fc_b1 -%}
             <span class="fcta__rate-item fcta__rate-item--stars"><b>{{ section.settings.stars_value | default: '4.5' }}</b> Stars</span>
             <span class="fcta__rate-sep fcta__rate-sep--stars" aria-hidden="true"></span>
+            {%- endunless -%}
             <span class="fcta__rate-item"><b>{{ section.settings.reviews_value | default: '8,500+' }}</b> Reviews</span>
             <span class="fcta__rate-sep" aria-hidden="true"></span>
-            <span class="fcta__rate-item"><b>{{ section.settings.customers_value | default: '500K+' }}</b> Customers</span>
+            <span class="fcta__rate-item"><b>{{ fc_customers }}</b> Customers</span>
           </div>
 
           {%- comment -%} Quote — hardcoded (not a setting) so it always renders live; stored setting values don't deploy/update via GitHub sync. {%- endcomment -%}
+          {%- if fc_b1 -%}
+          <div class="fcta__quote">&ldquo;This has worked for me when nothing else has. I almost can&rsquo;t believe it but I&rsquo;m sleeping through the night. And it&rsquo;s so easy....😍&rdquo;</div>
+          {%- else -%}
           <div class="fcta__quote">&ldquo;It WORKS!!! I fall asleep fast and wake up rested. I had tried everything for my sleep and Rejuvia is the ONLY product to truly work.&rdquo;</div>
+          {%- endif -%}
 
           {%- comment -%} Reviewer — circular photo + name hardcoded (with picker override) so the testimonial is consistent and always renders live. {%- endcomment -%}
-          {%- assign rev_name = 'Susann M Thoens' -%}
+          {%- assign rev_name = 'Susann M Thoens' -%}{%- if fc_b1 -%}{%- assign rev_name = 'Lindsey' -%}{%- endif -%}
           {%- assign rev_since = section.settings.reviewer_since | default: 'Verified Customer' -%}
           <div class="fcta__reviewer">
-            <img class="fcta__avatar" src="{% if section.settings.reviewer_photo != blank %}{{ section.settings.reviewer_photo | image_url: width: 96 }}{% else %}{{ 'reviewer-avatar.jpg' | asset_url }}{% endif %}" width="44" height="44" alt="{{ rev_name | escape }}" loading="lazy" decoding="async">
+            {%- unless fc_b1 -%}<img class="fcta__avatar" src="{% if section.settings.reviewer_photo != blank %}{{ section.settings.reviewer_photo | image_url: width: 96 }}{% else %}{{ 'reviewer-avatar.jpg' | asset_url }}{% endif %}" width="44" height="44" alt="{{ rev_name | escape }}" loading="lazy" decoding="async">{%- endunless -%}
             <div class="fcta__reviewer-meta">
               <span class="fcta__reviewer-name">&ndash; {{ rev_name }}</span>
               <span class="fcta__reviewer-since">{{ rev_since }}</span>
@@ -179,13 +205,13 @@ html { scroll-behavior: smooth; }
 
           {%- comment -%} CTA + guarantee {%- endcomment -%}
           <div class="fcta__cta-group">
-            {%- if section.settings.button_text != blank -%}
-              <a class="fcta__cta" href="{{ section.settings.button_link | default: '#offer' }}" data-cta-scroll="{{ section.settings.scroll_target }}">{{ section.settings.button_text }}</a>
+            {%- if fc_btn != blank -%}
+              <a class="fcta__cta" href="{{ section.settings.button_link | default: '#offer' }}" data-cta-scroll="{{ section.settings.scroll_target }}">{{ fc_btn }}</a>
             {%- endif -%}
-            {%- if section.settings.show_guarantee and section.settings.guarantee_text != blank -%}
+            {%- if section.settings.show_guarantee and fc_guar != blank -%}
               <div class="fcta__guarantee">
                 <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M2 7.5l4.5 4.5L16 2" stroke="#f5b14c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                {{ section.settings.guarantee_text }}
+                {{ fc_guar }}
               </div>
             {%- endif -%}
           </div>

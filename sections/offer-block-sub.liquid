@@ -108,6 +108,8 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 .obs__b1-why .obs__b1-why-sub { font-weight: 700; color: #672666; }
 .obs__b1-why ul { margin: 0 0 0 1.1em; padding: 0; }
 .obs__b1-why li { margin: 0 0 8px; }
+.obs__b1-why .obs__b1-note { font-size: .88em; color: #7a7580; }
+.obs__b1-why .obs__b1-ing p, .obs__b1-why .obs__b1-faq p { margin-bottom: 14px; }
 
 /* ---- Tier boxes: the bogo-og design (Nov 2026; that page is retired). Buy 3 is plain Buy 3, Get 3 FREE, so the automatic B3G3 discount applies at checkout. ---- */
 .obs__tiers { display: flex; flex-direction: column; gap: 22px; margin-top: 18px; }
@@ -271,7 +273,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
         <span class="obs__stars" role="img" aria-label="5 stars">{{ obs_star }}{{ obs_star }}{{ obs_star }}{{ obs_star }}{{ obs_star }}</span>
         <strong>4.6</strong>
         <span class="obs__rb-sep" aria-hidden="true">|</span>
-        <span>500,000+ Happy Customers</span>
+        <span><strong>500,000+</strong> Happy Customers</span>
       </div>
       {%- else -%}
       <div class="obs__reviewbar">
@@ -466,7 +468,9 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 
       {%- assign has_tabs = false -%}
       {%- for b in section.blocks -%}{%- if b.type == 'tab' and b.settings.title != blank -%}{%- assign has_tabs = true -%}{%- endif -%}{%- endfor -%}
-      {%- if has_tabs -%}
+      {%- if template.suffix == 'b1g1' -%}
+        {% render 'b1g1-offer-tabs', chevron: obs_chevron, product: section.settings.product, open_first: section.settings.open_first_tab %}
+      {%- elsif has_tabs -%}
         <div class="obs__tabs">
           {%- assign obs_why_lead = '' -%}{%- assign obs_faq_lead = '' -%}
           {%- if page.handle == 'nightshift-bogo' -%}
@@ -487,25 +491,8 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
             {%- assign tab_n = tab_n | plus: 1 -%}
             {%- assign tab_open = false -%}{%- if tab_n == 1 and section.settings.open_first_tab -%}{%- assign tab_open = true -%}{%- endif -%}
             <div class="obs__tab{% if tab_open %} is-open{% endif %}" {{ b.shopify_attributes }}>
-              {%- if template.suffix == 'b1g1' and tab_n == 1 -%}
-              {%- comment -%} B1G1: the first row (90-Day Guarantee on /pages/bogo) becomes "Why Rejuvia Will Work". {%- endcomment -%}
-              <button type="button" class="obs__tab-q" aria-expanded="{% if tab_open %}true{% else %}false{% endif %}"><span>Why Rejuvia Will Work</span>{{ obs_chevron }}</button>
-              <div class="obs__tab-a"><div class="obs__tab-a-inner"><div class="obs__tab-body obs__b1-why">
-                <p class="obs__b1-why-h">Tried Everything for Sleep? Try a Different Way of Taking It.</p>
-                <p>Most sleep supplements come in a pill or gummy that you swallow and digest.</p>
-                <p class="obs__b1-why-sub">Rejuvia works differently.</p>
-                <p>Simply spray it under your tongue before bed. Its liquid formula is designed for absorption through the lining of your mouth, giving you a different way to take your sleep supplements.</p>
-                <ul>
-                  <li><strong>Fast-acting delivery</strong> — Designed for use just 10–15 minutes before bed.</li>
-                  <li><strong>A lower dose of melatonin</strong> — Just 2mg, alongside 12 other ingredients.</li>
-                  <li><strong>You're in control</strong> — Adjust your serving one spray at a time.</li>
-                  <li><strong>Better mornings</strong> — Formulated to help you wake up feeling refreshed.</li>
-                </ul>
-              </div></div></div>
-              {%- else -%}
               <button type="button" class="obs__tab-q" aria-expanded="{% if tab_open %}true{% else %}false{% endif %}"><span>{{ b.settings.title }}</span>{{ obs_chevron }}</button>
               <div class="obs__tab-a"><div class="obs__tab-a-inner"><div class="obs__tab-body">{%- assign tab_t = b.settings.title | downcase -%}{%- if tab_t contains 'why rejuvia works' -%}{{ obs_why_lead }}{%- elsif tab_t contains 'frequently asked' -%}{{ obs_faq_lead }}{%- endif -%}{{ b.settings.content }}{%- if tab_t contains 'ingredient' -%}{% render 'supplement-label-button', product: section.settings.product %}{%- endif -%}</div></div></div>
-              {%- endif -%}
             </div>
           {%- endif -%}{%- endfor -%}
         </div>

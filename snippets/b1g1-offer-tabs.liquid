@@ -1,0 +1,83 @@
+{%- comment -%}
+  B1G1 page (/pages/b1g1) product-info accordion, rendered by offer-block-sub in place of the section's tab blocks.
+  Kept in code because template JSON edits don't deploy. Same markup/classes as the block tabs so the section's accordion JS works.
+  Params: chevron (svg), product (for the supplement-label button), open_first (bool)
+{%- endcomment -%}
+{%- capture t1 -%}
+  <p>We know you've probably already spent money on sleep products that didn't work. The last thing you want is another bottle sitting unused in your nightstand.</p>
+  <p>That's why your first Rejuvia order comes with a <strong>90-day money-back guarantee.</strong></p>
+  <p>Open it. Try it. Make it part of your nightly routine. If you're not sleeping better, simply contact us within 90 days of purchase to arrange a return and refund.</p>
+  <p><strong>Even opened and used bottles are covered.</strong></p>
+{%- endcapture -%}
+{%- capture t2 -%}
+  <p>If you've tried melatonin gummies before and been disappointed, you might be wondering what makes Rejuvia different.</p>
+  <p class="obs__b1-why-sub">It starts with how you take it.</p>
+  <p>Instead of swallowing a pill or chewing a gummy, you spray Rejuvia directly under your tongue, where ingredients can be absorbed through the lining of your mouth.</p>
+  <p>We combine just <strong>2mg of melatonin</strong> per full serving with <strong>12 other natural ingredients</strong> in a liquid formula designed to help you quiet your racing mind, fall asleep faster and stay asleep longer.</p>
+  <p>And because it's a spray, you have more control over your serving, one spray at a time.</p>
+{%- endcapture -%}
+{%- capture t3 -%}
+  <p>We know that when you're struggling to sleep, you don't want to wait another week for help.</p>
+  <ul>
+    <li>Ships within <strong>1 business day</strong> from our U.S. warehouses.</li>
+    <li>Typically arrives in <strong>2–3 business days.</strong></li>
+    <li><strong>FREE shipping</strong> on orders over $59.</li>
+    <li><strong>90-day money-back guarantee</strong> on your first order.</li>
+  </ul>
+  <p>Every bottle of Rejuvia is proudly made in the USA.</p>
+{%- endcapture -%}
+{%- capture t4 -%}
+  <p>You should feel comfortable knowing exactly what you're taking before bed, especially when it's something you're adding to your nightly routine.</p>
+  <p>Every full serving of Rejuvia contains just <strong>2mg of melatonin, 5-HTP</strong> and a blend of botanical ingredients, including chamomile, valerian root and passionflower.</p>
+  <ul>
+    <li>Triple lab-tested for purity</li>
+    <li>No artificial dyes</li>
+    <li>No added sugars</li>
+    <li>No synthetic fillers</li>
+    <li>Made in the USA</li>
+  </ul>
+  <p class="obs__b1-note">If you take medication or have a medical condition, consult your healthcare professional before use.</p>
+{%- endcapture -%}
+{%- capture t5 -%}
+  <p class="obs__b1-why-h">More than just melatonin.</p>
+  <p>Most people recognize melatonin, but it's only one of the 13 ingredients in Rejuvia.</p>
+  <p>Our formula combines natural sleep ingredients in one convenient, mint-flavored oral spray.</p>
+  <div class="obs__b1-ing">
+    <p><strong>Melatonin (2mg)</strong><br>Helps support your body's natural sleep-wake cycle.</p>
+    <p><strong>5-HTP (500mcg)</strong><br>An amino acid derivative involved in your body's production of serotonin.</p>
+    <p><strong>11 Botanical Ingredients</strong><br>Valerian root, passionflower, chamomile, lemon balm, skullcap, magnolia bark, hops, cramp bark, ginkgo biloba, peppermint and feverfew.</p>
+  </div>
+  <p>All in one convenient spray you can keep right on your nightstand.</p>
+  {% render 'supplement-label-button', product: product %}
+{%- endcapture -%}
+{%- capture t6 -%}
+  <div class="obs__b1-faq">
+    <p><strong>What if I've already tried everything?</strong><br>We understand the hesitation. Your first order is covered by our 90-day money-back guarantee, even if you've opened and used your bottles.</p>
+    <p><strong>Am I signing up for a subscription?</strong><br>Absolutely not. You pay once, receive your bottles and decide when you want to order again. No recurring charges or automatic shipments.</p>
+    <p><strong>What if I wake up at 3 AM?</strong><br>Rejuvia is designed to support both falling asleep and staying asleep. Follow the directions on your bottle and do not exceed the recommended serving.</p>
+    <p><strong>Will I wake up feeling groggy?</strong><br>Rejuvia contains just 2mg of melatonin per full serving and is formulated to help you wake up feeling refreshed. Individual experiences may vary.</p>
+    <p><strong>Does Rejuvia contain sleeping medication?</strong><br>No. Rejuvia is a dietary supplement made with melatonin, 5-HTP and botanical ingredients.</p>
+    <p><strong>What does Rejuvia taste like?</strong><br>A light, refreshing mint flavor with no added sugar.</p>
+    <p><strong>How long does one bottle last?</strong><br>Each bottle contains 240 sprays, enough for approximately 30–40 nights at 6–8 sprays per night.</p>
+    <p>With our current Buy One, Get One FREE offer, that's approximately two months of better sleep for just $30, or $0.50 per night.</p>
+  </div>
+{%- endcapture -%}
+{%- assign titles = '90-Day Money-Back Guarantee|Why a Spray Instead of a Gummy?|Shipping & Returns|Quality & Safety|Ingredients|Frequently Asked Questions' | split: '|' -%}
+<div class="obs__tabs">
+  {%- for title in titles -%}
+    {%- assign tab_open = false -%}{%- if forloop.first and open_first -%}{%- assign tab_open = true -%}{%- endif -%}
+    <div class="obs__tab{% if tab_open %} is-open{% endif %}">
+      <button type="button" class="obs__tab-q" aria-expanded="{% if tab_open %}true{% else %}false{% endif %}"><span>{{ title }}</span>{{ chevron }}</button>
+      <div class="obs__tab-a"><div class="obs__tab-a-inner"><div class="obs__tab-body obs__b1-why">
+        {%- case forloop.index -%}
+          {%- when 1 -%}{{ t1 }}
+          {%- when 2 -%}{{ t2 }}
+          {%- when 3 -%}{{ t3 }}
+          {%- when 4 -%}{{ t4 }}
+          {%- when 5 -%}{{ t5 }}
+          {%- when 6 -%}{{ t6 }}
+        {%- endcase -%}
+      </div></div></div>
+    </div>
+  {%- endfor -%}
+</div>

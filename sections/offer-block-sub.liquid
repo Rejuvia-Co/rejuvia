@@ -53,11 +53,9 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
 .obs__gallery { grid-area: gallery; min-width: 0; align-self: stretch; }
 .obs__buybox { grid-area: buybox; min-width: 0; }
 .obs__left-inner { position: sticky; top: {{ section.settings.sticky_offset | default: 16 }}px; display: flex; flex-direction: column; gap: 16px; }
-{%- if template.suffix == 'b1g1' -%}
-/* B1G1: the site header slides away on scroll-down, so the sticky gallery moves up to 16px then, and back under the header when it returns. */
+/* The site header slides away on scroll-down, so the sticky gallery moves up to 16px then, and back under the header when it returns. */
 .obs-{{ section.id }} .obs__left-inner { transition: top .3s ease; }
 body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; }
-{%- endif -%}
 
 /* ---- Gallery (customizer images) ---- */
 .obs__main { position: relative; background: {{ section.settings.gallery_bg | default: '#F8EFE4' }}; border-radius: 16px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }

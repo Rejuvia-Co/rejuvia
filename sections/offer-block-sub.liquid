@@ -333,13 +333,13 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
         {%- comment -%} B1G1 page: tagline, sub-sentence, checkmarks, offer line and batch bar (BioRoot-style header). In code because template JSON edits don't deploy. {%- endcomment -%}
         {%- capture obs_b1_check -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3"/></svg>{%- endcapture -%}
         <div class="obs__b1-price"><span class="obs__b1-amt">$15<small>/bottle</small></span><span class="obs__b1-was">$30</span><span class="obs__b1-pill">Buy 1, Get 1 Free</span></div>
-        <p class="obs__b1-tag">Fall Asleep Faster. Stay Asleep Longer. Wake Up Refreshed.</p>
+        <p class="obs__b1-tag">Get a Full Night's Sleep Again</p>
         <ul class="obs__b1-checks">
-          <li>{{ obs_b1_check }}<span>Quiets your racing mind at bedtime</span></li>
-          <li>{{ obs_b1_check }}<span>No morning grogginess</span></li>
-          <li>{{ obs_b1_check }}<span>3x faster absorption under the tongue</span></li>
-          <li>{{ obs_b1_check }}<span>100% all-natural for real, safe results</span></li>
-          <li>{{ obs_b1_check }}<span>Non-habit-forming and safe</span></li>
+          <li>{{ obs_b1_check }}<span>Quiet your racing mind at bedtime</span></li>
+          <li>{{ obs_b1_check }}<span>Fall asleep faster and stay asleep longer</span></li>
+          <li>{{ obs_b1_check }}<span>Get back to sleep after 3 AM wake-ups</span></li>
+          <li>{{ obs_b1_check }}<span>Wake up feeling rested and refreshed</span></li>
+          <li>{{ obs_b1_check }}<span>13 natural ingredients in one easy spray</span></li>
         </ul>
       {%- elsif obs_subtitle != blank -%}<p class="obs__subtitle">{{ obs_subtitle }}</p>{%- endif -%}
     </div>

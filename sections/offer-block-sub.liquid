@@ -87,6 +87,28 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
 .obs__subtitle { font-size: 22px; line-height: 1.35; color: #4a4550; margin: 12px 0 0; }
 
 
+/* ---- B1G1 header (template.suffix b1g1) ---- */
+.obs__b1-tag { font-size: 22px; line-height: 1.3; font-weight: 700; color: #171512; margin: 14px 0 0; }
+.obs__b1-sub { font-size: 19px; margin-top: 10px; }
+.obs__b1-checks { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.obs__b1-checks li { display: flex; align-items: center; gap: 10px; font-size: 19px; line-height: 1.3; color: #171512; }
+.obs__b1-checks svg { flex: none; width: 21px; height: 21px; color: #672666; }
+.obs__b1-offer { margin: 18px 0 0; font-size: 20px; line-height: 1.3; color: #171512; }
+.obs__b1-offer strong { --tt: uppercase; color: #672666; font-weight: 800; }
+.obs__b1-batch { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 10px 16px; background: #fdf0f1; border-radius: 6px; }
+.obs__b1-month { font-size: 18px; color: #c0182c; white-space: nowrap; }
+.obs__b1-sold { font-size: 17px; font-weight: 600; color: #fff; background: #c0182c; padding: 6px 12px 5px; border-radius: 3px; white-space: nowrap; }
+.obs__b1-bar { flex: 1; min-width: 50px; height: 10px; border-radius: 10px; background: #f3c4ca; overflow: hidden; }
+.obs__b1-bar i { display: block; width: 83%; height: 100%; background: #c0182c; border-radius: 10px; }
+.obs__b1-low { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.obs__b1-low::before, .obs__b1-low::after { content: ''; flex: 1; height: 2px; background: #d9d3e0; }
+.obs__b1-low span { --tt: uppercase; font-size: 17px; font-weight: 800; color: #171512; letter-spacing: .3px; white-space: nowrap; }
+.obs__b1-supply { font-size: 18px; font-weight: 400; color: #4a4550; }
+.obs__b1-why .obs__b1-why-h { font-size: 1.2em; font-weight: 800; line-height: 1.25; color: #171512; }
+.obs__b1-why .obs__b1-why-sub { font-weight: 700; color: #672666; }
+.obs__b1-why ul { margin: 0 0 0 1.1em; padding: 0; }
+.obs__b1-why li { margin: 0 0 8px; }
+
 /* ---- Tier boxes: the bogo-og design (Nov 2026; that page is retired). Buy 3 is plain Buy 3, Get 3 FREE, so the automatic B3G3 discount applies at checkout. ---- */
 .obs__tiers { display: flex; flex-direction: column; gap: 22px; margin-top: 18px; }
 .obs__tier { position: relative; display: flex; align-items: center; gap: 28px; background: #fff; border: 1.5px solid #dcdce2; border-radius: 13px; padding: 28px 30px; cursor: pointer; transition: background .15s ease, border-color .15s ease; box-sizing: border-box; }
@@ -163,6 +185,16 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
   /* 30px on mobile with half the old tracking (was 29px at -1.1px, which read cramped). Fixed in code: template JSON edits don't deploy. */
   .obs__headline { font-size: 33px; line-height: 1.08; --ls: -0.55px; text-align: left; margin-top: 12px; }
   .obs__subtitle { font-size: 18.5px; text-align: left; padding: 0; margin-top: 8px; }
+  .obs__b1-tag { font-size: 19px; margin-top: 10px; }
+  .obs__b1-sub { font-size: 17px; }
+  .obs__b1-checks li { font-size: 17px; }
+  .obs__b1-checks svg { width: 19px; height: 19px; }
+  .obs__b1-offer { font-size: 17.5px; margin-top: 14px; }
+  .obs__b1-batch { gap: 10px; padding: 9px 12px; }
+  .obs__b1-month { font-size: 16px; }
+  .obs__b1-sold { font-size: 15px; padding: 5px 9px 4px; }
+  .obs__b1-low span { font-size: 15px; }
+  .obs__b1-supply { font-size: 15px; }
   .obs__gallery { order: 1; }
   .obs__thumbrow { margin-top: 6px; }
   .obs__header { order: 2; margin-top: 16px; }
@@ -251,13 +283,31 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
       {%- else -%}
         {%- assign obs_subtitle = 'For a limited time, claim our holiday BOGO free offer on our Sleep Spray today!' -%}
       {%- endif -%}
+      {%- if template.suffix == 'b1g1' -%}{%- assign obs_headline = 'Rejuvia Sleep Spray' -%}{%- endif -%}
       {%- if obs_headline != blank -%}<h2 class="obs__headline">{{ obs_headline }}</h2>{%- endif -%}
       {%- comment -%} Pre-select the middle box; page.bogo pre-selects the first box (Buy 1, Get 1 FREE). Done in code, not the settings, because Shopify reverts template JSON edits from git. {%- endcomment -%}
-      {%- assign pb_per_spray = false -%}{%- if template.suffix == 'bogo' -%}{%- assign pb_per_spray = true -%}{%- endif -%}
+      {%- assign pb_per_spray = false -%}{%- if template.suffix == 'bogo' or template.suffix == 'b1g1' -%}{%- assign pb_per_spray = true -%}{%- endif -%}
       {%- assign ob_tier_count = 0 -%}{%- for b in section.blocks -%}{%- if b.type == 'tier' -%}{%- assign ob_tier_count = ob_tier_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
       {%- assign ob_default_tier = ob_tier_count | plus: 1 | divided_by: 2 -%}
       {%- if pb_per_spray -%}{%- assign ob_default_tier = 1 -%}{%- endif -%}
-      {%- if obs_subtitle != blank -%}<p class="obs__subtitle">{{ obs_subtitle }}</p>{%- endif -%}
+      {%- if template.suffix == 'b1g1' -%}
+        {%- comment -%} B1G1 page: tagline, sub-sentence, checkmarks, offer line and batch bar (BioRoot-style header). In code because template JSON edits don't deploy. {%- endcomment -%}
+        {%- capture obs_b1_check -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3"/></svg>{%- endcapture -%}
+        <p class="obs__b1-tag">Fall Asleep Faster. Stay Asleep Longer. Wake Up Refreshed.</p>
+        <p class="obs__subtitle obs__b1-sub">A fast-acting oral sleep spray designed to quiet your racing mind and help you sleep through the night, without the morning grogginess.</p>
+        <ul class="obs__b1-checks">
+          <li>{{ obs_b1_check }}<span>Sprays directly under your tongue</span></li>
+          <li>{{ obs_b1_check }}<span>Just 2mg of melatonin per serving</span></li>
+          <li>{{ obs_b1_check }}<span>Non-habit-forming formula</span></li>
+        </ul>
+        <p class="obs__b1-offer"><strong>BUY ONE, GET ONE FREE</strong><span class="obs__b1-dash"> — </span><span>Just $15 Per Bottle</span></p>
+        <div class="obs__b1-batch">
+          <span class="obs__b1-month">{{ 'now' | date: '%B' }} Batch</span>
+          <span class="obs__b1-sold">83% Sold</span>
+          <span class="obs__b1-bar" aria-hidden="true"><i></i></span>
+        </div>
+        <div class="obs__b1-low"><span>LOW STOCK - SELLING FAST</span></div>
+      {%- elsif obs_subtitle != blank -%}<p class="obs__subtitle">{{ obs_subtitle }}</p>{%- endif -%}
     </div>
 
     <div class="obs__gallery">
@@ -331,8 +381,18 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
                 {%- if tc != blank -%}<span class="obs__struck">{{ tc }}</span>{%- endif -%}
                 {%- if t_save != blank -%}<span class="obs__save">{{ t_save }}</span>{%- endif -%}
               </span>
+              {%- if template.suffix == 'b1g1' -%}
+                {%- comment -%} B1G1: supply + per-bottle line (2 bottles a month's worth each), then free shipping on boxes 2 and 3. {%- endcomment -%}
+                {%- assign t_bottles = t_pw[1] | plus: 0 | times: 2 -%}
+                {%- if t_bottles > 0 -%}
+                  {%- assign t_per_bottle = t_sp | times: 100 | divided_by: t_bottles | round | money_without_trailing_zeros -%}
+                  <span class="obs__b1-supply">{{ t_bottles }}-Month Supply · {{ t_per_bottle }}/Bottle</span>
+                {%- endif -%}
+                {%- if tier_n >= 2 -%}<span class="obs__ship">+ FREE Shipping</span>{%- endif -%}
+              {%- else -%}
               {%- if tier_n >= 2 -%}<span class="obs__ship">+ FREE Shipping</span>{%- endif -%}
               {%- if t_night != blank -%}<span class="obs__pernight">{{ t_night }}</span>{%- endif -%}
+              {%- endif -%}
             </span>
           </label>
         {%- endif -%}{%- endfor -%}
@@ -395,8 +455,25 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
             {%- assign tab_n = tab_n | plus: 1 -%}
             {%- assign tab_open = false -%}{%- if tab_n == 1 and section.settings.open_first_tab -%}{%- assign tab_open = true -%}{%- endif -%}
             <div class="obs__tab{% if tab_open %} is-open{% endif %}" {{ b.shopify_attributes }}>
+              {%- if template.suffix == 'b1g1' and tab_n == 1 -%}
+              {%- comment -%} B1G1: the first row (90-Day Guarantee on /pages/bogo) becomes "Why Rejuvia Will Work". {%- endcomment -%}
+              <button type="button" class="obs__tab-q" aria-expanded="{% if tab_open %}true{% else %}false{% endif %}"><span>Why Rejuvia Will Work</span>{{ obs_chevron }}</button>
+              <div class="obs__tab-a"><div class="obs__tab-a-inner"><div class="obs__tab-body obs__b1-why">
+                <p class="obs__b1-why-h">Tried Everything for Sleep? Try a Different Way of Taking It.</p>
+                <p>Most sleep supplements come in a pill or gummy that you swallow and digest.</p>
+                <p class="obs__b1-why-sub">Rejuvia works differently.</p>
+                <p>Simply spray it under your tongue before bed. Its liquid formula is designed for absorption through the lining of your mouth, giving you a different way to take your sleep supplements.</p>
+                <ul>
+                  <li><strong>Fast-acting delivery</strong> — Designed for use just 10–15 minutes before bed.</li>
+                  <li><strong>A lower dose of melatonin</strong> — Just 2mg, alongside 12 other ingredients.</li>
+                  <li><strong>You're in control</strong> — Adjust your serving one spray at a time.</li>
+                  <li><strong>Better mornings</strong> — Formulated to help you wake up feeling refreshed.</li>
+                </ul>
+              </div></div></div>
+              {%- else -%}
               <button type="button" class="obs__tab-q" aria-expanded="{% if tab_open %}true{% else %}false{% endif %}"><span>{{ b.settings.title }}</span>{{ obs_chevron }}</button>
               <div class="obs__tab-a"><div class="obs__tab-a-inner"><div class="obs__tab-body">{%- assign tab_t = b.settings.title | downcase -%}{%- if tab_t contains 'why rejuvia works' -%}{{ obs_why_lead }}{%- elsif tab_t contains 'frequently asked' -%}{{ obs_faq_lead }}{%- endif -%}{{ b.settings.content }}{%- if tab_t contains 'ingredient' -%}{% render 'supplement-label-button', product: section.settings.product %}{%- endif -%}</div></div></div>
+              {%- endif -%}
             </div>
           {%- endif -%}{%- endfor -%}
         </div>

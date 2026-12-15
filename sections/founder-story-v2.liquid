@@ -42,6 +42,9 @@
 .fs-{{ section.id }} .fs__headline { font-size: 36px; line-height: 1.2; color: #171512; margin: 0 0 18px; } /* family/weight/letter-spacing from global --rj-title-* (theme.liquid) */
 .fs-{{ section.id }} .fs__p { font-size: {{ section.settings.body_size | default: 18 }}px; line-height: 1.62; color: var(--fs-body); max-width: 700px; margin: 0 0 16px; }
 .fs-{{ section.id }} .fs__p:last-of-type { margin-bottom: 28px; }
+.fs-{{ section.id }} .fs__b1 { margin-bottom: 28px; }
+.fs-{{ section.id }} .fs__b1 .fs__p { margin-bottom: 12px; }
+.fs-{{ section.id }} .fs__b1 .fs__p:last-child { margin-bottom: 0; font-weight: 700; color: #171512; }
 
 /* Stats */
 .fs-{{ section.id }} .fs__stats { display: flex; align-items: center; margin-bottom: 28px; }
@@ -115,13 +118,26 @@
 {% endstyle %}
 
 {%- assign fs_photo = section.settings.image -%}
+{%- comment -%} B1G1 page: personal founder story (code, because template JSON edits don't deploy). Photo, signature and stats unchanged. {%- endcomment -%}
+{%- liquid
+  assign fs_b1 = false
+  if template.suffix == 'b1g1'
+    assign fs_b1 = true
+  endif
+  assign fs_headline = section.settings.headline
+  assign fs_title = section.settings.founder_title
+  if fs_b1
+    assign fs_headline = 'I Just Wanted My Mom to Sleep Again.'
+    assign fs_title = 'Co-Founder & CEO of Rejuvia'
+  endif
+-%}
 {%- assign fs_sig = section.settings.signature -%}
 
 <section class="fs-{{ section.id }}">
   <div class="fs__wrap">
     <div class="fs__band">
 
-      {%- if section.settings.headline != blank -%}<h2 class="fs__headline fs__headline--m">{{ section.settings.headline }}</h2>{%- endif -%}
+      {%- if fs_headline != blank -%}<h2 class="fs__headline fs__headline--m">{{ fs_headline }}</h2>{%- endif -%}
       <div class="fs__polaroid">
         <div class="fs__photo">
           {%- if fs_photo != blank -%}
@@ -136,10 +152,21 @@
 
       <div class="fs__text">
         <span class="fs__quote" aria-hidden="true">&ldquo;</span>
-        {%- if section.settings.headline != blank -%}<h2 class="fs__headline">{{ section.settings.headline }}</h2>{%- endif -%}
+        {%- if fs_headline != blank -%}<h2 class="fs__headline">{{ fs_headline }}</h2>{%- endif -%}
+        {%- if fs_b1 -%}
+        <div class="fs__b1">
+          <p class="fs__p">When my mom was in her late 50s, getting a good night&rsquo;s sleep became a struggle. Between stress, getting older and everything else going on in her life, she couldn&rsquo;t seem to sleep through the night anymore.</p>
+          <p class="fs__p">She tried gummies. She tried pills. And even when something helped her fall asleep, she&rsquo;d wake up the next morning feeling like a zombie.</p>
+          <p class="fs__p">I hated seeing her go through that.</p>
+          <p class="fs__p">So while I was at the University of Pennsylvania, I created an oral sleep spray for her with 13 natural ingredients. All I wanted was for her to sleep through the night, wake up feeling rested and finally feel like herself again.</p>
+          <p class="fs__p">Seven years and over 500,000 customers later, we&rsquo;re still a family business.</p>
+          <p class="fs__p">And if any of my mom&rsquo;s story sounds familiar, I hope Rejuvia can help you, too.</p>
+        </div>
+        {%- else -%}
         {%- if section.settings.paragraph_1 != blank -%}<p class="fs__p">{{ section.settings.paragraph_1 }}</p>{%- endif -%}
         {%- if section.settings.paragraph_2 != blank -%}<p class="fs__p">{{ section.settings.paragraph_2 }}</p>{%- endif -%}
         {%- if section.settings.paragraph_3 != blank -%}<p class="fs__p">{{ section.settings.paragraph_3 }}</p>{%- endif -%}
+        {%- endif -%}
 
         <div class="fs__stats">
           {%- if section.settings.stat1_number != blank -%}
@@ -161,7 +188,7 @@
         <div class="fs__name-row">
           {%- if section.settings.founder_name != blank -%}<span class="fs__name">{{ section.settings.founder_name }}</span>{%- endif -%}
           <span class="fs__dot" aria-hidden="true"></span>
-          {%- if section.settings.founder_title != blank -%}<span class="fs__attr">{{ section.settings.founder_title }}</span>{%- endif -%}
+          {%- if fs_title != blank -%}<span class="fs__attr">{{ fs_title }}</span>{%- endif -%}
         </div>
       </div>
 

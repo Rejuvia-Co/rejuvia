@@ -81,6 +81,9 @@
 }
 .fc__a-inner p { margin: 0 0 12px; }
 .fc__a-inner p:last-child { margin-bottom: 0; }
+.fc__a-inner ul { margin: 0 0 12px; padding-left: 20px; }
+.fc__a-inner li { margin: 0 0 4px; }
+.fc__a-inner strong { color: #141414; font-weight: 700; }
 
 @media (max-width: 749px) {
   .fc__container { padding: {{ section.settings.padding_top | default: 64 | times: 0.6 | round }}px 16px {{ section.settings.padding_bottom | default: 64 | times: 0.6 | round }}px; }
@@ -96,6 +99,81 @@
     {%- if section.settings.heading != blank -%}<h2 class="fc__title">{{ section.settings.heading }}</h2>{%- endif -%}
     {%- if section.settings.subheading != blank -%}<div class="fc__sub">{{ section.settings.subheading }}</div>{%- endif -%}
     <div class="fc__list">
+      {%- comment -%} B1G1 page: its own 8 questions, 3 AM wake-ups first (code, because template JSON edits don't deploy). {%- endcomment -%}
+      {%- if template.suffix == 'b1g1' -%}
+        <div class="fc__item{% if section.settings.open_first %} is-open{% endif %}">
+          <button class="fc__q" type="button" aria-expanded="{% if section.settings.open_first %}true{% else %}false{% endif %}">
+            <span>What if I fall asleep fine but wake up at 3 AM?</span>
+            <svg class="fc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="fc__a">
+            <div class="fc__a-inner"><p>You&rsquo;re actually describing the most common sleep struggle our customers report.</p><p>For many people, falling asleep is the easy part. It&rsquo;s waking up a few hours later, staring at the clock and struggling to get back to sleep that&rsquo;s so frustrating.</p><p>Rejuvia is formulated to support both falling asleep and staying asleep longer, so you can get more of the restful sleep you&rsquo;re looking for.</p></div>
+          </div>
+        </div>
+        <div class="fc__item{% if section.settings.open_first %}{% endif %}">
+          <button class="fc__q" type="button" aria-expanded="{% if section.settings.open_first %}false{% else %}false{% endif %}">
+            <span>What if I&rsquo;ve already tried everything and nothing works?</span>
+            <svg class="fc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="fc__a">
+            <div class="fc__a-inner"><p>We hear this all the time. Many of our customers tried melatonin, magnesium, gummies, teas and sleeping pills before discovering Rejuvia.</p><p>Our combination of 13 natural ingredients and under-the-tongue delivery gives you a different approach to bedtime.</p><p>And if Rejuvia doesn&rsquo;t work for you, your first order is backed by our 90-day money-back guarantee, even if you&rsquo;ve already opened your bottles.</p></div>
+          </div>
+        </div>
+        <div class="fc__item{% if section.settings.open_first %}{% endif %}">
+          <button class="fc__q" type="button" aria-expanded="{% if section.settings.open_first %}false{% else %}false{% endif %}">
+            <span>Will I wake up feeling groggy?</span>
+            <svg class="fc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="fc__a">
+            <div class="fc__a-inner"><p>Getting a full night&rsquo;s sleep doesn&rsquo;t mean much if you spend the first few hours of your morning feeling like a zombie.</p><p>That&rsquo;s why we formulated Rejuvia with just 2mg of melatonin per full serving, alongside 12 other natural ingredients. Our goal is to help you wake up feeling rested and ready for your day. Individual experiences may vary.</p></div>
+          </div>
+        </div>
+        <div class="fc__item{% if section.settings.open_first %}{% endif %}">
+          <button class="fc__q" type="button" aria-expanded="{% if section.settings.open_first %}false{% else %}false{% endif %}">
+            <span>How quickly does Rejuvia work?</span>
+            <svg class="fc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="fc__a">
+            <div class="fc__a-inner"><p>We recommend using Rejuvia 10&ndash;15 minutes before bed.</p><p>Simply spray 6&ndash;8 times under your tongue, hold for 5&ndash;10 seconds and swallow. The liquid formula allows ingredients to be absorbed through the lining of your mouth.</p><p>How quickly you feel the effects will vary from person to person.</p></div>
+          </div>
+        </div>
+        <div class="fc__item{% if section.settings.open_first %}{% endif %}">
+          <button class="fc__q" type="button" aria-expanded="{% if section.settings.open_first %}false{% else %}false{% endif %}">
+            <span>Will I become dependent on Rejuvia to fall asleep?</span>
+            <svg class="fc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="fc__a">
+            <div class="fc__a-inner"><p>We understand wanting to sleep better without feeling like you have to rely on something every night.</p><p>Rejuvia is a dietary supplement containing melatonin, 5-HTP and botanical ingredients. It&rsquo;s not a sleeping pill. If you&rsquo;re concerned about dependence or long-term use, consult your healthcare professional.</p></div>
+          </div>
+        </div>
+        <div class="fc__item{% if section.settings.open_first %}{% endif %}">
+          <button class="fc__q" type="button" aria-expanded="{% if section.settings.open_first %}false{% else %}false{% endif %}">
+            <span>Is Rejuvia just melatonin in a spray?</span>
+            <svg class="fc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="fc__a">
+            <div class="fc__a-inner"><p>No. Melatonin is only one of our 13 natural ingredients.</p><p>Each full serving contains 2mg of melatonin, 500mcg of 5-HTP and a blend of valerian root, passionflower, chamomile, lemon balm, skullcap, magnolia bark, hops, cramp bark, ginkgo biloba, peppermint and feverfew.</p><p>All in one convenient spray with a light, refreshing mint flavor.</p></div>
+          </div>
+        </div>
+        <div class="fc__item{% if section.settings.open_first %}{% endif %}">
+          <button class="fc__q" type="button" aria-expanded="{% if section.settings.open_first %}false{% else %}false{% endif %}">
+            <span>Will I be charged again next month?</span>
+            <svg class="fc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="fc__a">
+            <div class="fc__a-inner"><p>No. This is a one-time purchase.</p><p>There are no automatic shipments, recurring charges or subscriptions attached to this offer.</p><p>You decide when you&rsquo;re ready to order again.</p></div>
+          </div>
+        </div>
+        <div class="fc__item{% if section.settings.open_first %}{% endif %}">
+          <button class="fc__q" type="button" aria-expanded="{% if section.settings.open_first %}false{% else %}false{% endif %}">
+            <span>How long will my order last?</span>
+            <svg class="fc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="fc__a">
+            <div class="fc__a-inner"><p>Each bottle contains 240 sprays, enough for approximately 30&ndash;40 nights of use at 6&ndash;8 sprays per night.</p><p>With our current Buy One, Get One FREE offer:</p><ul><li><strong>2 bottles</strong> &mdash; $30 (2-month supply)</li><li><strong>4 bottles</strong> &mdash; $60 (4-month supply)</li><li><strong>6 bottles</strong> &mdash; $90 (6-month supply)</li></ul><p>That&rsquo;s just $15 per bottle, or $0.50 per night at eight sprays per night.</p></div>
+          </div>
+        </div>
+      {%- else -%}
       {%- for block in section.blocks -%}
         <div class="fc__item{% if section.settings.open_first and forloop.first %} is-open{% endif %}" {{ block.shopify_attributes }}>
           <button class="fc__q" type="button" aria-expanded="{% if section.settings.open_first and forloop.first %}true{% else %}false{% endif %}">
@@ -107,6 +185,7 @@
           </div>
         </div>
       {%- endfor -%}
+      {%- endif -%}
     </div>
   </div>
 </section>

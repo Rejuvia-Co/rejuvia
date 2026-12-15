@@ -91,6 +91,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 
 
 /* ---- B1G1 header (template.suffix b1g1) ---- */
+.obs__tm { font-size: .38em; font-weight: 600; vertical-align: top; position: relative; top: .3em; margin-left: 1px; line-height: 0; }
 .obs__b1-tag { font-size: 22px; line-height: 1.3; font-weight: 700; color: #171512; margin: 16px 0 0; }
 .obs__b1-checks { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .obs__b1-checks li { display: flex; align-items: flex-start; gap: 10px; font-size: 18px; line-height: 1.35; color: #4a4550; }
@@ -285,7 +286,8 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
         {%- assign obs_subtitle = 'For a limited time, claim our holiday BOGO free offer on our Sleep Spray today!' -%}
       {%- endif -%}
       {%- if template.suffix == 'b1g1' -%}{%- assign obs_headline = 'Rejuvia Sleep Spray' -%}{%- endif -%}
-      {%- if obs_headline != blank -%}<h2 class="obs__headline">{{ obs_headline }}</h2>{%- endif -%}
+      {%- if template.suffix == 'b1g1' -%}<h2 class="obs__headline">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray</h2>
+      {%- elsif obs_headline != blank -%}<h2 class="obs__headline">{{ obs_headline }}</h2>{%- endif -%}
       {%- comment -%} Pre-select the middle box; page.bogo pre-selects the first box (Buy 1, Get 1 FREE). Done in code, not the settings, because Shopify reverts template JSON edits from git. {%- endcomment -%}
       {%- assign pb_per_spray = false -%}{%- if template.suffix == 'bogo' or template.suffix == 'b1g1' -%}{%- assign pb_per_spray = true -%}{%- endif -%}
       {%- assign ob_tier_count = 0 -%}{%- for b in section.blocks -%}{%- if b.type == 'tier' -%}{%- assign ob_tier_count = ob_tier_count | plus: 1 -%}{%- endif -%}{%- endfor -%}

@@ -53,6 +53,11 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
 .obs__gallery { grid-area: gallery; min-width: 0; align-self: stretch; }
 .obs__buybox { grid-area: buybox; min-width: 0; }
 .obs__left-inner { position: sticky; top: {{ section.settings.sticky_offset | default: 16 }}px; display: flex; flex-direction: column; gap: 16px; }
+{%- if template.suffix == 'b1g1' -%}
+/* B1G1: the site header slides away on scroll-down, so the sticky gallery moves up to 16px then, and back under the header when it returns. */
+.obs-{{ section.id }} .obs__left-inner { transition: top .3s ease; }
+body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; }
+{%- endif -%}
 
 /* ---- Gallery (customizer images) ---- */
 .obs__main { position: relative; background: {{ section.settings.gallery_bg | default: '#F8EFE4' }}; border-radius: 16px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -88,12 +93,11 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
 
 
 /* ---- B1G1 header (template.suffix b1g1) ---- */
-.obs__b1-tag { font-size: 22px; line-height: 1.3; font-weight: 700; color: #171512; margin: 14px 0 0; }
-.obs__b1-sub { font-size: 19px; margin-top: 10px; }
+.obs__b1-tag { font-size: 22px; line-height: 1.3; font-weight: 700; color: #171512; margin: 16px 0 0; }
 .obs__b1-checks { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
-.obs__b1-checks li { display: flex; align-items: center; gap: 10px; font-size: 19px; line-height: 1.3; color: #171512; }
-.obs__b1-checks svg { flex: none; width: 21px; height: 21px; color: #672666; }
-.obs__b1-offer { margin: 18px 0 0; font-size: 20px; line-height: 1.3; color: #171512; }
+.obs__b1-checks li { display: flex; align-items: flex-start; gap: 10px; font-size: 18px; line-height: 1.35; color: #4a4550; }
+.obs__b1-checks svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: #672666; }
+.obs__b1-offer { margin: 10px 0 0; font-size: 22px; line-height: 1.3; color: #171512; }
 .obs__b1-offer strong { --tt: uppercase; color: #672666; font-weight: 800; }
 .obs__b1-batch { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 10px 16px; background: #fdf0f1; border-radius: 6px; }
 .obs__b1-month { font-size: 18px; color: #c0182c; white-space: nowrap; }
@@ -186,10 +190,9 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
   .obs__headline { font-size: 33px; line-height: 1.08; --ls: -0.55px; text-align: left; margin-top: 12px; }
   .obs__subtitle { font-size: 18.5px; text-align: left; padding: 0; margin-top: 8px; }
   .obs__b1-tag { font-size: 19px; margin-top: 10px; }
-  .obs__b1-sub { font-size: 17px; }
-  .obs__b1-checks li { font-size: 17px; }
-  .obs__b1-checks svg { width: 19px; height: 19px; }
-  .obs__b1-offer { font-size: 17.5px; margin-top: 14px; }
+  .obs__b1-checks li { font-size: 16.5px; }
+  .obs__b1-checks svg { width: 18px; height: 18px; margin-top: 1px; }
+  .obs__b1-offer { font-size: 18.5px; margin-top: 8px; }
   .obs__b1-batch { gap: 10px; padding: 9px 12px; }
   .obs__b1-month { font-size: 16px; }
   .obs__b1-sold { font-size: 15px; padding: 5px 9px 4px; }
@@ -293,16 +296,18 @@ body.ob-offer-visible #shopify-section-sticky-cta-v2 { display: none !important;
       {%- if template.suffix == 'b1g1' -%}
         {%- comment -%} B1G1 page: tagline, sub-sentence, checkmarks, offer line and batch bar (BioRoot-style header). In code because template JSON edits don't deploy. {%- endcomment -%}
         {%- capture obs_b1_check -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3"/></svg>{%- endcapture -%}
+        <p class="obs__b1-offer"><strong>BUY ONE, GET ONE FREE</strong><span class="obs__b1-dash"> — </span><span>$15/Bottle</span></p>
         <p class="obs__b1-tag">Fall Asleep Faster. Stay Asleep Longer. Wake Up Refreshed.</p>
-        <p class="obs__subtitle obs__b1-sub">A fast-acting oral sleep spray designed to quiet your racing mind and help you sleep through the night, without the morning grogginess.</p>
         <ul class="obs__b1-checks">
+          <li>{{ obs_b1_check }}<span>Quiets your racing mind so you sleep through the night</span></li>
+          <li>{{ obs_b1_check }}<span>Wake up refreshed, without the morning grogginess</span></li>
           <li>{{ obs_b1_check }}<span>Sprays directly under your tongue</span></li>
           <li>{{ obs_b1_check }}<span>Just 2mg of melatonin per serving</span></li>
           <li>{{ obs_b1_check }}<span>Non-habit-forming formula</span></li>
         </ul>
-        <p class="obs__b1-offer"><strong>BUY ONE, GET ONE FREE</strong><span class="obs__b1-dash"> — </span><span>Just $15 Per Bottle</span></p>
         <div class="obs__b1-batch">
-          <span class="obs__b1-month">{{ 'now' | date: '%B' }} Batch</span>
+          <span class="obs__b1-month" data-obs-month>{{ 'now' | date: '%B' }} Batch</span>
+          <script>(function(){var el=document.currentScript.previousElementSibling;try{el.textContent=new Date().toLocaleString('en-US',{month:'long'})+' Batch';}catch(e){}})();</script>
           <span class="obs__b1-sold">83% Sold</span>
           <span class="obs__b1-bar" aria-hidden="true"><i></i></span>
         </div>

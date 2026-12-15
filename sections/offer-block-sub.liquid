@@ -110,7 +110,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 .obs__b1-low { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
 .obs__b1-low::before, .obs__b1-low::after { content: ''; flex: 1; height: 2px; background: #d9d3e0; }
 .obs__b1-low span { --tt: uppercase; font-size: 17px; font-weight: 800; color: #171512; letter-spacing: .3px; white-space: nowrap; }
-.obs__b1-supply { font-size: 18px; font-weight: 400; color: #4a4550; }
+.obs__b1-supply { font-size: 18px; font-weight: 400; color: #4a4550; line-height: 1.3; }
 .obs__b1-why .obs__b1-why-h { font-size: 1.2em; font-weight: 800; line-height: 1.25; color: #171512; }
 .obs__b1-why .obs__b1-why-sub { font-weight: 700; color: #672666; }
 .obs__b1-why ul { margin: 0 0 0 1.1em; padding: 0; }
@@ -136,6 +136,32 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 .obs__badge { position: absolute; top: -13px; right: 16px; font-family: var(--rj-title-font-family, 'HelveticaNeueL', 'Helvetica Neue', Helvetica, Arial, sans-serif); font-size: 14px; font-weight: 700; line-height: 1; padding: 8px 12px 4px; border-radius: 100px; white-space: nowrap; z-index: 1; }
 .obs__badge--plum { background: var(--obs-badge, #5d215f); color: #fff; }
 .obs__badge--gold { background: #EAC78B; color: #141414; }
+
+/* ---- B1G1 tier boxes: a little tighter than /pages/bogo ---- */
+.obs__tiers.obs__b1-tiers { gap: 18px; margin-top: 16px; }
+.obs__b1-tiers .obs__tier { gap: 20px; padding: 18px 22px; }
+.obs__b1-tiers .obs__bundle { width: 92px; }
+.obs__b1-tiers .obs__tinfo { gap: 8px; }
+.obs__b1-tiers .obs__tname { font-size: 22px; }
+.obs__b1-tiers .obs__price { font-size: 25px; }
+.obs__b1-tiers .obs__struck { font-size: 18px; }
+.obs__b1-tiers .obs__save { font-size: 14px; padding: 5px 10px 4px; }
+.obs__b1-tiers .obs__b1-supply { font-size: 16px; line-height: 1.3; white-space: nowrap; color: #4a4550; }
+.obs__b1-tiers .obs__ship { font-size: 15px; line-height: 1.3; }
+.obs__b1-tiers .obs__badge { font-size: 12.5px; padding: 7px 11px 4px; top: -12px; }
+@media (max-width: 900px) {
+  .obs__tiers.obs__b1-tiers { gap: 16px; margin-top: 14px; }
+  .obs__b1-tiers .obs__tier { gap: 14px; padding: 14px 14px 14px 12px; }
+  .obs__b1-tiers .obs__bundle { width: 76px; margin-left: -4px; }
+  .obs__b1-tiers .obs__tinfo { gap: 7px; }
+  .obs__b1-tiers .obs__tname { font-size: 19px; }
+  .obs__b1-tiers .obs__price { font-size: 22px; }
+  .obs__b1-tiers .obs__struck { font-size: 16px; }
+  .obs__b1-tiers .obs__save { font-size: 12.5px; padding: 5px 8px 4px; }
+  .obs__b1-tiers .obs__b1-supply { font-size: 14px; }
+  .obs__b1-tiers .obs__ship { font-size: 14px; }
+  .obs__b1-tiers .obs__badge { font-size: 11.5px; padding: 6px 10px 3px; }
+}
 
 /* ---- CTA (purple, with arrow) ---- */
 .obs__cta-wrap { margin-top: 18px; }
@@ -336,7 +362,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 
 
       {%- comment -%} Tier rows — each carries its own variant + Skio selling plan {%- endcomment -%}
-      <div class="obs__tiers" role="radiogroup" aria-label="Choose your bundle">
+      <div class="obs__tiers{% if template.suffix == 'b1g1' %} obs__b1-tiers{% endif %}" role="radiogroup" aria-label="Choose your bundle">
         {%- assign tier_n = 0 -%}
         {%- for b in section.blocks -%}{%- if b.type == 'tier' -%}
           {%- assign tier_n = tier_n | plus: 1 -%}

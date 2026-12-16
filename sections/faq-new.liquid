@@ -122,28 +122,54 @@
           {{- section.settings.heading -}}
         </h2>
         <div class="faq-new__right--items">
+          {%- comment -%} Expiry FAQ (Dec 2026 website QA): reworded answer, plus "Where do I find my expiry date?" right after it. In code because template JSON edits don't deploy; numbering counts the added question. {%- endcomment -%}
+          {%- assign fn = 0 -%}
           {% for block in section.blocks %}
+            {%- assign fn = fn | plus: 1 -%}
+            {%- assign fq = block.settings.heading -%}
+            {%- assign fa = block.settings.subheading -%}
+            {%- assign f_exp = false -%}
+            {%- if fq == 'Does Rejuvia expire?' -%}
+              {%- assign f_exp = true -%}
+              {%- capture fa -%}Yes, but not for a long time. Our sprays are made in batches and are good for 2–3 years from manufacture. You&rsquo;ll find the exact expiration date printed on the bottom of every bottle.{%- endcapture -%}
+            {%- endif -%}
             <div class="faq-new__right--item">
               <button class="accordion" type="button" aria-expanded="false">
                 <div class="faq-new__right--item-box">
-                  {% if forloop.index > 9 %}
-                    <span>{{ forloop.index }}</span>
-                  {% else %}
-                    <span>0{{ forloop.index }}</span>
-                  {% endif %}
-
+                  <span>{% if fn < 10 %}0{% endif %}{{ fn }}</span>
                   <h5>
-                    <span>{{- block.settings.heading -}}</span>
+                    <span>{{- fq -}}</span>
                   </h5>
                 </div>
                 <span class="faq-new__right--item-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
               </button>
               <div class="panel-custom">
                 <p class="panel-inner faq-new__right--item-text">
-                  {{ block.settings.subheading }}
+                  {{ fa }}
                 </p>
               </div>
             </div>
+            {%- if f_exp -%}
+              {%- assign fn = fn | plus: 1 -%}
+              {%- assign fq = 'Where do I find my expiry date?' -%}
+              {%- capture fa -%}Flip your bottle over. The expiration date is printed on the bottom next to &ldquo;EXP&rdquo; as a month and year, along with the lot code. For example, EXP 08/2028 means your bottle is good through August 2028.{%- endcapture -%}
+            <div class="faq-new__right--item">
+              <button class="accordion" type="button" aria-expanded="false">
+                <div class="faq-new__right--item-box">
+                  <span>{% if fn < 10 %}0{% endif %}{{ fn }}</span>
+                  <h5>
+                    <span>{{- fq -}}</span>
+                  </h5>
+                </div>
+                <span class="faq-new__right--item-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+              </button>
+              <div class="panel-custom">
+                <p class="panel-inner faq-new__right--item-text">
+                  {{ fa }}
+                </p>
+              </div>
+            </div>
+            {%- endif -%}
           {% endfor %}
         </div>
       </div>

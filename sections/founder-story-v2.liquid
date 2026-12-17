@@ -19,7 +19,7 @@
   assign fs_sig = section.settings.signature
 -%}
 <style>
-  #{{ fs }} { background: #fff; padding: 44px 16px 40px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #141414; }
+  #{{ fs }} { background: {{ section.settings.section_bg | default: '#f5f5fb' }}; padding: 44px 16px 40px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #141414; }
   #{{ fs }} .rj-fs__inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
   #{{ fs }} .rj-fs__letter, #{{ fs }} .rj-fs__side { display: contents; }
   #{{ fs }} .rj-fs__q { order: 1; width: 28px; height: 22px; display: block; }
@@ -154,7 +154,7 @@
     { "type": "range", "id": "name_size_mobile", "min": 11, "max": 24, "step": 1, "unit": "px", "label": "Founder name", "default": 16 },
     { "type": "range", "id": "title_size_mobile", "min": 9, "max": 20, "step": 1, "unit": "px", "label": "Founder title", "default": 13 },
     { "type": "header", "content": "Colors" },
-    { "type": "color", "id": "section_bg", "label": "Section background (outside the band)", "default": "#672666" },
+    { "type": "color", "id": "section_bg", "label": "Section background", "info": "Match the page's light-purple sections (homepage #f5f5fb, landing pages #eaeaf7).", "default": "#f5f5fb" },
     { "type": "color", "id": "card_bg", "label": "Band background", "default": "#ffffff" },
     { "type": "color", "id": "accent_color", "label": "Accent (captions + stat numbers)", "default": "#672666" },
     { "type": "color", "id": "image_shadow_color", "label": "Photo shadow color", "default": "#2a0e2a" }

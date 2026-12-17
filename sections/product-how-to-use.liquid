@@ -38,6 +38,12 @@
     accent), falling back to the section's own background_color setting.
   endcomment
   assign section_bg = product.metafields.custom.sub_base_colour | default: product.metafields.custom.sub_base_color | default: section.settings.background_color | default: '#ffffff'
+  comment
+    Sleep Spray PDP: lighter lavender to match the homepage sections (sub_base_color #eaeaf7 still drives the sticky bar, header tint and comparison column).
+  endcomment
+  if product.handle == 'sleep-spray'
+    assign section_bg = '#F5F5FB'
+  endif
 -%}
 
 {%- if steps != blank and steps.size > 0 -%}

@@ -9,6 +9,8 @@
 
 {%- comment -%} Background follows the product's sub-base tint (US/UK spelling), falling back to the setting. {%- endcomment -%}
 {%- assign pfaq_bg = product.metafields.custom.sub_base_color.value | default: product.metafields.custom.sub_base_colour.value | default: product.metafields.custom.sub_base_color | default: product.metafields.custom.sub_base_colour | default: section.settings.bg_color | default: '#fafafa' -%}
+{%- comment -%} Sleep Spray PDP: homepage lavender (sub_base_color still drives the sticky bar, header tint, comparison column) {%- endcomment -%}
+{%- if product.handle == 'sleep-spray' -%}{%- assign pfaq_bg = '#F5F5FB' -%}{%- endif -%}
 {% style %}
 #pfaq-{{ section.id }} {
   background-color: {{ pfaq_bg }};

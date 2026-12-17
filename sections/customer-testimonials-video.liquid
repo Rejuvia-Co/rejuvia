@@ -204,6 +204,8 @@
 {%- comment -%} Section background follows the product's sub-base colour (a softer
    tint of the accent), falling back to the section's own bg_color setting. {%- endcomment -%}
 {%- assign section_bg = product.metafields.custom.sub_base_colour | default: product.metafields.custom.sub_base_color | default: section.settings.bg_color -%}
+{%- comment -%} Sleep Spray PDP: homepage lavender (sub_base_color still drives the sticky bar, header tint, comparison column) {%- endcomment -%}
+{%- if product.handle == 'sleep-spray' -%}{%- assign section_bg = '#F5F5FB' -%}{%- endif -%}
 {%- if section_bg != blank -%}
 #shopify-section-{{ section.id }} { background: {{ section_bg }}; }
 {%- endif -%}

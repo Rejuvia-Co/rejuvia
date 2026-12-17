@@ -209,6 +209,7 @@
 
   @media (max-width: 900px) {
     .palt-v2-container { padding: 40px 0; gap: 18px; }
+    .palt-v2-container .palt-v2-sub { margin-bottom: 28px !important; }
     .palt-v2-heading { font-size: 26px; padding: 0 16px; }
     .palt-v2-section { overflow-x: clip; }
     /* keep top padding so the popped bottle stays inside the scroll box (not clipped) */
@@ -237,7 +238,7 @@
 <div class="palt-v2-container">
   <div class="palt-v2-heading">{{ heading }}</div>
   {%- if palt_ss -%}
-    <p class="palt-v2-sub" style="margin:-8px auto 28px;max-width:640px;padding:0 16px;text-align:center;font-size:17px;line-height:1.55;color:#3D2F3C;">If you&rsquo;ve already tried pills, gummies or bedtime drinks, you might be wondering what makes a spray different. Here&rsquo;s how they compare.</p>
+    <p class="palt-v2-sub" style="margin:-8px auto 0;max-width:640px;padding:0 16px;text-align:center;font-size:17px;line-height:1.55;color:#3D2F3C;">If you&rsquo;ve already tried pills, gummies or bedtime drinks, you might be wondering what makes a spray different. Here&rsquo;s how they compare.</p>
   {%- endif -%}
 
   <div class="palt-v2-table">

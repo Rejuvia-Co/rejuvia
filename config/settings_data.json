@@ -675,89 +675,6 @@
           "icon_color": "#672666"
         }
       },
-      "tried_everything_v2_home": {
-        "type": "tried-everything-v2",
-        "blocks": {
-          "struck_gummies": {
-            "type": "struck",
-            "settings": {
-              "text": "Melatonin gummies."
-            }
-          },
-          "struck_pills": {
-            "type": "struck",
-            "settings": {
-              "text": "Sleeping pills."
-            }
-          },
-          "struck_mixes": {
-            "type": "struck",
-            "settings": {
-              "text": "Drink mixes."
-            }
-          }
-        },
-        "block_order": [
-          "struck_gummies",
-          "struck_pills",
-          "struck_mixes"
-        ],
-        "settings": {
-          "final_line": "Rejuvia.",
-          "lead": "Rejuvia is the first-ever under-the-tongue sleep spray that works fast.",
-          "body": "Pills, gummies and drink mixes have to get through your stomach first. A spray under your tongue skips it and goes straight into your bloodstream.",
-          "body_mobile": "Pills, gummies and drink mixes have to get through your stomach first. A spray under your tongue skips it and goes straight into your bloodstream.",
-          "btn_text": "Shop Sleep Spray",
-          "btn_url": "/products/sleep-spray",
-          "guarantee_text": "90-Day Money-Back Guarantee",
-          "bg_color": "#ffffff",
-          "accent_color": "#672666",
-          "accent_hover": "#4a1b49",
-          "struck_color": "#a9a4b6"
-        }
-      },
-      "absorption_v2_home": {
-        "type": "absorption-v2",
-        "blocks": {
-          "benefit_stomach": {
-            "type": "benefit",
-            "settings": {
-              "icon": "stomach",
-              "title": "It Starts With How You Take It",
-              "description": "Spray directly under your tongue, where ingredients can be absorbed through the lining of your mouth. No pills to swallow or gummies to chew."
-            }
-          },
-          "benefit_clock": {
-            "type": "benefit",
-            "settings": {
-              "icon": "clock",
-              "title": "More Than Just Melatonin",
-              "description": "Just 2mg of melatonin per full serving, combined with 5-HTP and botanicals including valerian root, chamomile and passionflower."
-            }
-          },
-          "benefit_drop": {
-            "type": "benefit",
-            "settings": {
-              "icon": "drop",
-              "title": "Designed for a Full Night's Sleep",
-              "description": "Formulated to help quiet your racing mind, fall asleep faster, stay asleep longer and wake up feeling rested."
-            }
-          }
-        },
-        "block_order": [
-          "benefit_stomach",
-          "benefit_clock",
-          "benefit_drop"
-        ],
-        "settings": {
-          "heading": "<p>Tried Everything For Sleep? Try a <span style=\"text-decoration:underline\"><strong>Different</strong></span> Approach.&nbsp;</p><p></p>",
-          "subhead": "If you've already tried melatonin gummies, magnesium, pills or bedtime teas, you're probably wondering what makes Rejuvia different.",
-          "image": "shopify://shop_images/sleepspray5_webp.webp",
-          "bg_color": "#ffffff",
-          "accent_color": "#672666",
-          "icon_bg": "#f3eef6"
-        }
-      },
       "image_text_v2_EEfUyt": {
         "type": "image-text-v2",
         "blocks": {
@@ -1608,13 +1525,16 @@
           "bg_color": "#f4eef7",
           "cta_color": "#672666"
         }
+      },
+      "tried_everything_consolidated_home": {
+        "type": "tried-everything-consolidated",
+        "settings": {}
       }
     },
     "content_for_index": [
       "hero_v2_ypthhg",
       "guarantees_v2_h3tcz4",
-      "tried_everything_v2_home",
-      "absorption_v2_home",
+      "tried_everything_consolidated_home",
       "press_carousel_QDazA4",
       "image_text_v2_EEfUyt",
       "real_stories_v2_CKGqJy",

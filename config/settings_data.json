@@ -510,9 +510,9 @@
           "title_q8haTq": {
             "type": "title",
             "settings": {
-              "custom_title": "Sleep Spray",
+              "custom_title": "Rejuvia Sleep Spray",
               "margin_top": 0,
-              "margin_bottom": 10
+              "margin_bottom": 0
             }
           },
           "description_DLmdKr": {
@@ -629,9 +629,9 @@
           "bg_color": "#ffffff",
           "accent_color": "#672666",
           "rating_text": "<p>Trusted By <strong>500,000+</strong> Customers</p>",
-          "heading": "<p>Better Sleep Starts With a <span style=\"text-decoration:underline\"><em><strong>Sleep Spray</strong></em></span></p>",
-          "description": "Fall asleep faster, sleep through the night and wake up feeling energized with Rejuvia. Trusted and used by over 500,000 deep-sleeping customers.",
-          "btn_text": "Try Risk-Free",
+          "heading": "<p>Get a Full Night's Sleep Again with <span style=\"text-decoration:underline\"><strong>Rejuvia</strong></span></p>",
+          "description": "Quiet your racing mind, fall asleep faster and stay asleep longer with Rejuvia's under-the-tongue sleep spray. Wake up feeling rested and ready for your day.",
+          "btn_text": "Shop Sleep Spray",
           "btn_url": "",
           "guarantee_text": "90-Day Money-Back Guarantee",
           "image": "shopify://shop_images/Rejuvia_Hero_Image.webp",
@@ -669,7 +669,7 @@
         "name": "Guarantees V2",
         "settings": {
           "product": "",
-          "default_items": "8,500+ 5-Star Reviews | Free US Shipping Over $59 | 500,000+ Happy Customers",
+          "default_items": "500,000+ Customers | Family-Founded Since 2019 | Made in the USA",
           "anchor_id": "",
           "bg_color": "#f5f5fb",
           "icon_color": "#672666"
@@ -723,24 +723,24 @@
             "type": "benefit",
             "settings": {
               "icon": "stomach",
-              "title": "Skips Your Stomach",
-              "description": "No acid or enzymes breaking it down"
+              "title": "It Starts With How You Take It",
+              "description": "Spray directly under your tongue, where ingredients can be absorbed through the lining of your mouth. No pills to swallow or gummies to chew."
             }
           },
           "benefit_clock": {
             "type": "benefit",
             "settings": {
               "icon": "clock",
-              "title": "Works Fast",
-              "description": "Asleep fast, no pills to digest"
+              "title": "More Than Just Melatonin",
+              "description": "Just 2mg of melatonin per full serving, combined with 5-HTP and botanicals including valerian root, chamomile and passionflower."
             }
           },
           "benefit_drop": {
             "type": "benefit",
             "settings": {
               "icon": "drop",
-              "title": "Nothing Wasted",
-              "description": "More of every spray reaches your bloodstream"
+              "title": "Designed for a Full Night's Sleep",
+              "description": "Formulated to help quiet your racing mind, fall asleep faster, stay asleep longer and wake up feeling rested."
             }
           }
         },
@@ -750,8 +750,8 @@
           "benefit_drop"
         ],
         "settings": {
-          "heading": "<p>It's Not What You Took. It's How You <em>Absorbed It.</em></p>",
-          "subhead": "Clinically proven to absorb 3x faster than pills and gummies, because it goes under your tongue instead of through your stomach.",
+          "heading": "<p>Tried Everything For Sleep? Try a <span style=\"text-decoration:underline\"><strong>Different</strong></span> Approach.&nbsp;</p><p></p>",
+          "subhead": "If you've already tried melatonin gummies, magnesium, pills or bedtime teas, you're probably wondering what makes Rejuvia different.",
           "image": "shopify://shop_images/sleepspray5_webp.webp",
           "bg_color": "#ffffff",
           "accent_color": "#672666",
@@ -764,29 +764,29 @@
           "stat_tDYqGy": {
             "type": "stat",
             "settings": {
-              "number": "13+",
-              "label": "Natural Ingredients"
+              "number": "500K+",
+              "label": "Customers Nationwide"
             }
           },
           "stat_X9B8YY": {
             "type": "stat",
             "settings": {
-              "number": "3x",
-              "label": "Faster Absorption"
+              "number": "8,500+",
+              "label": "Customer Reviews"
             }
           },
           "stat_X9xjwk": {
             "type": "stat",
             "settings": {
-              "number": "64 min",
-              "label": "Avg. Wait for Pills & Gummies"
+              "number": "30+",
+              "label": "Nights Per Bottle"
             }
           },
           "stat_pWVpj3": {
             "type": "stat",
             "settings": {
-              "number": "0",
-              "label": "Morning Grogginess"
+              "number": "90",
+              "label": "Day Money-Back Guarantee"
             }
           }
         },
@@ -798,8 +798,8 @@
         ],
         "name": "Image with Text V2",
         "settings": {
-          "heading": "<p>How Rejuvia Works <em>3x Faster</em></p>",
-          "description": "<p>6-8 spritzes under your tongue, where the tissue is packed with blood vessels, is all it takes. The ingredients absorb directly into your bloodstream. No stomach. No liver. No wasted ingredients.</p><p>More of the formula reaches your body — so you feel it working fast.</p>",
+          "heading": "<p>Falling Asleep Is Only Half the Battle</p>",
+          "description": "<p>Getting to sleep is one thing. Staying asleep is another.</p><p>You wake up at 3 AM, check the clock and start calculating how many hours of sleep you have left. Before you know it, your alarm is going off and you're just as exhausted as you were yesterday.</p><p>We created Rejuvia to help you fall asleep faster, stay asleep longer and wake up feeling like yourself again.</p>",
           "image": "shopify://shop_images/sleepsprayribbon.webp"
         }
       },
@@ -971,11 +971,11 @@
         "type": "what-makes-different-v2",
         "name": "What Makes Different V2",
         "settings": {
-          "heading": "<p>The First Natural Sleep Spray That <em>Actually Works</em></p>",
-          "subtitle": "You've been told natural means weak — that you need something stronger. You don't. Natural ingredients work; they just have to reach your bloodstream to prove it. Rejuvia gets them there fast — no stomach, no waste.",
+          "heading": "<p>What's the Point of Sleeping 8 Hours If You Still Wake Up Exhausted?</p>",
+          "subtitle": "You've finally managed to get a full night's sleep, but you're still hitting snooze three times, reaching for another cup of coffee and spending half the morning trying to wake up.\n\nGetting a good night's sleep should mean feeling good the next morning, too.",
           "image": "shopify://shop_images/IMG.png",
-          "card_title": "BOTH ALL-NATURAL AND EFFECTIVE",
-          "card_text": "<p>Sprayed under your tongue, Rejuvia's natural ingredients absorb straight into your bloodstream — skipping the stomach that wastes gummies and pills. That's how a gentle formula outperforms the harsh stuff.</p>"
+          "card_title": "BETTER NIGHTS AND MORNINGS",
+          "card_text": "<p>Rejuvia combines just 2mg of melatonin per full serving with 5-HTP and botanicals like chamomile, valerian root and passionflower. Our goal is to help you fall asleep, stay asleep and wake up feeling like yourself again.</p>"
         }
       },
       "product_alternatives_v2_home": {
@@ -1282,10 +1282,10 @@
           "image": "shopify://shop_images/rejuvia_founders.avif",
           "caption_1": "RC & Mom · 2019",
           "caption_2": "Co-Founders of Rejuvia",
-          "headline": "Originally For My Mom, Now For Everyone",
-          "paragraph_1": "My mom was in her late 50s and she struggled to sleep from stress, aging and life changes. She couldn't ever sleep through the full night and would always feel like a total zombie in the morning from everything she had tried to help, including gummies, pills and more.",
-          "paragraph_2": "So at the University of Pennsylvania I built an oral sleep spray for her with 13 all-natural ingredients that absorb under your tongue, work fast and keep you asleep through the full night.",
-          "paragraph_3": "All I wanted to do was help her sleep better so she could be herself again. And now, seven years later, it's the nightly ritual for over 500,000 customers across the country. And it all started with just my mom!",
+          "headline": "I Just Wanted My Mom to Sleep Again.",
+          "paragraph_1": "When my mom was in her late 50s, something changed. She went from sleeping just fine to struggling to get a full night's sleep. She'd wake up in the middle of the night and couldn't fall back asleep. She tried gummies, sleeping pills and just about everything else. And even when something worked, she'd wake up the next morning feeling like a zombie.",
+          "paragraph_2": "I hated seeing her go through that. So while I was at the University of Pennsylvania, I created an oral sleep spray for her. All I wanted was for her to sleep through the night, wake up feeling rested and finally feel like herself again.",
+          "paragraph_3": "That was seven years ago. Today, over 500,000 customers have tried Rejuvia, and we're still a family business. If any of my mom's story sounds familiar, I hope Rejuvia can help you, too.",
           "stat1_number": "100%",
           "stat1_label": "Made in the USA",
           "stat2_number": "7 yrs",
@@ -1476,25 +1476,25 @@
           "bullet_1": {
             "type": "bullet",
             "settings": {
-              "text": "Fall asleep fast after spraying under your tongue"
+              "text": "Quiet your mind when you can't stop thinking"
             }
           },
           "bullet_2": {
             "type": "bullet",
             "settings": {
-              "text": "Sleep through the entire night without 3am wake-ups"
+              "text": "Fall asleep faster and stay asleep longer"
             }
           },
           "bullet_3": {
             "type": "bullet",
             "settings": {
-              "text": "Wake up refreshed, not groggy, with a non-habit-forming formula"
+              "text": "Wake up feeling rested and ready for your day"
             }
           },
           "bullet_4": {
             "type": "bullet",
             "settings": {
-              "text": "Made with 100% all-natural, clean ingredients"
+              "text": "Try it for yourself with our 90-day guarantee"
             }
           }
         },
@@ -1505,8 +1505,8 @@
           "bullet_4"
         ],
         "settings": {
-          "heading": "Support Deeper, Restful Nights Naturally",
-          "subhead": "Ditch melatonin gummies and sleeping pills with the one sleep solution that actually works when you need it: Rejuvia.",
+          "heading": "Remember When You Could Just Fall Asleep?",
+          "subhead": "Imagine getting into bed, drifting off to sleep and waking up in the morning feeling like yourself again. That's what we created Rejuvia for.",
           "heading_size": 36,
           "heading_size_mobile": 26,
           "subhead_size": 18,
@@ -1515,7 +1515,7 @@
           "bullet_size_mobile": 17,
           "image": "shopify://shop_images/rejuvia_spray_in_clouds.webp",
           "image_side": "left",
-          "cta_text": "Try Rejuvia Risk-Free",
+          "cta_text": "Shop Now — Save Up to 40%",
           "cta_link": "",
           "scroll_target": ".product-widget-container",
           "show_guarantee": true,

@@ -23,6 +23,17 @@
   assign heading = how_to_use.value.title | default: section.settings.heading
   assign subheading = how_to_use.value.subtitle
   comment
+    Sleep Spray copy (Dec 17 2026 brief): code override because template/metaobject edits aren't shipped from git.
+  endcomment
+  assign hus_ss = false
+  if product.handle == 'sleep-spray'
+    assign hus_ss = true
+    assign heading = 'Better Sleep Is Just a Few Sprays Away'
+    assign subheading = 'No pills to swallow. No gummies to chew. No bedtime drinks to prepare. Just keep Rejuvia on your nightstand and use it 10–15 minutes before bed.'
+    assign hus_titles = 'Spray|Hold|Unwind' | split: '|'
+    assign hus_lines = 'Spray Rejuvia 6–8 times under your tongue or inside your cheek.|Hold for 5–10 seconds and enjoy the refreshing mint flavor.|Swallow, turn off the lights and settle into bed.' | split: '|'
+  endif
+  comment
     Section background follows the product's sub-base colour (a softer tint of the
     accent), falling back to the section's own background_color setting.
   endcomment
@@ -105,8 +116,13 @@
             {%- endif -%}
           </div>
           <div class="hus__body">
-            <p class="hus__label">STEP {{ forloop.index }}</p>
-            {%- if step.description != blank -%}<div class="hus__text">{{ step.description | newline_to_br }}</div>{%- endif -%}
+            {%- if hus_ss -%}
+              <p class="hus__label">STEP {{ forloop.index }} — {{ hus_titles[forloop.index0] }}</p>
+              <div class="hus__text">{{ hus_lines[forloop.index0] }}</div>
+            {%- else -%}
+              <p class="hus__label">STEP {{ forloop.index }}</p>
+              {%- if step.description != blank -%}<div class="hus__text">{{ step.description | newline_to_br }}</div>{%- endif -%}
+            {%- endif -%}
           </div>
         </div>
       {%- endfor -%}

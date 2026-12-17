@@ -84,6 +84,16 @@
     endif
     assign gs_sub = '90-Day Money-Back Guarantee · No Subscription'
   endif
+  comment
+    Homepage: objection-led copy (Dec 17 2026 brief). Icon, background and button destination stay as set.
+  endcomment
+  assign gs_home = false
+  if template.name == 'index'
+    assign gs_home = true
+    assign gs_title = 'Already Tried Sleep Products That Didn’t Work?'
+    assign gs_btn = 'Give Rejuvia a Try'
+    assign gs_sub = '90-Day Money-Back Guarantee'
+  endif
 -%}
 {%- capture gs_ring_check -%}<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke="{{ section.settings.accent_color | default: '#5d215f' }}" stroke-width="3" fill="none"/><path d="M15 24.5l6 6 12-13" stroke="{{ section.settings.accent_color | default: '#5d215f' }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>{%- endcapture -%}
 {%- capture gs_gold_check -%}<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 12.5l5 5 11-12" stroke="#fab851" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
@@ -102,6 +112,10 @@
     {%- if gs_b1 -%}
       <p class="gs__desc gs__desc--lead">We know how frustrating it is to spend money on sleep products only to find yourself wide awake at 3 AM again.</p>
       <p class="gs__desc">That&rsquo;s why we give you 90 days to try Rejuvia for yourself. If you&rsquo;re not sleeping better, contact us within 90 days of your first purchase to arrange a return and refund. Even opened bottles are covered.</p>
+    {%- elsif gs_home -%}
+      <p class="gs__desc gs__desc--lead">We know how frustrating it is to spend money on another sleep product only to find yourself wide awake at 3 AM again.</p>
+      <p class="gs__desc gs__desc--lead">That&rsquo;s why your first Rejuvia order comes with a <strong>90-day money-back guarantee</strong>. Try it for yourself and see how you sleep and how you feel the next morning.</p>
+      <p class="gs__desc">If you&rsquo;re not sleeping better, simply contact us within 90 days of purchase to arrange a return and refund.</p>
     {%- elsif section.settings.description != blank -%}<p class="gs__desc">{{ section.settings.description }}</p>{%- endif -%}
 
     <div class="gs__cta">

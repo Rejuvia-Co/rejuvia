@@ -4,17 +4,36 @@
 {% assign base_colour = currentProduct.metafields.custom.base_colour %}
 {% assign ingredients = currentProduct.metafields.custom.key_ingredients.value %}
 
+{%- comment -%} Sleep Spray product page copy (Dec 17 2026 brief). Landing pages (no product object) are untouched. {%- endcomment -%}
+{%- liquid
+  assign ki_ss = false
+  assign ki_heading = section.settings.heading | default: 'The key ingredients'
+  assign ki_btn = section.settings.button_label
+  assign ki_cta = section.settings.cta_text
+  if product.handle == 'sleep-spray' and ingredients.size == 6
+    assign ki_ss = true
+    assign ki_heading = 'What’s in 8 Sprays?'
+    assign ki_btn = 'View Supplement Facts'
+    assign ki_cta = 'Choose Your Supply'
+    assign ki_titles = 'Melatonin · 2 mg|5-HTP · 500 mcg|Valerian Root|Ginkgo Biloba|Chamomile|Skullcap' | split: '|'
+    assign ki_descs = 'Melatonin is a hormone your body naturally produces as part of its sleep-wake cycle.|Your body uses 5-HTP to make serotonin. Each full serving contains half a milligram.|You may recognize valerian from bedtime teas. We use the root in our botanical blend.|We use an extract made from the leaves of the ginkgo tree.|The same flower you’ll find in many evening teas is part of our botanical blend.|Our blend includes dried skullcap herb alongside passionflower, hops and lemon balm.' | split: '|'
+  endif
+-%}
 {% if ingredients != blank %}
 <section class="key-ingredients-v2"{% if base_colour != blank %} style="--base-colour: {{ base_colour }};"{% endif %}>
   <div class="key-ingredients-v2__container">
 
     <div class="key-ingredients-v2__header">
-      <h2 class="key-ingredients-v2__title">{{ section.settings.heading | default: 'The key ingredients' }}</h2>
-      {% if section.settings.button_label != blank %}
-        <button type="button" class="key-ingredients-v2__btn key-ingredients-v2__btn--desktop" data-open-supplement-popup>{{ section.settings.button_label }}</button>
+      <h2 class="key-ingredients-v2__title">{{ ki_heading }}</h2>
+      {% if ki_btn != blank %}
+        <button type="button" class="key-ingredients-v2__btn key-ingredients-v2__btn--desktop" data-open-supplement-popup>{{ ki_btn }}</button>
       {% endif %}
     </div>
 
+    {%- if ki_ss -%}
+      <style>.key-ingredients-v2__intro{margin:-16px 0 0;max-width:720px;font-size:17px;line-height:1.55;color:#3D2F3C}@media screen and (max-width:749px){.key-ingredients-v2__intro{order:1;margin-top:-12px;font-size:16px}}</style>
+      <p class="key-ingredients-v2__intro">Eight sprays make one full serving. That&rsquo;s 2 mg of melatonin, 500 mcg of 5-HTP and 16 mg of our botanical blend. The 16 mg is the total for the blend.</p>
+    {%- endif -%}
     <div class="key-ingredients-v2__grid">
       {% for ingredient in ingredients %}
         <div class="key-ingredients-v2__card">
@@ -28,7 +47,9 @@
             </div>
           {% endif %}
           <div class="key-ingredients-v2__card-content">
-            {% if ingredient.title != blank %}
+            {% if ki_ss %}
+              <h3 class="key-ingredients-v2__card-title">{{ ki_titles[forloop.index0] }}</h3>
+            {% elsif ingredient.title != blank %}
               <h3 class="key-ingredients-v2__card-title">{{ ingredient.title }}</h3>
             {% endif %}
             {%- comment -%} Optional per-ingredient description override (for landing pages
@@ -44,7 +65,9 @@
                 {%- endif -%}
               {%- endif -%}
             {%- endfor -%}
-            {% if desc_override != blank %}
+            {% if ki_ss %}
+              <div class="key-ingredients-v2__card-desc"><p>{{ ki_descs[forloop.index0] }}</p></div>
+            {% elsif desc_override != blank %}
               <div class="key-ingredients-v2__card-desc">{{ desc_override }}</div>
             {% elsif ingredient.description != blank %}
               <div class="key-ingredients-v2__card-desc">{{ ingredient.description | metafield_tag }}</div>
@@ -54,16 +77,16 @@
       {% endfor %}
     </div>
 
-    {% if section.settings.button_label != blank %}
+    {% if ki_btn != blank %}
       <div class="key-ingredients-v2__mobile-btn">
-        <button type="button" class="key-ingredients-v2__btn" data-open-supplement-popup>{{ section.settings.button_label }}</button>
+        <button type="button" class="key-ingredients-v2__btn" data-open-supplement-popup>{{ ki_btn }}</button>
       </div>
     {% endif %}
 
     {% comment %} CTA — scrolls up to the product widget; colour follows base_colour {% endcomment %}
-    {% if section.settings.cta_text != blank %}
+    {% if ki_cta != blank %}
       <div class="key-ingredients-v2__cta">
-        <button type="button" class="key-ingredients-v2__cta-btn" data-ki-scrolltop>{{ section.settings.cta_text }}</button>
+        <button type="button" class="key-ingredients-v2__cta-btn" data-ki-scrolltop>{{ ki_cta }}</button>
         {% if section.settings.cta_subtext != blank %}
           <div class="key-ingredients-v2__cta-note">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="13" viewBox="0 0 14 11" fill="none" aria-hidden="true">

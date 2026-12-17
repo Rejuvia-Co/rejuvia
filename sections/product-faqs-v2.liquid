@@ -131,7 +131,108 @@
     {%- endif -%}
 
     <div class="pfaq-v2-list">
-      {%- if faq_blocks.size > 0 -%}
+      {%- comment -%} Sleep Spray product page: 11 questions from the Dec 17 2026 copy brief (code, because metafield/template edits aren't shipped from git). {%- endcomment -%}
+      {%- if template.name == 'product' and product.handle == 'sleep-spray' -%}
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>What if I fall asleep fine but wake up at 3 AM?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>You’re not alone. Waking up in the middle of the night was the most common sleep struggle in our new customer survey.</p><p>For many people, falling asleep is the easy part. It’s waking up a few hours later, staring at the clock and struggling to get back to sleep that’s so frustrating.</p><p>We designed Rejuvia to help you fall asleep and stay asleep longer.</p></div>
+          </div>
+        </div>
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>What if my mind won’t shut off at night?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>You’re exhausted all day. Then your head hits the pillow and you start running through tomorrow’s to-do list.</p><p>We created Rejuvia to help you unwind before bed. The formula includes chamomile, passionflower, lemon balm and valerian root.</p></div>
+          </div>
+        </div>
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>How quickly does Rejuvia work?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>We recommend using Rejuvia 10–15 minutes before bed. That’s when to take it. How quickly you feel the effects varies from person to person.</p><p>Spray 6–8 times under your tongue, hold for 5–10 seconds and swallow.</p></div>
+          </div>
+        </div>
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>Will I wake up feeling groggy?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>How you feel the next morning matters, too. Each full serving contains 2 mg of melatonin. Everyone responds differently, and some people may still feel drowsy the next day.</p></div>
+          </div>
+        </div>
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>Is Rejuvia just melatonin in a spray?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>No. Each full serving combines 2 mg of melatonin with 500 mcg of 5-HTP and a botanical blend that includes valerian root, chamomile, passionflower and lemon balm. It has a light peppermint taste.</p></div>
+          </div>
+        </div>
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>Can I take Rejuvia with my medications or other sleep supplements?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>Check with your pharmacist or healthcare professional before combining Rejuvia with medications or other supplements. Share the Supplement Facts label so they can review the full formula with you.</p></div>
+          </div>
+        </div>
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>Is Rejuvia habit-forming?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>Rejuvia is a dietary supplement. If you’re concerned about dependence or plan to use it regularly, talk with your healthcare professional about the ingredients and your sleep routine.</p></div>
+          </div>
+        </div>
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>How long does one bottle last?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>Each bottle contains 240 sprays. That’s 30 nights at eight sprays a night or 40 nights at six.</p></div>
+          </div>
+        </div>
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>Do I have to subscribe?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>No. Choose a one-time purchase or subscribe for additional savings and automatic deliveries. You can skip deliveries, change your delivery date, pause or cancel through your account.</p></div>
+          </div>
+        </div>
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>How soon will I receive my order?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>Orders typically ship from the USA within one business day and arrive in 2–3 business days. US shipping is free on orders over $59.</p></div>
+          </div>
+        </div>
+        <div class="pfaq-v2-item" data-pfaq-v2-item>
+          <button class="pfaq-v2-question" type="button" aria-expanded="false">
+            <span>What if Rejuvia doesn’t work for me?</span>
+            <svg class="pfaq-v2-question-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="pfaq-v2-answer">
+            <div class="pfaq-v2-answer-inner"><p>Your first order is covered by our 90-day money-back guarantee. Email <a href="mailto:hello@rejuvia.co">hello@rejuvia.co</a> within 90 days of purchase to get return authorization and instructions. You’ll cover return shipping, and original shipping charges are nonrefundable.</p><p><a href="/policies/refund-policy">View the return policy</a></p></div>
+          </div>
+        </div>
+      {%- elsif faq_blocks.size > 0 -%}
       {% for b in faq_blocks %}
         <div class="pfaq-v2-item{% if section.settings.open_first and forloop.first %} is-open{% endif %}" data-pfaq-v2-item {{ b.shopify_attributes }}>
           <button class="pfaq-v2-question" type="button" aria-expanded="{% if section.settings.open_first and forloop.first %}true{% else %}false{% endif %}">

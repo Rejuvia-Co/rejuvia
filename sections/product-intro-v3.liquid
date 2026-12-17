@@ -1,3 +1,7 @@
+{%- comment -%} Sleep Spray: this slot shows the homepage 'Tried Everything For Sleep?' content instead of the speed checklist (Dec 17 2026 copy brief). Other products keep the metafield-driven intro. {%- endcomment -%}
+{%- if product.handle == 'sleep-spray' -%}
+{%- render 'tried-everything', te_id: section.id -%}
+{%- else -%}
 {{ 'product-intro-v3.css' | asset_url | stylesheet_tag }}
 
 {% assign currentProduct = product %}
@@ -71,6 +75,8 @@
   </div>
 </section>
 {% endif %}
+
+{%- endif -%}
 
 {% schema %}
 {

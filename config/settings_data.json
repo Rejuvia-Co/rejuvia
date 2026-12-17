@@ -839,82 +839,91 @@
           "tp_badge": "Verified"
         }
       },
-      "product_alternatives_v2_home": {
-        "type": "product-alternatives-v2",
-        "settings": {
-          "source_product": "sleep-spray",
-          "heading": "Rejuvia is the better way",
-          "bg_color": "#ffffff",
-          "icon_size": 84,
-          "comp_1_image": "shopify://shop_images/REJUVIA_2.0_WEB_FINAL_GRAPHICS_7.png",
-          "comp_2_image": "shopify://shop_images/REJUVIA_2.0_WEB_FINAL_GRAPHICS_6.png",
-          "comp_3_image": "shopify://shop_images/REJUVIA_2.0_WEB_FINAL_GRAPHICS_8.png",
-          "cta_text": "Try Rejuvia risk-free",
-          "cta_subtext": "90-Day Money-Back Guarantee",
-          "cta_target": ""
-        }
-      },
       "faqs_v2_BYWkfd": {
         "type": "faq-center",
         "blocks": {
-          "faq_A7twnN": {
+          "faq_home_01": {
             "type": "faq",
             "settings": {
-              "question": "How fast will I feel Rejuvia working?",
-              "answer": "<p>Because the spray absorbs under your tongue, it skips your stomach completely and gets to work faster than pills and gummies. That said, if you've been dealing with bad sleep for years, give it a full 10-14 nights of consistent use. The ingredients build on each other and the deeper, full-night sleep typically kicks in by the end of week two.</p>"
+              "question": "What if I fall asleep fine but wake up at 3 AM?",
+              "answer": "<p>You’re not alone. Waking up in the middle of the night was the most common sleep struggle in our new customer survey.</p><p>For many people, falling asleep is the easy part. It’s waking up a few hours later, staring at the clock and struggling to get back to sleep that’s so frustrating.</p><p>We designed Rejuvia to help you fall asleep and stay asleep longer.</p>"
             }
           },
-          "faq_kPjUwi": {
+          "faq_home_02": {
             "type": "faq",
             "settings": {
-              "question": "Will I wake up groggy in the morning?",
-              "answer": "<p>Most customers don't, and this is the #1 reason people switch to Rejuvia. We use a low 2mg dose of melatonin (most gummies pack 5-10mg, which is what causes the morning hangover) paired with 12 natural sleep herbs that calm your mind without knocking you out cold. You'll wake up rested, not foggy.</p>"
+              "question": "What if my mind won’t shut off at night?",
+              "answer": "<p>You’re exhausted all day. Then your head hits the pillow and you start running through tomorrow’s to-do list.</p><p>We created Rejuvia to help you unwind before bed. The formula includes chamomile, passionflower, lemon balm and valerian root.</p>"
             }
           },
-          "faq_bnfb6i": {
+          "faq_home_03": {
             "type": "faq",
             "settings": {
-              "question": "Is Rejuvia habit-forming? Will I become dependent on it?",
-              "answer": "<p>Not at all. Rejuvia is non-habit-forming, and you can use it every night or only when you need it. Most of our customers use it nightly as part of their wind-down routine because they love how they feel, not because they have to. Plenty of customers also use it 3-4 nights a week or only when travel and stress throw off their sleep.</p>"
+              "question": "How quickly does Rejuvia work?",
+              "answer": "<p>We recommend using Rejuvia 10–15 minutes before bed. That’s when to take it. How quickly you feel the effects varies from person to person.</p><p>Spray 6–8 times under your tongue, hold for 5–10 seconds and swallow.</p>"
             }
           },
-          "faq_iaepJi": {
+          "faq_home_04": {
             "type": "faq",
             "settings": {
-              "question": "What's actually in Rejuvia? Is it just melatonin?",
-              "answer": "<p>Nope, and that's the whole point. Most sleep products are just a big dose of melatonin and call it a day. Rejuvia has 13 all-natural ingredients working together: a low 2mg of melatonin, plus 5-HTP, valerian root, passionflower, chamomile, lemon balm, skullcap, magnolia bark, hops, cramp bark, ginkgo biloba, peppermint, and feverfew. That's why it works on falling asleep, staying asleep, and waking up refreshed instead of just one of the three.</p><p></p>"
+              "question": "Will I wake up feeling groggy?",
+              "answer": "<p>How you feel the next morning matters, too. Each full serving contains 2 mg of melatonin. Everyone responds differently, and some people may still feel drowsy the next day.</p>"
             }
           },
-          "faq_Yd6Xga": {
+          "faq_home_05": {
             "type": "faq",
             "settings": {
-              "question": "What if it doesn't work for me?",
-              "answer": "<p>You're covered by our 90-day money-back guarantee on your first order, no questions asked. If you try Rejuvia for a few weeks and don't love it, just email us at <a href=\"mailto:hello@rejuvia.co\">hello@rejuvia.co</a> and we'll refund you. We'd rather earn your trust than hold your money.</p>"
+              "question": "Is Rejuvia just melatonin in a spray?",
+              "answer": "<p>No. Each full serving combines 2 mg of melatonin with 500 mcg of 5-HTP and a botanical blend that includes valerian root, chamomile, passionflower and lemon balm. It has a light peppermint taste.</p>"
             }
           },
-          "faq_YArTEw": {
+          "faq_home_06": {
             "type": "faq",
             "settings": {
-              "question": "Is this a subscription? Can I cancel anytime?",
-              "answer": "<p>You can buy Rejuvia as a one-time order or as a subscription, your choice. If you go with a subscription, you can pause, skip, change your delivery date, or cancel anytime from your account in 30 seconds. No phone calls, no hoops, no \"sorry to see you go\" survey. We hate that stuff too.</p>"
+              "question": "Is Rejuvia habit-forming?",
+              "answer": "<p>Rejuvia is a dietary supplement. If you’re concerned about dependence or plan to use it regularly, talk with your healthcare professional about the ingredients and your sleep routine.</p>"
             }
           },
-          "faq_eCabn9": {
+          "faq_home_07": {
             "type": "faq",
             "settings": {
-              "question": "How long does one bottle last and when will my order arrive?",
-              "answer": "<p>Each bottle has 240 sprays, which lasts about 30-35 nights at the recommended 6-8 sprays per night. We ship every order within 24 hours and most orders arrive within 2-3 business days. Every order over $59 ships free in the U.S.</p>"
+              "question": "What if I’ve already tried everything and nothing works?",
+              "answer": "<p>If you’ve already tried gummies, magnesium or bedtime teas, it makes sense to wonder what’s different. Rejuvia combines several ingredients in a liquid spray you take under your tongue.</p><p>Your first order comes with a 90-day money-back guarantee. Email <a href=\"mailto:hello@rejuvia.co\">hello@rejuvia.co</a> within 90 days of purchase for return instructions.</p>"
+            }
+          },
+          "faq_home_08": {
+            "type": "faq",
+            "settings": {
+              "question": "Do I have to subscribe?",
+              "answer": "<p>No. Choose a one-time purchase or subscribe for additional savings and automatic deliveries. You can skip deliveries, change your delivery date, pause or cancel through your account.</p>"
+            }
+          },
+          "faq_home_09": {
+            "type": "faq",
+            "settings": {
+              "question": "How long does one bottle last?",
+              "answer": "<p>Each bottle contains 240 sprays. That’s 30 nights at eight sprays a night or 40 nights at six.</p>"
+            }
+          },
+          "faq_home_10": {
+            "type": "faq",
+            "settings": {
+              "question": "How soon will I receive my order?",
+              "answer": "<p>Orders typically ship from the USA within one business day and arrive in 2–3 business days. US shipping is free on orders over $59.</p>"
             }
           }
         },
         "block_order": [
-          "faq_A7twnN",
-          "faq_kPjUwi",
-          "faq_bnfb6i",
-          "faq_iaepJi",
-          "faq_Yd6Xga",
-          "faq_YArTEw",
-          "faq_eCabn9"
+          "faq_home_01",
+          "faq_home_02",
+          "faq_home_03",
+          "faq_home_04",
+          "faq_home_05",
+          "faq_home_06",
+          "faq_home_07",
+          "faq_home_08",
+          "faq_home_09",
+          "faq_home_10"
         ],
         "name": "FAQs V2",
         "settings": {
@@ -1399,8 +1408,8 @@
             "settings": {
               "image": "shopify://shop_images/how_to_use_rejuvia_1.webp",
               "backdrop_color": "#f7edec",
-              "label": "STEP 1",
-              "text": "<p>Spray Rejuvia 6–8 times under your tongue or inside your cheek</p>"
+              "label": "STEP 1 — SPRAY",
+              "text": "<p>Spray Rejuvia 6–8 times under your tongue or inside your cheek.</p>"
             }
           },
           "step_i7qPND": {
@@ -1408,8 +1417,8 @@
             "settings": {
               "image": "shopify://shop_images/how_to_use_rejuvia_2.webp",
               "backdrop_color": "#f5f0f0",
-              "label": "STEP 2",
-              "text": "<p>Hold Rejuvia  in your mouth for at least 5–10 seconds</p>"
+              "label": "STEP 2 — HOLD",
+              "text": "<p>Hold for 5–10 seconds and enjoy the refreshing mint flavor.</p>"
             }
           },
           "step_AyzCTT": {
@@ -1417,8 +1426,8 @@
             "settings": {
               "image": "shopify://shop_images/how_to_use_rejuvia_3.webp",
               "backdrop_color": "#f7edec",
-              "label": "STEP 3",
-              "text": "<p>Swallow and get ready to drift off to a deep, peaceful sleep</p>"
+              "label": "STEP 3 — UNWIND",
+              "text": "<p>Swallow, turn off the lights and settle into bed.</p>"
             }
           }
         },
@@ -1430,8 +1439,8 @@
         "name": "How To Use (Steps)",
         "settings": {
           "background_color": "#f5f5fb",
-          "heading": "How To Use Rejuvia",
-          "subheading": "Use 10–15 minutes before bed for the best results",
+          "heading": "Better Sleep Is Just a Few Sprays Away",
+          "subheading": "No pills to swallow. No gummies to chew. No bedtime drinks to prepare. Just keep Rejuvia on your nightstand and use it 10–15 minutes before bed.",
           "heading_size": 36,
           "heading_size_mobile": 26,
           "subheading_size": 18,
@@ -1484,7 +1493,6 @@
       "real_stories_v2_CKGqJy",
       "formulated_home",
       "how_to_use_steps_home",
-      "product_alternatives_v2_home",
       "founder_story_v2_jEGKjY",
       "product_widget_v2_m3pTph",
       "customer_testimonials_video_home",

@@ -8,11 +8,23 @@
   sticky behaviour from the stylesheet).
 {%- endcomment -%}
 
-<div class="templateProduct product-widget-container">
-    {% assign currentProduct = section.settings.selected_product %}
-    {% if currentProduct == blank %}
-        {% assign currentProduct = product %}
-    {% endif %}
+{%- liquid
+    assign currentProduct = section.settings.selected_product
+    if currentProduct == blank
+        assign currentProduct = product
+    endif
+    comment
+      Sleep Spray on the product page + homepage: new buy box (snippets/pdp-buybox) replaces
+      the block loop. Other products, the story page and other templates keep the blocks.
+    endcomment
+    assign use_pbb = false
+    if currentProduct.handle == 'sleep-spray'
+        if template.name == 'product' or template.name == 'index'
+            assign use_pbb = true
+        endif
+    endif
+-%}
+<div class="templateProduct product-widget-container{% if use_pbb %} pw-bb{% endif %}">
 
     {% assign base_colour = currentProduct.metafields.custom.base_colour %}
 
@@ -123,6 +135,9 @@
             {% comment %} Render blocks in order {% endcomment %}
             {% assign product_form_id = currentProduct.id %}
 
+            {%- if use_pbb -%}
+              {%- render 'pdp-buybox', currentProduct: currentProduct, section: section, product_form_id: product_form_id -%}
+            {%- else -%}
             {% for block in section.blocks %}
                 {% case block.type %}
 
@@ -378,6 +393,7 @@
 
                 {% endcase %}
             {% endfor %}
+            {%- endif -%}
 
             </div>
      
@@ -406,6 +422,31 @@
 </div>
 
 {% render 'supplement-label-popup', product: currentProduct %}
+
+{%- if use_pbb -%}
+<style>
+  /* New buy box layout (design handoff): gallery flexible + sticky, buy box 520px, 64px gap, max 1160. */
+  @media (min-width: 990px) {
+    .product-widget-container.pw-bb .product-wrap { max-width: 1160px; gap: 64px; }
+    .product-widget-container.pw-bb .gallery-wrapper { width: auto; flex: 1 1 auto; min-width: 0; top: 24px; }
+    .product-widget-container.pw-bb .product-wrap .product-info { width: 520px; flex: 0 0 520px; }
+  }
+  .product-widget-container.pw-bb .product-info .product-top { display: none; }
+  /* Gallery details from the handoff */
+  .product-widget-container.pw-bb .pgal__main { border-radius: 20px; }
+  .product-widget-container.pw-bb .pgal__thumb.is-active { border: 2px solid #672666; }
+  .product-widget-container.pw-bb .pgal { --pgal-arrow: 36px; --pgal-arrow-gap: 2px; }
+  .product-widget-container.pw-bb .pgal__dots { gap: 6px; align-items: center; }
+  .product-widget-container.pw-bb .pgal__dot { width: 7px; height: 7px; border-radius: 100px; background: #d9cfe3; transition: width .15s ease, background .15s ease; }
+  .product-widget-container.pw-bb .pgal__dot.is-active { width: 18px; background: #672666; }
+  @media (max-width: 749px) {
+    .product-widget-container.pw-bb { padding-left: 16px; padding-right: 16px; }
+    .product-widget-container.pw-bb .pgal { --pgal-arrow: 28px; --pgal-arrow-gap: 2px; }
+    .product-widget-container.pw-bb .pgal__main { border-radius: 16px; }
+    .product-widget-container.pw-bb .product-info { text-align: left; }
+  }
+</style>
+{%- endif -%}
 
 {% unless request.page_type == 'product' %}
 <style>

@@ -1,0 +1,455 @@
+{%- comment -%}
+  Sleep Spray buy box (design handoff "PDP buybox", Dec 2026).
+  Rendered by product-widget-core-oct5 in place of the block loop for Sleep Spray on the
+  product page and the homepage. Prices are read live: one-time = variant price, subscribe =
+  the variant's preselected Skio plan (custom.preselected_selling_plan), compare-at = variant
+  compare_at_price (falls back to the one-time price). Nothing here is hard-coded per price.
+  Params: currentProduct, section, product_form_id
+{%- endcomment -%}
+{%- liquid
+  assign pbb = 'pbb-' | append: section.id
+  assign max_save = 0
+  assign rating = currentProduct.metafields.okendo.summaryData.reviewAverageValue | plus: 0
+  if rating == 0
+    assign rating = 4.5
+  endif
+  assign full_stars = rating | floor
+  assign star_rem = rating | minus: full_stars
+  assign half_star = false
+  if star_rem >= 0.25 and star_rem < 0.75
+    assign half_star = true
+  elsif star_rem >= 0.75
+    assign full_stars = full_stars | plus: 1
+  endif
+  assign half_index = full_stars | plus: 1
+  assign qpb_list = ''
+  assign title_tag = 'h1'
+  if template.name == 'index'
+    assign title_tag = 'h2'
+  endif
+-%}
+{%- capture star_path -%}M3.85124 15.9392C3.43952 16.1504 2.97233 15.7803 3.05553 15.3078L3.94083 10.2626L0.183091 6.68298C-0.167831 6.34806 0.0145632 5.73581 0.484948 5.66968L5.70931 4.9273L8.03883 0.31199C8.24895 -0.103997 8.81747 -0.103997 9.0276 0.31199L11.3571 4.9273L16.5815 5.66968C17.0519 5.73581 17.2343 6.34806 16.8823 6.68298L13.1256 10.2626L14.0109 15.3078C14.0941 15.7803 13.6269 16.1504 13.2152 15.9392L8.53161 13.5329L3.85124 15.9392Z{%- endcapture -%}
+{%- capture check_circle -%}<svg class="pbb__cc" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#4a1b49"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture small_check -%}<svg class="pbb__sc" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#672666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+
+{%- comment -%} Per-variant price data (also drives the JS) {%- endcomment -%}
+{%- capture pbb_json -%}[
+{%- for v in currentProduct.variants -%}
+  {%- liquid
+    assign servings = v.title | split: ' ' | first | plus: 0
+    assign bottles = servings | divided_by: 30
+    if bottles < 1
+      assign bottles = forloop.index
+    endif
+    assign plan_id = v.metafields.custom.preselected_selling_plan | append: ''
+    assign sub_price = nil
+    assign sub_plan = ''
+    for alloc in v.selling_plan_allocations
+      assign aid = alloc.selling_plan.id | append: ''
+      if aid == plan_id
+        assign sub_price = alloc.price
+        assign sub_plan = aid
+      endif
+    endfor
+    if sub_price == nil and v.selling_plan_allocations.size > 0
+      assign sub_price = v.selling_plan_allocations.first.price
+      assign sub_plan = v.selling_plan_allocations.first.selling_plan.id
+    endif
+    assign compare = v.compare_at_price | default: v.price
+    if compare < v.price
+      assign compare = v.price
+    endif
+    assign card_price = v.price
+    if sub_price
+      assign card_price = sub_price
+      assign s_pct = compare | minus: sub_price | times: 100.0 | divided_by: compare | round
+      if s_pct > max_save
+        assign max_save = s_pct
+      endif
+    endif
+    assign card_pb = card_price | divided_by: bottles | money_without_trailing_zeros
+    assign qpb_list = qpb_list | append: card_pb | append: '/bottle' | append: '|'
+    if forloop.first
+      assign f_bottles = bottles
+      assign f_one = v.price
+      assign f_compare = compare
+      assign f_sub = sub_price
+      assign f_plan = sub_plan
+      assign f_id = v.id
+    endif
+  -%}
+  {"id":{{ v.id }},"bottles":{{ bottles }},"one":{{ v.price }},"compare":{{ compare }},"sub":{{ sub_price | default: 'null' }},"plan":{{ sub_plan | json }},"available":{{ v.available }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]{%- endcapture -%}
+{%- liquid
+  # Server-rendered default state (1st variant, subscribe) so prices show before JS runs.
+  assign qpbs = qpb_list | split: '|'
+  assign i_price = f_one
+  assign i_plan = ''
+  if f_sub
+    assign i_price = f_sub
+    assign i_plan = f_plan
+    assign i_sub_pct = f_compare | minus: f_sub | times: 100.0 | divided_by: f_compare | round
+    assign i_sub_save = f_compare | minus: f_sub | money_without_trailing_zeros
+  endif
+  assign i_pct = f_compare | minus: i_price | times: 100.0 | divided_by: f_compare | round
+  assign i_pb = i_price | divided_by: f_bottles | money_without_trailing_zeros
+  assign i_cpb = f_compare | divided_by: f_bottles | money_without_trailing_zeros
+-%}
+
+<div class="pbb" id="{{ pbb }}">
+<style>
+  #{{ pbb }} { --pbb-purple:#672666; --pbb-ink:#171512; --pbb-body:#3d3a45; --pbb-muted:#5a5664; --pbb-strike:#8a8597; --pbb-green:#1f7a3d; --pbb-border:#e2dbe9; --pbb-tint:#faf7fc; --pbb-line:#d9cfe3; --pbb-acc:#eeeaf3;
+    display:flex; flex-direction:column; gap:32px; text-align:left; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; color:var(--pbb-ink); }
+  #{{ pbb }} *, #{{ pbb }} *::before, #{{ pbb }} *::after { box-sizing:border-box; }
+  #{{ pbb }} button { font-family:inherit; }
+  #{{ pbb }} :is(button,[role="radio"]):focus-visible { outline:3px solid #b98ad8; outline-offset:2px; }
+  #{{ pbb }} .pbb__top { display:flex; flex-direction:column; gap:14px; }
+  #{{ pbb }} .pbb__rating { display:flex; align-items:center; gap:10px; font-size:16px; line-height:1.2; color:var(--pbb-ink); }
+  #{{ pbb }} .pbb__stars { display:inline-flex; gap:2px; color:var(--pbb-purple); }
+  #{{ pbb }} .pbb__stars svg { width:18px; height:16px; display:block; }
+  #{{ pbb }} .pbb__div { width:1px; height:16px; background:var(--pbb-line); }
+  #{{ pbb }} .pbb__title { margin:0; font-size:44px; font-weight:700; letter-spacing:-0.02em; line-height:1.08; color:var(--pbb-ink); text-transform:none; }
+  #{{ pbb }} .pbb__title sup { font-size:0.38em; font-weight:500; vertical-align:super; position:relative; top:-0.35em; margin-left:1px; line-height:0; }
+  #{{ pbb }} .pbb__price { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+  #{{ pbb }} .pbb__pb { font-size:26px; font-weight:700; line-height:1.1; color:var(--pbb-ink); }
+  #{{ pbb }} .pbb__strike { color:var(--pbb-strike); text-decoration:line-through; font-size:18px; }
+  #{{ pbb }} .pbb__pill { background:var(--pbb-green); color:#fff; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; border-radius:100px; padding:5px 12px; line-height:1.2; }
+  #{{ pbb }} [hidden] { display:none !important; }
+  #{{ pbb }} .pbb__desc { margin:0; font-size:17px; line-height:1.5; color:var(--pbb-body); }
+  #{{ pbb }} .pbb__benefits { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  #{{ pbb }} .pbb__benefits li { display:flex; align-items:center; gap:12px; font-size:17px; line-height:1.35; color:var(--pbb-ink); margin:0; padding:0; }
+  #{{ pbb }} .pbb__benefits li::before { display:none; }
+  #{{ pbb }} .pbb__cc { width:22px; height:22px; flex-shrink:0; }
+  #{{ pbb }} .pbb__label { display:flex; align-items:center; gap:16px; margin:0 0 24px; font-size:14px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--pbb-purple); white-space:nowrap; }
+  #{{ pbb }} .pbb__label::before, #{{ pbb }} .pbb__label::after { content:''; flex:1; height:1px; background:var(--pbb-line); }
+  #{{ pbb }} .pbb__price-group .pbb__label { margin-bottom:16px; }
+  #{{ pbb }} .pbb__qty { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding-top:10px; }
+  #{{ pbb }} .pbb__q { position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; padding:24px 8px 18px; border:1px solid var(--pbb-border); border-radius:14px; background:#fff; cursor:pointer; color:var(--pbb-ink); text-align:center; margin:0; min-width:0; }
+  #{{ pbb }} .pbb__q[aria-pressed="true"] { border:2px solid var(--pbb-purple); background:var(--pbb-tint); padding:23px 7px 17px; }
+  #{{ pbb }} .pbb__tag { position:absolute; top:0; left:50%; transform:translate(-50%,-50%); white-space:nowrap; color:#fff; font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; border-radius:100px; padding:4px 10px; line-height:1.2; }
+  #{{ pbb }} .pbb__tag--starter { background:#8a8597; } #{{ pbb }} .pbb__tag--popular { background:var(--pbb-purple); } #{{ pbb }} .pbb__tag--value { background:var(--pbb-green); }
+  #{{ pbb }} .pbb__qimg { width:84px; height:84px; object-fit:contain; display:block; mix-blend-mode:multiply; }
+  #{{ pbb }} .pbb__qname { font-size:17px; font-weight:600; line-height:1.2; }
+  #{{ pbb }} .pbb__qpb { font-size:16px; font-weight:700; color:var(--pbb-purple); line-height:1.2; }
+  #{{ pbb }} .pbb__qsup { font-size:13px; color:var(--pbb-muted); line-height:1.2; }
+  #{{ pbb }} .pbb__plans { display:flex; flex-direction:column; gap:10px; }
+  #{{ pbb }} .pbb__plan { display:block; width:100%; text-align:left; border:1px solid var(--pbb-border); border-radius:14px; background:#fff; padding:16px 18px; cursor:pointer; color:var(--pbb-ink); margin:0; }
+  #{{ pbb }} .pbb__plan[aria-checked="true"] { border:2px solid var(--pbb-purple); background:var(--pbb-tint); padding:15px 17px; }
+  #{{ pbb }} .pbb__prow { display:flex; align-items:center; gap:12px; }
+  #{{ pbb }} .pbb__radio { width:20px; height:20px; border-radius:50%; border:2px solid #c9c2d3; flex-shrink:0; position:relative; background:#fff; }
+  #{{ pbb }} .pbb__plan[aria-checked="true"] .pbb__radio { border-color:var(--pbb-purple); }
+  #{{ pbb }} .pbb__plan[aria-checked="true"] .pbb__radio::after { content:''; position:absolute; inset:3px; border-radius:50%; background:var(--pbb-purple); }
+  #{{ pbb }} .pbb__pname { flex:1; font-size:17px; font-weight:600; line-height:1.25; }
+  #{{ pbb }} .pbb__pprice { font-size:18px; font-weight:700; white-space:nowrap; }
+  #{{ pbb }} .pbb__pprice .pbb__strike { font-size:14px; font-weight:400; margin-left:4px; }
+  #{{ pbb }} .pbb__perks { list-style:none; margin:10px 0 0; padding:0 0 0 32px; display:flex; flex-direction:column; gap:6px; }
+  #{{ pbb }} .pbb__perks li { display:flex; align-items:center; gap:8px; font-size:14px; line-height:1.35; color:var(--pbb-body); margin:0; padding:0; }
+  #{{ pbb }} .pbb__perks li::before { display:none; }
+  #{{ pbb }} .pbb__sc { width:14px; height:14px; flex-shrink:0; }
+  #{{ pbb }} .pbb__plan[aria-checked="false"] .pbb__perks { display:none; }
+  #{{ pbb }} .pbb__checkout { display:flex; flex-direction:column; gap:14px; }
+  #{{ pbb }} .ship-bar { background:#f6f4f9; border:0; }
+  #{{ pbb }} .pbb__form { margin:0; }
+  #{{ pbb }} .pbb__atc { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; height:64px; border:0; border-radius:100px; background:var(--pbb-purple); color:#fff; font-size:20px; font-weight:600; cursor:pointer; padding:0 24px; margin:0; text-transform:none; letter-spacing:normal; }
+  #{{ pbb }} .pbb__atc:hover { background:#561f55; }
+  #{{ pbb }} .pbb__atc svg { width:20px; height:20px; flex-shrink:0; }
+  #{{ pbb }} .pbb__guar { display:flex; align-items:center; justify-content:center; gap:8px; font-size:16px; color:var(--pbb-ink); margin:0; }
+  #{{ pbb }} .pbb__guar svg { width:16px; height:13px; }
+  #{{ pbb }} .pbb__pay { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+  #{{ pbb }} .pbb__pay .payment-icon { width:38px; height:24px; }
+  #{{ pbb }} .pbb__acc { border-top:1px solid var(--pbb-acc); }
+  #{{ pbb }} .pbb__item { border-bottom:1px solid var(--pbb-acc); }
+  #{{ pbb }} .pbb__ah { margin:0; }
+  #{{ pbb }} .pbb__abtn { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:18px 2px; background:none; border:0; cursor:pointer; font-size:17px; font-weight:600; color:var(--pbb-ink); text-align:left; margin:0; text-transform:none; letter-spacing:normal; line-height:1.3; }
+  #{{ pbb }} .pbb__abtn svg { width:20px; height:20px; flex-shrink:0; transition:transform .2s; }
+  #{{ pbb }} .pbb__abtn[aria-expanded="true"] svg { transform:rotate(180deg); }
+  #{{ pbb }} .pbb__apanel { padding:0 2px 18px; font-size:16px; line-height:1.55; color:var(--pbb-body); }
+  #{{ pbb }} .pbb__apanel p { margin:0 0 10px; } #{{ pbb }} .pbb__apanel p:last-child { margin-bottom:0; }
+  #{{ pbb }} .pbb__apanel img { max-width:100%; height:auto; display:block; margin:0 0 12px; border-radius:12px; }
+  #{{ pbb }} .pbb__apanel ul { margin:0 0 10px; padding-left:20px; }
+  #{{ pbb }} .trusted-by { margin:0; background:#f7f4fb; border-radius:20px; padding:16px 20px; gap:16px; }
+  #{{ pbb }} .trusted-by__avatars { width:150px; justify-content:center; padding-right:0; }
+  #{{ pbb }} .trusted-by__avatar { width:60px; height:60px; margin-left:-15px; }
+  #{{ pbb }} .trusted-by__avatar:first-child { margin-left:0; }
+  #{{ pbb }} .trusted-by__check { background:var(--pbb-purple); right:2px; }
+  #{{ pbb }} .trusted-by__title { font-size:17px; font-weight:700; margin:0 0 2px; color:var(--pbb-ink); }
+  #{{ pbb }} .trusted-by__sub { font-size:15px; color:var(--pbb-muted); }
+  @media (max-width: 749px) {
+    #{{ pbb }} { gap:20px; }
+    #{{ pbb }} .pbb__top { gap:12px; }
+    #{{ pbb }} .pbb__rating { font-size:14px; gap:8px; }
+    #{{ pbb }} .pbb__stars svg { width:16px; height:14px; }
+    #{{ pbb }} .pbb__title { font-size:32px; }
+    #{{ pbb }} .pbb__pb { font-size:22px; }
+    #{{ pbb }} .pbb__strike { font-size:16px; }
+    #{{ pbb }} .pbb__pill { font-size:12px; padding:4px 10px; }
+    #{{ pbb }} .pbb__desc { font-size:15px; }
+    #{{ pbb }} .pbb__benefits li { font-size:15px; gap:10px; }
+    #{{ pbb }} .pbb__cc { width:20px; height:20px; }
+    #{{ pbb }} .pbb__label { font-size:13px; gap:12px; }
+    #{{ pbb }} .pbb__qty { gap:8px; }
+    #{{ pbb }} .pbb__q { border-radius:12px; padding:22px 4px 14px; gap:4px; }
+    #{{ pbb }} .pbb__q[aria-pressed="true"] { padding:21px 3px 13px; }
+    #{{ pbb }} .pbb__tag { font-size:10px; padding:4px 8px; }
+    #{{ pbb }} .pbb__qimg { width:64px; height:64px; }
+    #{{ pbb }} .pbb__qname { font-size:15px; }
+    #{{ pbb }} .pbb__qpb { font-size:14px; }
+    #{{ pbb }} .pbb__qsup { font-size:11px; }
+    #{{ pbb }} .pbb__plan { border-radius:12px; padding:14px; }
+    #{{ pbb }} .pbb__plan[aria-checked="true"] { padding:13px; }
+    #{{ pbb }} .pbb__pname { font-size:15px; }
+    #{{ pbb }} .pbb__pprice { font-size:16px; }
+    #{{ pbb }} .pbb__pprice .pbb__strike { font-size:13px; }
+    #{{ pbb }} .pbb__perks li { font-size:13px; }
+    #{{ pbb }} .pbb__atc { height:58px; font-size:18px; }
+    #{{ pbb }} .pbb__guar { font-size:15px; }
+    #{{ pbb }} .pbb__abtn { padding:16px 2px; font-size:16px; }
+    #{{ pbb }} .pbb__apanel { font-size:15px; }
+    #{{ pbb }} .trusted-by { border-radius:16px; padding:14px 16px; gap:12px; }
+    #{{ pbb }} .trusted-by__avatars { width:92px; }
+    #{{ pbb }} .trusted-by__avatar { width:38px; height:38px; border-width:2px; margin-left:-11px; }
+    #{{ pbb }} .trusted-by__check { width:18px; height:18px; top:-4px; right:-2px; border-width:2px; }
+    #{{ pbb }} .trusted-by__check svg { width:10px; height:10px; }
+    #{{ pbb }} .trusted-by__title { font-size:15px; line-height:1.25; }
+    #{{ pbb }} .trusted-by__sub { font-size:13px; }
+  }
+</style>
+
+  {%- comment -%} 1. Top group {%- endcomment -%}
+  <div class="pbb__top">
+    <div class="pbb__rating">
+      <span class="pbb__stars" aria-label="{{ rating }} out of 5 stars" role="img">
+        {%- for i in (1..5) -%}
+          {%- if i <= full_stars -%}
+            <svg viewBox="0 0 18 16" aria-hidden="true"><path d="{{ star_path }}" fill="currentColor"/></svg>
+          {%- elsif half_star and i == half_index -%}
+            <svg viewBox="0 0 18 16" aria-hidden="true"><defs><linearGradient id="{{ pbb }}-half"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="#d9cfe3"/></linearGradient></defs><path d="{{ star_path }}" fill="url(#{{ pbb }}-half)"/></svg>
+          {%- else -%}
+            <svg viewBox="0 0 18 16" aria-hidden="true"><path d="{{ star_path }}" fill="#d9cfe3"/></svg>
+          {%- endif -%}
+        {%- endfor -%}
+      </span>
+      <span>{{ rating }} Stars</span>
+      <span class="pbb__div" aria-hidden="true"></span>
+      <span><strong>500,000+</strong> Customers</span>
+    </div>
+
+    <{{ title_tag }} class="pbb__title">Rejuvia<sup>™</sup> Sleep Spray</{{ title_tag }}>
+
+    <div class="pbb__price" aria-live="polite">
+      <span class="pbb__pb" data-pbb-pb>{{ i_pb }}/bottle</span>
+      <span class="pbb__strike" data-pbb-pb-strike{% if i_pct <= 0 %} hidden{% endif %}>{{ i_cpb }}</span>
+      <span class="pbb__pill" data-pbb-pb-pill{% if i_pct <= 0 %} hidden{% endif %}>Save {{ i_pct }}%</span>
+    </div>
+
+    <p class="pbb__desc">Just 6&ndash;8 sprays under your tongue before bed to help you unwind, fall asleep and stay asleep longer.</p>
+
+    <ul class="pbb__benefits">
+      <li>{{ check_circle }}Help quiet your racing mind at bedtime</li>
+      <li>{{ check_circle }}Spend less time tossing and turning</li>
+      <li>{{ check_circle }}Support more restful, uninterrupted sleep</li>
+      <li>{{ check_circle }}Wake up feeling rested and refreshed</li>
+    </ul>
+  </div>
+
+  {%- comment -%} 2. Quantity {%- endcomment -%}
+  <div class="pbb__qty-group pss-supply">
+    <p class="pbb__label" id="{{ pbb }}-qty-label">Choose Your Quantity</p>
+    <div class="pbb__qty" role="group" aria-labelledby="{{ pbb }}-qty-label">
+      {%- for v in currentProduct.variants limit: 3 -%}
+        {%- liquid
+          assign servings = v.title | split: ' ' | first | plus: 0
+          assign bottles = servings | divided_by: 30
+          if bottles < 1
+            assign bottles = forloop.index
+          endif
+          assign vimg = v.featured_media.preview_image | default: v.featured_image | default: currentProduct.featured_image
+        -%}
+        <button type="button" class="pbb__q" data-pbb-qty="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+          {%- case forloop.index -%}
+            {%- when 1 -%}<span class="pbb__tag pbb__tag--starter">Starter</span>
+            {%- when 2 -%}<span class="pbb__tag pbb__tag--popular">Most Popular</span>
+            {%- when 3 -%}<span class="pbb__tag pbb__tag--value">Best Value</span>
+          {%- endcase -%}
+          {%- if vimg -%}
+            <img class="pbb__qimg" src="{{ vimg | image_url: width: 200, format: 'webp' }}" srcset="{{ vimg | image_url: width: 130, format: 'webp' }} 130w, {{ vimg | image_url: width: 200, format: 'webp' }} 200w" sizes="84px" width="84" height="84" alt="" loading="lazy" decoding="async">
+          {%- endif -%}
+          <span class="pbb__qname">{{ bottles }} Bottle{% if bottles > 1 %}s{% endif %}</span>
+          <span class="pbb__qpb" data-pbb-qpb>{{ qpbs[forloop.index0] }}</span>
+          <span class="pbb__qsup">{{ servings }}-Night Supply</span>
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%} 3. Price / plan {%- endcomment -%}
+  <div class="pbb__price-group">
+    <p class="pbb__label" id="{{ pbb }}-plan-label">Choose Your Price</p>
+    <div class="pbb__plans" role="radiogroup" aria-labelledby="{{ pbb }}-plan-label">
+      <div class="pbb__plan" role="radio" tabindex="0" aria-checked="{% if f_sub %}true{% else %}false{% endif %}" data-pbb-plan="subscribe"{% unless f_sub %} hidden{% endunless %}>
+        <div class="pbb__prow">
+          <span class="pbb__radio" aria-hidden="true"></span>
+          <span class="pbb__pname" data-pbb-sub-name>Subscribe &amp; Save {{ i_sub_pct }}%</span>
+          <span class="pbb__pprice"><span data-pbb-sub-price>{{ f_sub | money_without_trailing_zeros }}</span><span class="pbb__strike" data-pbb-sub-strike>{{ f_compare | money_without_trailing_zeros }}</span></span>
+        </div>
+        <ul class="pbb__perks">
+          <li>{{ small_check }}<span data-pbb-freq>Delivered every month</span></li>
+          <li>{{ small_check }}Skip, pause or cancel anytime</li>
+          <li>{{ small_check }}<span data-pbb-save>You save {{ i_sub_save }} on this order</span></li>
+        </ul>
+      </div>
+      <div class="pbb__plan" role="radio" tabindex="-1" aria-checked="{% if f_sub %}false{% else %}true{% endif %}" data-pbb-plan="onetime">
+        <div class="pbb__prow">
+          <span class="pbb__radio" aria-hidden="true"></span>
+          <span class="pbb__pname">One-Time Purchase</span>
+          <span class="pbb__pprice"><span data-pbb-one-price>{{ f_one | money_without_trailing_zeros }}</span><span class="pbb__strike" data-pbb-one-strike{% if f_compare <= f_one %} hidden{% endif %}>{{ f_compare | money_without_trailing_zeros }}</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} 4. Checkout {%- endcomment -%}
+  <div class="pbb__checkout">
+    {% render 'shipping-bar' %}
+    <form action="/cart/add" method="post" enctype="multipart/form-data" id="{{ product_form_id }}" class="pbb__form add-to-cart-form variants" data-productid="{{ currentProduct.id }}">
+      <input type="hidden" name="id" value="{{ f_id }}" data-pbb-id>
+      <input type="hidden" name="selling_plan" value="{{ i_plan }}" data-pbb-sp{% if i_plan == '' %} disabled{% endif %}>
+      <input type="hidden" name="quantity" value="1">
+      <span class="validation-msg hide">This option is sold out.</span>
+      <button type="submit" name="add" class="pbb__atc btn">
+        <span data-pbb-atc>Add to Cart &mdash; {{ i_price | money_without_trailing_zeros }}</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+    <p class="pbb__guar"><svg viewBox="0 0 14 11" aria-hidden="true"><path d="M1.5 5.5l3.8 3.8L12.5 1.5" fill="none" stroke="#c9a14a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>90-Day Money-Back Guarantee</p>
+    {%- assign hidden_pay = section.settings.hidden_payments | default: '' | downcase | replace: ' ', '' | split: ',' -%}
+    <div class="pbb__pay">
+      {%- for type in shop.enabled_payment_types -%}{%- unless hidden_pay contains type -%}{{ type | payment_type_svg_tag: class: 'payment-icon' }}{%- endunless -%}{%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%} 5. Accordions (existing content) {%- endcomment -%}
+  {%- capture chev -%}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#672666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+  <div class="pbb__acc">
+    {%- for i in (1..6) -%}
+      {%- assign a_title = '' -%}{%- assign a_body = '' -%}
+      {%- case i -%}
+        {%- when 1 -%}
+          {%- if currentProduct.metafields.custom.why_rejuvia_works != blank -%}{%- assign a_title = 'Why Rejuvia Works' -%}{%- capture a_body -%}{{ currentProduct.metafields.custom.why_rejuvia_works | metafield_tag }}{%- endcapture -%}{%- endif -%}
+        {%- when 2 -%}
+          {%- if currentProduct.metafields.tabs.directions_for_use != blank -%}{%- assign a_title = 'How To Use' -%}{%- capture a_body -%}<p>{{ currentProduct.metafields.tabs.directions_for_use | newline_to_br }}</p>{%- endcapture -%}{%- endif -%}
+        {%- when 3 -%}
+          {%- assign a_title = 'Ingredients &amp; Taste' -%}
+          {%- capture a_body -%}
+            {%- if currentProduct.metafields.custom.ingredients_image.value != blank -%}
+              {%- assign ingredients_img = currentProduct.metafields.custom.ingredients_image.value -%}
+              <img src="{{ ingredients_img | image_url: width: 800, format: 'webp' }}" srcset="{{ ingredients_img | image_url: width: 400, format: 'webp' }} 400w, {{ ingredients_img | image_url: width: 800, format: 'webp' }} 800w" sizes="(max-width: 749px) 92vw, 520px" width="{{ ingredients_img.width }}" height="{{ ingredients_img.height }}" alt="{{ currentProduct.title | escape }} ingredients" loading="lazy" decoding="async">
+            {%- elsif currentProduct.metafields.tabs.ingredients != blank -%}
+              <p>{{ currentProduct.metafields.tabs.ingredients }}</p>
+            {%- endif -%}
+            <p><strong>Taste:</strong> A refreshing mint flavor.</p>
+            {% render 'supplement-label-button', product: currentProduct %}
+          {%- endcapture -%}
+        {%- when 4 -%}
+          {%- if currentProduct.metafields.custom.guarantee_90_day != blank -%}{%- assign a_title = '90-Day Guarantee' -%}{%- capture a_body -%}{{ currentProduct.metafields.custom.guarantee_90_day | metafield_tag }}{%- endcapture -%}{%- endif -%}
+        {%- when 5 -%}
+          {%- if currentProduct.metafields.tabs.key_benefits != blank -%}{%- assign a_title = 'Shipping &amp; Returns' -%}{%- capture a_body -%}<p>{{ currentProduct.metafields.tabs.key_benefits }}</p>{%- endcapture -%}{%- endif -%}
+        {%- when 6 -%}
+          {%- if currentProduct.metafields.custom.product_faq != blank -%}{%- assign a_title = 'Frequently Asked Questions' -%}{%- capture a_body -%}{{ currentProduct.metafields.custom.product_faq | metafield_tag }}{%- endcapture -%}{%- endif -%}
+      {%- endcase -%}
+      {%- if a_title != '' -%}
+        <div class="pbb__item">
+          <h3 class="pbb__ah"><button type="button" class="pbb__abtn" aria-expanded="false" aria-controls="{{ pbb }}-a{{ i }}" id="{{ pbb }}-b{{ i }}">{{ a_title }}{{ chev }}</button></h3>
+          <div class="pbb__apanel" id="{{ pbb }}-a{{ i }}" role="region" aria-labelledby="{{ pbb }}-b{{ i }}" hidden>{{ a_body }}</div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  {%- comment -%} 6. Social proof {%- endcomment -%}
+  {%- assign used_by_line = currentProduct.metafields.custom.used_by_line.value | default: section.settings.trusted_subtext | remove: '.' -%}
+  {% render 'trusted-by-oct5',
+    title: section.settings.trusted_title,
+    subtext: used_by_line,
+    image_1: section.settings.trusted_image_1,
+    image_2: section.settings.trusted_image_2,
+    image_3: section.settings.trusted_image_3,
+    bg_color: '#f7f4fb',
+    check_color: '#672666' %}
+
+  <script type="application/json" data-pbb-data>{{ pbb_json }}</script>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('{{ pbb }}');
+  if (!root) return;
+  var V = JSON.parse(root.querySelector('[data-pbb-data]').textContent);
+  var state = { q: 0, plan: V[0] && V[0].sub ? 'subscribe' : 'onetime' };
+  var FREQ = { 1: 'every month', 3: 'every 3 months', 6: 'every 6 months' };
+  function money(c) { var d = c / 100; return '$' + (d % 1 === 0 ? d.toFixed(0) : d.toFixed(2)); }
+  function pct(p, c) { return c > p ? Math.round((1 - p / c) * 100) : 0; }
+  function $(s) { return root.querySelector(s); }
+  function setStrike(el, show, cents) { el.textContent = show ? money(cents) : ''; el.hidden = !show; }
+  function priceOf(v, plan) { return plan === 'subscribe' && v.sub != null ? v.sub : v.one; }
+  var subCard = $('[data-pbb-plan="subscribe"]'), oneCard = $('[data-pbb-plan="onetime"]');
+
+  function render() {
+    var v = V[state.q]; if (!v) return;
+    if (v.sub == null && state.plan === 'subscribe') state.plan = 'onetime';
+    subCard.hidden = v.sub == null;
+    var price = priceOf(v, state.plan), save = pct(price, v.compare);
+    /* price line */
+    $('[data-pbb-pb]').textContent = money(price / v.bottles) + '/bottle';
+    setStrike($('[data-pbb-pb-strike]'), save > 0, v.compare / v.bottles);
+    var pill = $('[data-pbb-pb-pill]'); pill.textContent = 'Save ' + save + '%'; pill.hidden = save <= 0;
+    /* quantity cards */
+    root.querySelectorAll('[data-pbb-qty]').forEach(function (b, i) {
+      b.setAttribute('aria-pressed', i === state.q ? 'true' : 'false');
+      var w = V[i]; if (w) b.querySelector('[data-pbb-qpb]').textContent = money(priceOf(w, state.plan) / w.bottles) + '/bottle';
+    });
+    /* plans */
+    if (v.sub != null) {
+      $('[data-pbb-sub-name]').textContent = 'Subscribe & Save ' + pct(v.sub, v.compare) + '%';
+      $('[data-pbb-sub-price]').textContent = money(v.sub);
+      setStrike($('[data-pbb-sub-strike]'), v.compare > v.sub, v.compare);
+      $('[data-pbb-freq]').textContent = 'Delivered ' + (FREQ[v.bottles] || ('every ' + v.bottles + ' months'));
+      $('[data-pbb-save]').textContent = 'You save ' + money(v.compare - v.sub) + ' on this order';
+    }
+    $('[data-pbb-one-price]').textContent = money(v.one);
+    setStrike($('[data-pbb-one-strike]'), v.compare > v.one, v.compare);
+    subCard.setAttribute('aria-checked', state.plan === 'subscribe' ? 'true' : 'false');
+    oneCard.setAttribute('aria-checked', state.plan === 'onetime' ? 'true' : 'false');
+    subCard.tabIndex = state.plan === 'subscribe' ? 0 : -1;
+    oneCard.tabIndex = state.plan === 'onetime' ? 0 : -1;
+    /* form */
+    $('[data-pbb-id]').value = v.id;
+    $('[data-pbb-sp]').value = state.plan === 'subscribe' && v.plan ? v.plan : '';
+    $('[data-pbb-sp]').disabled = !(state.plan === 'subscribe' && v.plan);
+    $('[data-pbb-atc]').textContent = (v.available ? 'Add to Cart — ' : 'Sold Out — ') + money(price);
+  }
+
+  root.querySelectorAll('[data-pbb-qty]').forEach(function (b) {
+    b.addEventListener('click', function () { state.q = +b.getAttribute('data-pbb-qty'); render(); });
+  });
+  [subCard, oneCard].forEach(function (c) {
+    c.addEventListener('click', function () { state.plan = c.getAttribute('data-pbb-plan'); render(); });
+    c.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); c.click(); }
+      if (['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].indexOf(e.key) > -1) {
+        e.preventDefault(); var o = c === subCard ? oneCard : subCard;
+        if (!o.hidden) { o.click(); o.focus(); }
+      }
+    });
+  });
+  root.querySelectorAll('.pbb__abtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+    });
+  });
+  render();
+})();
+</script>

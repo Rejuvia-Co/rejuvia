@@ -675,51 +675,6 @@
           "icon_color": "#672666"
         }
       },
-      "image_text_v2_EEfUyt": {
-        "type": "image-text-v2",
-        "blocks": {
-          "stat_tDYqGy": {
-            "type": "stat",
-            "settings": {
-              "number": "500K+",
-              "label": "Customers Nationwide"
-            }
-          },
-          "stat_X9B8YY": {
-            "type": "stat",
-            "settings": {
-              "number": "8,500+",
-              "label": "Customer Reviews"
-            }
-          },
-          "stat_X9xjwk": {
-            "type": "stat",
-            "settings": {
-              "number": "30+",
-              "label": "Nights Per Bottle"
-            }
-          },
-          "stat_pWVpj3": {
-            "type": "stat",
-            "settings": {
-              "number": "90",
-              "label": "Day Money-Back Guarantee"
-            }
-          }
-        },
-        "block_order": [
-          "stat_tDYqGy",
-          "stat_X9B8YY",
-          "stat_X9xjwk",
-          "stat_pWVpj3"
-        ],
-        "name": "Image with Text V2",
-        "settings": {
-          "heading": "<p>Falling Asleep Is Only Half the Battle</p>",
-          "description": "<p>Getting to sleep is one thing. Staying asleep is another.</p><p>You wake up at 3 AM, check the clock and start calculating how many hours of sleep you have left. Before you know it, your alarm is going off and you're just as exhausted as you were yesterday.</p><p>We created Rejuvia to help you fall asleep faster, stay asleep longer and wake up feeling like yourself again.</p>",
-          "image": "shopify://shop_images/sleepsprayribbon.webp"
-        }
-      },
       "real_stories_v2_CKGqJy": {
         "type": "real-stories-v2",
         "blocks": {
@@ -1529,6 +1484,10 @@
       "tried_everything_consolidated_home": {
         "type": "tried-everything-consolidated",
         "settings": {}
+      },
+      "half_the_battle_home": {
+        "type": "half-the-battle",
+        "settings": {}
       }
     },
     "content_for_index": [
@@ -1536,7 +1495,7 @@
       "guarantees_v2_h3tcz4",
       "tried_everything_consolidated_home",
       "press_carousel_QDazA4",
-      "image_text_v2_EEfUyt",
+      "half_the_battle_home",
       "real_stories_v2_CKGqJy",
       "what_makes_different_v2_rRVmVL",
       "how_to_use_steps_home",

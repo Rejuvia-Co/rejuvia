@@ -1,0 +1,123 @@
+{%- comment -%}
+  Homepage "Falling Asleep Is Only Half the Battle" (Dec 2026 design handoff). Replaces the image-text-v2 version
+  (ribbon photo + 4-row stats). Copy and stats unchanged; floating bottle card with "Your night on Rejuvia" steps
+  (times are illustrative labels), 2x2 stats card. Stacks below 990px: headline -> image card -> copy -> stats.
+  Image: assets/hb-bottle.webp (png fallback), shadow baked in.
+{%- endcomment -%}
+{%- assign hb = 'rj-hb-' | append: section.id -%}
+<style>
+  
+  #{{ hb }} { background: #fff; padding: 44px 16px 40px; overflow: hidden; }
+  #{{ hb }} .rj-hb__inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  #{{ hb }} .rj-hb__copy, #{{ hb }} .rj-hb__text { display: contents; }
+  #{{ hb }} .rj-hb__heading { order: 1; margin: 0; font-size: 31px; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; color: #171512; text-wrap: balance; }
+  #{{ hb }} .rj-hb__visual { order: 2; }
+  #{{ hb }} .rj-hb__body { order: 3; display: flex; flex-direction: column; gap: 12px; }
+  #{{ hb }} .rj-hb__lead { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 500; color: #171512; text-wrap: pretty; }
+  #{{ hb }} .rj-hb__p { margin: 0; font-size: 16px; line-height: 1.5; color: #3d3a45; text-wrap: pretty; }
+  #{{ hb }} .rj-hb__stats { order: 4; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); background: #fff; border: 1px solid #efebf4; border-radius: 16px; box-shadow: 0 1px 2px rgba(23,21,18,.04), 0 12px 32px rgba(103,38,102,.07); }
+  #{{ hb }} .rj-hb__stat { padding: 16px 14px; display: flex; flex-direction: column; gap: 4px; }
+  #{{ hb }} .rj-hb__stat:nth-child(odd) { border-right: 1px solid #eeeaf3; }
+  #{{ hb }} .rj-hb__stat:nth-child(-n+2) { border-bottom: 1px solid #eeeaf3; }
+  #{{ hb }} .rj-hb__num { margin: 0; font-size: 26px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; color: #672666; }
+  #{{ hb }} .rj-hb__label { margin: 0; font-size: 13px; line-height: 1.35; color: #5a5664; }
+
+  
+  #{{ hb }} .rj-hb__card { position: relative; width: 100%; max-width: 343px; height: 380px; margin: 0 auto; border-radius: 20px; overflow: hidden;
+    background: radial-gradient(120% 90% at 22% 45%, #ffffff 0%, #f3edf8 45%, #e7ddf1 100%); }
+  #{{ hb }} .rj-hb__bottle { position: absolute; left: -29px; top: 31px; width: 183px; height: 330px; object-fit: contain; display: block; animation: rjHbFloat 6s ease-in-out infinite; }
+  #{{ hb }} .rj-hb__steps { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 200px; margin: 0; padding: 0; list-style: none; }
+  #{{ hb }} .rj-hb__eyebrow { margin: 0 0 10px 2px; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7a7385; }
+  #{{ hb }} .rj-hb__step { display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 8px; background: #fff; border: 1px solid #efebf4; border-radius: 12px; box-shadow: 0 10px 28px rgba(103,38,102,.10); }
+  #{{ hb }} .rj-hb__step + .rj-hb__step { margin-top: 10px; position: relative; }
+  #{{ hb }} .rj-hb__step + .rj-hb__step::before { content: ""; position: absolute; left: 21px; top: -11px; height: 10px; border-left: 2px dotted #cbbad9; }
+  #{{ hb }} .rj-hb__ic { flex-shrink: 0; width: 28px; height: 28px; border-radius: 100px; background: #f3eef6; display: flex; align-items: center; justify-content: center; }
+  #{{ hb }} .rj-hb__ic svg { width: 16px; height: 16px; }
+  #{{ hb }} .rj-hb__step--wake .rj-hb__ic { background: #fbf1df; }
+  #{{ hb }} .rj-hb__time { font-size: 10px; font-weight: 600; letter-spacing: .06em; color: #7a7385; white-space: nowrap; }
+  #{{ hb }} .rj-hb__what { font-size: 13px; font-weight: 600; color: #171512; white-space: nowrap; }
+  #{{ hb }} .rj-hb__step--hi { background: #672666; border-color: #672666; box-shadow: 0 14px 34px rgba(103,38,102,.28); }
+  #{{ hb }} .rj-hb__step--hi .rj-hb__ic { background: rgba(255,255,255,.16); }
+  #{{ hb }} .rj-hb__step--hi .rj-hb__time { color: #e6d6ea; }
+  #{{ hb }} .rj-hb__step--hi .rj-hb__what { color: #fff; }
+
+  @media (min-width: 990px) {
+    #{{ hb }} { padding: 80px 40px; }
+    #{{ hb }} .rj-hb__inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 64px; align-items: center; }
+    #{{ hb }} .rj-hb__copy { display: flex; flex-direction: column; gap: 32px; }
+    #{{ hb }} .rj-hb__text { display: flex; flex-direction: column; gap: 22px; }
+    #{{ hb }} .rj-hb__heading { font-size: 44px; line-height: 1.14; letter-spacing: -0.01em; }
+    #{{ hb }} .rj-hb__body { gap: 16px; }
+    #{{ hb }} .rj-hb__lead { font-size: 20px; }
+    #{{ hb }} .rj-hb__p { font-size: 18px; }
+    #{{ hb }} .rj-hb__stats { margin: 0; border-radius: 20px; }
+    #{{ hb }} .rj-hb__stat { padding: 22px 24px; }
+    #{{ hb }} .rj-hb__num { font-size: 32px; }
+    #{{ hb }} .rj-hb__label { font-size: 15px; }
+    #{{ hb }} .rj-hb__visual { display: flex; justify-content: center; }
+    #{{ hb }} .rj-hb__card { max-width: 528px; height: 500px; border-radius: 28px; }
+    #{{ hb }} .rj-hb__bottle { left: -32px; top: 14px; width: 267px; height: 480px; }
+    #{{ hb }} .rj-hb__steps { right: 28px; width: 290px; }
+    #{{ hb }} .rj-hb__eyebrow { margin-bottom: 14px; font-size: 12px; }
+    #{{ hb }} .rj-hb__step { gap: 12px; padding: 12px 18px 12px 12px; border-radius: 16px; }
+    #{{ hb }} .rj-hb__step + .rj-hb__step { margin-top: 16px; }
+    #{{ hb }} .rj-hb__step + .rj-hb__step::before { left: 32px; top: -17px; height: 16px; }
+    #{{ hb }} .rj-hb__ic { width: 40px; height: 40px; }
+    #{{ hb }} .rj-hb__ic svg { width: 20px; height: 20px; }
+    #{{ hb }} .rj-hb__time { font-size: 12px; }
+    #{{ hb }} .rj-hb__what { font-size: 16px; }
+  }
+  @keyframes rjHbFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @media (prefers-reduced-motion: reduce) { #{{ hb }} .rj-hb__bottle { animation: none; } }
+  #{{ hb }} { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #141414; }
+  #{{ hb }} .rj-hb__heading { font-family: inherit; text-transform: none; }
+  #{{ hb }} .rj-hb__stats, #{{ hb }} .rj-hb__steps ol { list-style: none; }
+  #{{ hb }} .rj-hb__stat, #{{ hb }} .rj-hb__step { margin-left: 0; }
+  #{{ hb }} .rj-hb__stat::before { content: none; }
+  @media (min-width: 750px) and (max-width: 989px) { #{{ hb }} .rj-hb__inner { max-width: 600px; } }
+  #{{ hb }} .rj-hb__time, #{{ hb }} .rj-hb__what { display: block; }
+  #{{ hb }} .rj-hb__ic svg { display: block; }
+</style>
+
+<section class="rj-hb" id="{{ hb }}" aria-labelledby="{{ hb }}-heading">
+  <div class="rj-hb__inner">
+    <div class="rj-hb__copy">
+      <div class="rj-hb__text">
+        <h2 class="rj-hb__heading" id="{{ hb }}-heading">Falling Asleep Is Only Half the Battle</h2>
+        <div class="rj-hb__body">
+          <p class="rj-hb__lead">Getting to sleep is one thing. Staying asleep is another.</p>
+          <p class="rj-hb__p">You wake up at 3 AM, check the clock and start calculating how many hours of sleep you have left. Before you know it, your alarm is going off and you&rsquo;re just as exhausted as you were yesterday.</p>
+          <p class="rj-hb__p">We created Rejuvia to help you fall asleep faster, stay asleep longer and wake up feeling like yourself again.</p>
+        </div>
+      </div>
+      <ul class="rj-hb__stats" style="list-style:none">
+        <li class="rj-hb__stat"><p class="rj-hb__num">500K+</p><p class="rj-hb__label">Customers Nationwide</p></li>
+        <li class="rj-hb__stat"><p class="rj-hb__num">8,500+</p><p class="rj-hb__label">Customer Reviews</p></li>
+        <li class="rj-hb__stat"><p class="rj-hb__num">30+</p><p class="rj-hb__label">Nights Per Bottle</p></li>
+        <li class="rj-hb__stat"><p class="rj-hb__num">90</p><p class="rj-hb__label">Day Money-Back Guarantee</p></li>
+      </ul>
+    </div>
+    <div class="rj-hb__visual">
+      <div class="rj-hb__card">
+        <img class="rj-hb__bottle" src="{{ 'hb-bottle.webp' | asset_url }}" alt="Rejuvia Sleep Spray floating" width="267" height="480" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ 'hb-bottle.png' | asset_url }}'">
+        <div class="rj-hb__steps">
+          <p class="rj-hb__eyebrow" aria-hidden="false">Your night on Rejuvia</p>
+          <ol style="margin:0;padding:0;list-style:none">
+            <li class="rj-hb__step"><span class="rj-hb__ic"><svg viewBox="0 0 24 24" fill="none" stroke="#672666" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg></span><span class="rj-hb__txt"><span class="rj-hb__time">10:30 PM</span><span class="rj-hb__what">Fall asleep faster</span></span></li>
+            <li class="rj-hb__step rj-hb__step--hi"><span class="rj-hb__ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 15.5A7 7 0 1 1 8 6.5a5.5 5.5 0 0 0 9 9Z" fill="#ffffff"></path><path d="M17.5 3.5v3M16 5h3M20.5 9v2M19.5 10h2" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"></path></svg></span><span class="rj-hb__txt"><span class="rj-hb__time">3:00 AM</span><span class="rj-hb__what">Stay asleep longer</span></span></li>
+            <li class="rj-hb__step rj-hb__step--wake"><span class="rj-hb__ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a14a" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></span><span class="rj-hb__txt"><span class="rj-hb__time">7:00 AM</span><span class="rj-hb__what">Wake up rested</span></span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Half the Battle (new)",
+  "tag": "div",
+  "settings": [],
+  "presets": [{ "name": "Half the Battle (new)" }]
+}
+{% endschema %}

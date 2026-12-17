@@ -109,14 +109,8 @@
     </div>
 
     {%- if gs_title != blank -%}<h2 class="gs__title">{{ gs_title }}</h2>{%- endif -%}
-    {%- if gs_b1 -%}
-      <p class="gs__desc gs__desc--lead">We know how frustrating it is to spend money on sleep products only to find yourself wide awake at 3 AM again.</p>
-      <p class="gs__desc">That&rsquo;s why we give you 90 days to try Rejuvia for yourself. If you&rsquo;re not sleeping better, contact us within 90 days of your first purchase to arrange a return and refund. Even opened bottles are covered.</p>
-    {%- elsif gs_home -%}
-      <p class="gs__desc gs__desc--lead">We know how frustrating it is to spend money on another sleep product only to find yourself wide awake at 3 AM again.</p>
-      <p class="gs__desc gs__desc--lead">That&rsquo;s why your first Rejuvia order comes with a <strong>90-day money-back guarantee</strong>. Try it for yourself and see how you sleep and how you feel the next morning.</p>
-      <p class="gs__desc">If you&rsquo;re not sleeping better, simply contact us within 90 days of purchase to arrange a return and refund.</p>
-    {%- elsif section.settings.description != blank -%}<p class="gs__desc">{{ section.settings.description }}</p>{%- endif -%}
+    {%- comment -%} One guarantee paragraph everywhere this section is used (homepage + pages), Dec 2026. {%- endcomment -%}
+    <p class="gs__desc">We know how frustrating it is to try another sleep product and still find yourself wide awake at 3 AM. That&rsquo;s why your first order comes with a <strong>90-day money-back guarantee.</strong> If you&rsquo;re not sleeping better, simply contact us to arrange a return and refund.</p>
 
     <div class="gs__cta">
       {%- if gs_btn != blank -%}

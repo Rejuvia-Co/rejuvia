@@ -839,17 +839,6 @@
           "tp_badge": "Verified"
         }
       },
-      "what_makes_different_v2_rRVmVL": {
-        "type": "what-makes-different-v2",
-        "name": "What Makes Different V2",
-        "settings": {
-          "heading": "<p>What's the Point of Sleeping 8 Hours If You Still Wake Up Exhausted?</p>",
-          "subtitle": "You've finally managed to get a full night's sleep, but you're still hitting snooze three times, reaching for another cup of coffee and spending half the morning trying to wake up.\n\nGetting a good night's sleep should mean feeling good the next morning, too.",
-          "image": "shopify://shop_images/IMG.png",
-          "card_title": "BETTER NIGHTS AND MORNINGS",
-          "card_text": "<p>Rejuvia combines just 2mg of melatonin per full serving with 5-HTP and botanicals like chamomile, valerian root and passionflower. Our goal is to help you fall asleep, stay asleep and wake up feeling like yourself again.</p>"
-        }
-      },
       "product_alternatives_v2_home": {
         "type": "product-alternatives-v2",
         "settings": {
@@ -1120,14 +1109,6 @@
         "settings": {
           "heading": "The key ingredients",
           "button_label": "View Supplement Label"
-        }
-      },
-      "image-text-v2": {
-        "type": "image-text-v2",
-        "settings": {
-          "heading": "<p>Why Rejuvia Sleep Spray works <em>3x faster</em></p>",
-          "description": "<p>Most sleep supplements have to get through your stomach before they do anything, and pills and gummies take 64 minutes on average to kick in.</p><p>Rejuvia is different. As a sublingual spray, it absorbs directly under your tongue and into your bloodstream, clinically proven to absorb 3x faster than pills and gummies.</p><p>And with 13 all-natural ingredients working together in a triple-action sleep formula, you're not just falling asleep faster — you're getting the deep, restorative sleep your body actually needs.</p><p>No dependency. No morning fog. Just the sleep you've been missing.</p>",
-          "image": "shopify://shop_images/REJUVIA_2.0_WEB_Section3_Graph.webp"
         }
       },
       "page-cta-v2": {
@@ -1488,6 +1469,10 @@
       "half_the_battle_home": {
         "type": "half-the-battle",
         "settings": {}
+      },
+      "formulated_home": {
+        "type": "formulated",
+        "settings": {}
       }
     },
     "content_for_index": [
@@ -1497,7 +1482,7 @@
       "press_carousel_QDazA4",
       "half_the_battle_home",
       "real_stories_v2_CKGqJy",
-      "what_makes_different_v2_rRVmVL",
+      "formulated_home",
       "how_to_use_steps_home",
       "product_alternatives_v2_home",
       "founder_story_v2_jEGKjY",

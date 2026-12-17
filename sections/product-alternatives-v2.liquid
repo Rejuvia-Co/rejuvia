@@ -342,7 +342,8 @@
       assign cta_sub = '90-Day Money-Back Guarantee'
     endif
   -%}
-  {%- if cta_text != blank -%}
+  {%- comment -%} Product pages: no CTA here, the sticky bar covers it. {%- endcomment -%}
+  {%- if cta_text != blank and template.name != 'product' -%}
     <div class="palt-v2-cta">
       <button type="button" class="palt-v2-cta-btn" data-palt-v2-scrolltop data-palt-v2-target="{{ section.settings.cta_target | escape }}">{{ cta_text }}</button>
       {%- if cta_sub != blank -%}

@@ -84,7 +84,8 @@
     {% endif %}
 
     {% comment %} CTA — scrolls up to the product widget; colour follows base_colour {% endcomment %}
-    {% if ki_cta != blank %}
+    {%- comment -%} Product pages: no CTA here, the sticky bar covers it. {%- endcomment -%}
+    {% if ki_cta != blank and template.name != 'product' %}
       <div class="key-ingredients-v2__cta">
         <button type="button" class="key-ingredients-v2__cta-btn" data-ki-scrolltop>{{ ki_cta }}</button>
         {% if section.settings.cta_subtext != blank %}

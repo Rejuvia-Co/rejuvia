@@ -361,7 +361,7 @@
                   </div>
               </li>
           {% endif %}
-          {% if product.metafields.custom.product_faq != blank and template.name != 'index' %}{%- comment -%} Homepage: nested FAQ hidden (the standalone FAQ section covers it), Dec 17 2026 brief. {%- endcomment -%}
+          {% if product.metafields.custom.product_faq != blank %}
               <li>
                   <input type="checkbox" checked>
                   <svg class="icon-tab-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#672666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>

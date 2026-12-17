@@ -430,6 +430,10 @@
     .product-widget-container.pw-bb .product-wrap { max-width: 1160px; gap: 64px; }
     .product-widget-container.pw-bb .gallery-wrapper { width: auto; flex: 1 1 auto; min-width: 0; top: 24px; }
     .product-widget-container.pw-bb .product-wrap .product-info { width: 520px; flex: 0 0 520px; }
+    {%- if template.name == 'index' %}
+    /* Homepage: more white space below the lavender founder-story section */
+    .product-widget-container.pw-bb { padding-top: 64px !important; }
+    {%- endif %}
   }
   .product-widget-container.pw-bb .product-info .product-top { display: none; }
   /* Gallery details from the handoff */

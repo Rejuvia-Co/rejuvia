@@ -33,6 +33,40 @@
   endcomment
   assign psb_rating_text = section.settings.rating_text | replace: '{rating}', psb_rating | replace: '8,500+', '8.5K+' | replace: '500,000+', '500K+'
   assign psb_cta_text = section.settings.cta_text | replace: 'Save Up To {max_save}% Today', 'Get Up To 40% OFF'
+  comment
+    Sleep Spray: the % is the buy box's best Subscribe & Save % (same math as
+    snippets/pdp-buybox: preselected Skio plan vs compare-at), so it follows Skio prices.
+  endcomment
+  if bar_product.handle == 'sleep-spray'
+    assign psb_max = 0
+    for v in bar_product.variants
+      assign plan_id = v.metafields.custom.preselected_selling_plan | append: ''
+      assign sub_price = nil
+      for alloc in v.selling_plan_allocations
+        assign aid = alloc.selling_plan.id | append: ''
+        if aid == plan_id
+          assign sub_price = alloc.price
+        endif
+      endfor
+      if sub_price == nil and v.selling_plan_allocations.size > 0
+        assign sub_price = v.selling_plan_allocations.first.price
+      endif
+      assign compare = v.compare_at_price | default: v.price
+      if compare < v.price
+        assign compare = v.price
+      endif
+      if sub_price
+        assign s_pct = compare | minus: sub_price | times: 100.0 | divided_by: compare | round
+        if s_pct > psb_max
+          assign psb_max = s_pct
+        endif
+      endif
+    endfor
+    if psb_max > 0
+      assign psb_pct = 'Get Up To ' | append: psb_max | append: '% OFF'
+      assign psb_cta_text = psb_cta_text | replace: 'Get Up To 40% OFF', psb_pct
+    endif
+  endif
 -%}
 
 <style>

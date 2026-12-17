@@ -59,20 +59,11 @@
   assign rej_image = cmp.rejuvia_image | default: cmp.rejuvia_bottle_image | default: src.featured_image
   assign rows = cmp.rows.value
 
-  # Sleep Spray "Why Make the Switch" chart (Dec 17 2026 copy brief). Held until a drink-mix icon is
-  # chosen in the section's "Drink mix icon" setting: without it the old metafield chart keeps showing.
+  # Sleep Spray product page: copy-only update (Dec 17 2026 brief). Columns, rows and icons unchanged.
   assign palt_ss = false
-  if product.handle == 'sleep-spray' and section.settings.drink_mix_image != blank
+  if product.handle == 'sleep-spray'
     assign palt_ss = true
-    assign show = true
     assign heading = 'Why Make the Switch to a Sleep Spray?'
-    assign rej_name = 'Rejuvia Sleep Spray'
-    assign ss_labels = 'How you take it|Serving control|Water required|Preparation|Melatonin per serving|Flavor' | split: '|'
-    assign ss_rej = 'Under your tongue|One spray at a time|No|None|2 mg|Refreshing mint' | split: '|'
-    assign ss_c1 = 'Chew|Per gummy|No|None|Varies|Varies' | split: '|'
-    assign ss_c2 = 'Swallow|Per tablet|Often|None|Varies|Varies' | split: '|'
-    assign ss_c3 = 'Mix and drink|Per scoop or packet|Yes|Mixing required|Varies|Varies' | split: '|'
-    assign rows = ss_labels
   endif
 
   # Count how many competitor columns actually have a name or icon (for the mobile dots).
@@ -254,7 +245,7 @@
     <div class="palt-v2-labels">
       <div class="palt-v2-label-header"></div>
       {%- for row in rows -%}
-        <div class="palt-v2-label">{% if palt_ss %}{{ row }}{% else %}{{ row.label }}{% endif %}</div>
+        <div class="palt-v2-label">{{ row.label }}</div>
       {%- endfor -%}
     </div>
 
@@ -270,7 +261,7 @@
       </div>
       {%- for row in rows -%}
         <div class="palt-v2-cell{% if forloop.first %} palt-v2-cell--bold{% endif %}">
-          {%- if palt_ss -%}{%- assign v = ss_rej[forloop.index0] -%}{%- else -%}{%- assign v = row.rejuvia | default: row.rejuvia_value | strip -%}{%- endif -%}
+          {%- assign v = row.rejuvia | default: row.rejuvia_value | strip -%}
           {%- if v == 'check' -%}
             <span class="palt-v2-ic palt-v2-ic--rej"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5L10 17.5L19 7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           {%- elsif v == 'cross' -%}
@@ -289,13 +280,6 @@
         {%- when 1 -%}{%- assign cname = cmp.competitor_2_name -%}{%- assign cicon = section.settings.comp_2_image -%}
         {%- when 2 -%}{%- assign cname = cmp.competitor_3_name -%}{%- assign cicon = section.settings.comp_3_image -%}
       {%- endcase -%}
-      {%- if palt_ss -%}
-        {%- case i -%}
-          {%- when 0 -%}{%- assign cname = 'Sleep Gummies' -%}{%- assign cicon = section.settings.comp_2_image -%}
-          {%- when 1 -%}{%- assign cname = 'Sleep Tablets' -%}{%- assign cicon = section.settings.comp_3_image -%}
-          {%- when 2 -%}{%- assign cname = 'Sleep Drink Mixes' -%}{%- assign cicon = section.settings.drink_mix_image -%}
-        {%- endcase -%}
-      {%- endif -%}
       {%- if cname != blank or cicon != blank -%}
         <div class="palt-v2-col">
           <div class="palt-v2-col-header">
@@ -310,13 +294,6 @@
               {%- when 1 -%}{%- assign v = row.competitor_2 | default: row.competitor_2_value | strip -%}
               {%- when 2 -%}{%- assign v = row.competitor_3 | default: row.competitor_3_value | strip -%}
             {%- endcase -%}
-            {%- if palt_ss -%}
-              {%- case i -%}
-                {%- when 0 -%}{%- assign v = ss_c1[forloop.index0] -%}
-                {%- when 1 -%}{%- assign v = ss_c2[forloop.index0] -%}
-                {%- when 2 -%}{%- assign v = ss_c3[forloop.index0] -%}
-              {%- endcase -%}
-            {%- endif -%}
             <div class="palt-v2-cell">
               {%- if v == 'check' -%}
                 <span class="palt-v2-ic palt-v2-ic--pos"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5L10 17.5L19 7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -495,7 +472,6 @@
         { "type": "image_picker", "id": "comp_1_image", "label": "Competitor 1 icon" },
         { "type": "image_picker", "id": "comp_2_image", "label": "Competitor 2 icon" },
         { "type": "image_picker", "id": "comp_3_image", "label": "Competitor 3 icon" },
-        { "type": "image_picker", "id": "drink_mix_image", "label": "Drink mix icon (Sleep Spray chart)", "info": "Sleep Spray only. Choosing an icon here turns on the new 'Why Make the Switch' chart (gummies / tablets / drink mixes)." },
         {
             "type": "header",
             "content": "Call to action"

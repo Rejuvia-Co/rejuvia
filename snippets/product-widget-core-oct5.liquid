@@ -426,6 +426,16 @@
 {% render 'supplement-label-popup', product: currentProduct %}
 
 {%- if use_pbb -%}
+{%- liquid
+  assign g_base = currentProduct.metafields.custom.base_colour | default: '#672666'
+  comment
+    Inactive dots: a light tint of the base colour (the sub base colours are too close to white to see on the white gallery).
+  endcomment
+  assign g_dot = 'color-mix(in srgb, ' | append: g_base | append: ' 25%, #fff)'
+  if currentProduct.handle == 'sleep-spray'
+    assign g_dot = '#d9cfe3'
+  endif
+-%}
 <style>
   /* New buy box layout (design handoff): gallery flexible + sticky, buy box 520px, 64px gap, max 1160. */
   @media (min-width: 990px) {
@@ -440,11 +450,11 @@
   .product-widget-container.pw-bb .product-info .product-top { display: none; }
   /* Gallery details from the handoff */
   .product-widget-container.pw-bb .pgal__main { border-radius: 20px; }
-  .product-widget-container.pw-bb .pgal__thumb.is-active { border: 2px solid #672666; }
+  .product-widget-container.pw-bb .pgal__thumb.is-active { border: 2px solid {{ g_base }}; }
   .product-widget-container.pw-bb .pgal { --pgal-arrow: 36px; --pgal-arrow-gap: 2px; }
   .product-widget-container.pw-bb .pgal__dots { gap: 6px; align-items: center; }
-  .product-widget-container.pw-bb .pgal__dot { width: 7px; height: 7px; border-radius: 100px; background: #d9cfe3; transition: width .15s ease, background .15s ease; }
-  .product-widget-container.pw-bb .pgal__dot.is-active { width: 18px; background: #672666; }
+  .product-widget-container.pw-bb .pgal__dot { width: 7px; height: 7px; border-radius: 100px; background: {{ g_dot }}; transition: width .15s ease, background .15s ease; }
+  .product-widget-container.pw-bb .pgal__dot.is-active { width: 18px; background: {{ g_base }}; }
   @media (max-width: 749px) {
     .product-widget-container.pw-bb { padding-left: 16px; padding-right: 16px; }
     .product-widget-container.pw-bb .pgal { --pgal-arrow: 28px; --pgal-arrow-gap: 2px; }

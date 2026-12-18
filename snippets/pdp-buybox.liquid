@@ -29,13 +29,40 @@
   if currentProduct.handle == 'sleep-spray'
     assign is_sleep = true
   endif
+  comment
+    Colours follow the product's custom.base_colour (accents) and custom.sub_base_color (selected
+    card / social card / ship bar tint). Sleep keeps the exact handoff tints it launched with.
+  endcomment
+  assign c_base = currentProduct.metafields.custom.base_colour | default: '#672666'
+  assign c_sub = currentProduct.metafields.custom.sub_base_color.value | default: currentProduct.metafields.custom.sub_base_colour.value | default: currentProduct.metafields.custom.sub_base_color | default: '#faf7fc'
+  if is_sleep
+    assign c_tint = '#faf7fc'
+    assign c_line = '#d9cfe3'
+    assign c_border = '#e2dbe9'
+    assign c_acc = '#eeeaf3'
+    assign c_check = '#4a1b49'
+    assign c_soft = '#f7f4fb'
+    assign c_ship = '#f6f4f9'
+    assign c_focus = '#b98ad8'
+    assign c_hover = '#561f55'
+  else
+    assign c_tint = c_sub
+    assign c_line = 'color-mix(in srgb, ' | append: c_base | append: ' 25%, #fff)'
+    assign c_border = 'color-mix(in srgb, ' | append: c_base | append: ' 18%, #fff)'
+    assign c_acc = 'color-mix(in srgb, ' | append: c_base | append: ' 12%, #fff)'
+    assign c_check = c_base
+    assign c_soft = c_sub
+    assign c_ship = c_sub
+    assign c_focus = 'color-mix(in srgb, ' | append: c_base | append: ' 55%, #fff)'
+    assign c_hover = 'color-mix(in srgb, ' | append: c_base | append: ' 85%, #000)'
+  endif
   if template.name == 'index'
     assign title_tag = 'h2'
   endif
 -%}
 {%- capture star_path -%}M3.85124 15.9392C3.43952 16.1504 2.97233 15.7803 3.05553 15.3078L3.94083 10.2626L0.183091 6.68298C-0.167831 6.34806 0.0145632 5.73581 0.484948 5.66968L5.70931 4.9273L8.03883 0.31199C8.24895 -0.103997 8.81747 -0.103997 9.0276 0.31199L11.3571 4.9273L16.5815 5.66968C17.0519 5.73581 17.2343 6.34806 16.8823 6.68298L13.1256 10.2626L14.0109 15.3078C14.0941 15.7803 13.6269 16.1504 13.2152 15.9392L8.53161 13.5329L3.85124 15.9392Z{%- endcapture -%}
-{%- capture check_circle -%}<svg class="pbb__cc" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#4a1b49"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
-{%- capture small_check -%}<svg class="pbb__sc" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#672666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture check_circle -%}<svg class="pbb__cc" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- capture small_check -%}<svg class="pbb__sc" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
 
 {%- comment -%} Per-variant price data (also drives the JS) {%- endcomment -%}
 {%- capture pbb_json -%}[
@@ -104,11 +131,11 @@
 
 <div class="pbb" id="{{ pbb }}">
 <style>
-  #{{ pbb }} { --pbb-purple:#672666; --pbb-ink:#171512; --pbb-body:#3d3a45; --pbb-muted:#5a5664; --pbb-strike:#8a8597; --pbb-green:#1f7a3d; --pbb-border:#e2dbe9; --pbb-tint:#faf7fc; --pbb-line:#d9cfe3; --pbb-acc:#eeeaf3;
+  #{{ pbb }} { --pbb-purple:{{ c_base }}; --pbb-ink:#171512; --pbb-body:#3d3a45; --pbb-muted:#5a5664; --pbb-strike:#8a8597; --pbb-green:#1f7a3d; --pbb-border:{{ c_border }}; --pbb-tint:{{ c_tint }}; --pbb-line:{{ c_line }}; --pbb-acc:{{ c_acc }}; --pbb-check:{{ c_check }}; --pbb-soft:{{ c_soft }};
     display:flex; flex-direction:column; gap:32px; text-align:left; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; color:var(--pbb-ink); }
   #{{ pbb }} *, #{{ pbb }} *::before, #{{ pbb }} *::after { box-sizing:border-box; }
   #{{ pbb }} button { font-family:inherit; }
-  #{{ pbb }} :is(button,[role="radio"]):focus-visible { outline:3px solid #b98ad8; outline-offset:2px; }
+  #{{ pbb }} :is(button,[role="radio"]):focus-visible { outline:3px solid {{ c_focus }}; outline-offset:2px; }
   #{{ pbb }} .pbb__top { display:flex; flex-direction:column; gap:14px; }
   #{{ pbb }} .pbb__rating { display:flex; align-items:center; gap:10px; font-size:16px; line-height:1.2; color:var(--pbb-ink); }
   #{{ pbb }} .pbb__stars { display:inline-flex; gap:2px; color:var(--pbb-purple); }
@@ -125,7 +152,7 @@
   #{{ pbb }} .pbb__benefits { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
   #{{ pbb }} .pbb__benefits li { display:flex; align-items:center; gap:12px; font-size:17px; line-height:1.35; color:var(--pbb-ink); margin:0; padding:0; }
   #{{ pbb }} .pbb__benefits li::before { display:none; }
-  #{{ pbb }} .pbb__cc { width:22px; height:22px; flex-shrink:0; }
+  #{{ pbb }} .pbb__cc { width:22px; height:22px; flex-shrink:0; color:var(--pbb-check); }
   #{{ pbb }} .pbb__label { display:flex; align-items:center; gap:16px; margin:0 0 24px; font-size:14px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--pbb-purple); white-space:nowrap; }
   #{{ pbb }} .pbb__label::before, #{{ pbb }} .pbb__label::after { content:''; flex:1; height:1px; background:var(--pbb-line); }
   #{{ pbb }} .pbb__price-group .pbb__label { margin-bottom:16px; }
@@ -151,12 +178,12 @@
   #{{ pbb }} .pbb__perks { list-style:none; margin:10px 0 0; padding:0 0 0 32px; display:flex; flex-direction:column; gap:6px; }
   #{{ pbb }} .pbb__perks li { display:flex; align-items:center; gap:8px; font-size:14px; line-height:1.35; color:var(--pbb-body); margin:0; padding:0; }
   #{{ pbb }} .pbb__perks li::before { display:none; }
-  #{{ pbb }} .pbb__sc { width:14px; height:14px; flex-shrink:0; }
+  #{{ pbb }} .pbb__sc { width:14px; height:14px; flex-shrink:0; color:var(--pbb-purple); }
   #{{ pbb }} .pbb__checkout { display:flex; flex-direction:column; gap:14px; margin-top:-18px; }
-  #{{ pbb }} .ship-bar { background:#f6f4f9; border:0; }
+  #{{ pbb }} .ship-bar { background:{{ c_ship }}; border:0; }
   #{{ pbb }} .pbb__form { margin:0; }
   #{{ pbb }} .pbb__atc { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; height:64px; border:0; border-radius:100px; background:var(--pbb-purple); color:#fff; font-size:20px; font-weight:500; cursor:pointer; padding:0 24px; margin:0; text-transform:none; letter-spacing:normal; }
-  #{{ pbb }} .pbb__atc:hover { background:#561f55; }
+  #{{ pbb }} .pbb__atc:hover { background:{{ c_hover }}; }
   #{{ pbb }} .pbb__atc svg { width:20px; height:20px; flex-shrink:0; }
   #{{ pbb }} .pbb__guar { display:flex; align-items:center; justify-content:center; gap:8px; font-size:16px; color:var(--pbb-ink); margin:0; }
   #{{ pbb }} .pbb__guar svg { width:16px; height:13px; }
@@ -172,7 +199,7 @@
   #{{ pbb }} .pbb__apanel p { margin:0 0 10px; } #{{ pbb }} .pbb__apanel p:last-child { margin-bottom:0; }
   #{{ pbb }} .pbb__apanel img { max-width:100%; height:auto; display:block; margin:0 0 12px; border-radius:12px; }
   #{{ pbb }} .pbb__apanel ul { margin:0 0 10px; padding-left:20px; }
-  #{{ pbb }} .trusted-by { margin:0; background:#f7f4fb; border-radius:20px; padding:16px 20px; gap:16px; }
+  #{{ pbb }} .trusted-by { margin:0; background:var(--pbb-soft); border-radius:20px; padding:16px 20px; gap:16px; }
   #{{ pbb }} .trusted-by__avatars { width:150px; justify-content:center; padding-right:0; }
   #{{ pbb }} .trusted-by__avatar { width:60px; height:60px; margin-left:-15px; }
   #{{ pbb }} .trusted-by__avatar:first-child { margin-left:0; }
@@ -230,9 +257,9 @@
           {%- if i <= full_stars -%}
             <svg viewBox="0 0 18 16" aria-hidden="true"><path d="{{ star_path }}" fill="currentColor"/></svg>
           {%- elsif half_star and i == half_index -%}
-            <svg viewBox="0 0 18 16" aria-hidden="true"><defs><linearGradient id="{{ pbb }}-half"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="#d9cfe3"/></linearGradient></defs><path d="{{ star_path }}" fill="url(#{{ pbb }}-half)"/></svg>
+            <svg viewBox="0 0 18 16" aria-hidden="true"><defs><linearGradient id="{{ pbb }}-half"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" style="stop-color:{{ c_line }}"/></linearGradient></defs><path d="{{ star_path }}" fill="url(#{{ pbb }}-half)"/></svg>
           {%- else -%}
-            <svg viewBox="0 0 18 16" aria-hidden="true"><path d="{{ star_path }}" fill="#d9cfe3"/></svg>
+            <svg viewBox="0 0 18 16" aria-hidden="true"><path d="{{ star_path }}" style="fill:{{ c_line }}"/></svg>
           {%- endif -%}
         {%- endfor -%}
       </span>
@@ -348,7 +375,7 @@
   </div>
 
   {%- comment -%} 5. Accordions (existing content) {%- endcomment -%}
-  {%- capture chev -%}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="#672666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+  {%- capture chev -%}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" style="stroke:{{ c_base }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
   <div class="pbb__acc">
     {%- for i in (1..6) -%}
       {%- assign a_title = '' -%}{%- assign a_body = '' -%}
@@ -393,8 +420,8 @@
     image_1: section.settings.trusted_image_1,
     image_2: section.settings.trusted_image_2,
     image_3: section.settings.trusted_image_3,
-    bg_color: '#f7f4fb',
-    check_color: '#672666' %}
+    bg_color: c_soft,
+    check_color: c_base %}
 
   <script type="application/json" data-pbb-data>{{ pbb_json }}</script>
 </div>

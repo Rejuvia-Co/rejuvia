@@ -1,7 +1,8 @@
 {%- comment -%}
-  Sleep Spray buy box (design handoff "PDP buybox", Dec 2026).
-  Rendered by product-widget-core-oct5 in place of the block loop for Sleep Spray on the
-  product page and the homepage. Prices are read live: one-time = variant price, subscribe =
+  Product buy box (design handoff "PDP buybox", Dec 2026).
+  Rendered by product-widget-core-oct5 in place of the block loop for Sleep, Calm, Lutein and
+  D3+K2 on the product page, and Sleep on the homepage. Sleep keeps its own description and
+  benefits; the others use their product description + specs and say "Day Supply". Prices are read live: one-time = variant price, subscribe =
   the variant's preselected Skio plan (custom.preselected_selling_plan), compare-at = variant
   compare_at_price (falls back to the one-time price). Nothing here is hard-coded per price.
   Params: currentProduct, section, product_form_id
@@ -24,6 +25,10 @@
   assign half_index = full_stars | plus: 1
   assign qpb_list = ''
   assign title_tag = 'h1'
+  assign is_sleep = false
+  if currentProduct.handle == 'sleep-spray'
+    assign is_sleep = true
+  endif
   if template.name == 'index'
     assign title_tag = 'h2'
   endif
@@ -236,7 +241,7 @@
       <span><strong>500,000+</strong> Customers</span>
     </div>
 
-    <{{ title_tag }} class="pbb__title">Rejuvia<sup>™</sup> Sleep Spray</{{ title_tag }}>
+    <{{ title_tag }} class="pbb__title">Rejuvia<sup>™</sup> {{ currentProduct.title }}</{{ title_tag }}>
 
     <div class="pbb__price" aria-live="polite">
       <span class="pbb__pb" data-pbb-pb>{{ i_pb }}/bottle</span>
@@ -244,6 +249,7 @@
       <span class="pbb__pill" data-pbb-pb-pill{% if i_pct <= 0 %} hidden{% endif %}>Save {{ i_pct }}%</span>
     </div>
 
+    {%- if is_sleep -%}
     <p class="pbb__desc">Just 6&ndash;8 sprays under your tongue before bed to help you unwind, fall asleep and stay asleep longer.</p>
 
     <ul class="pbb__benefits">
@@ -252,6 +258,17 @@
       <li>{{ check_circle }}Support more restful, uninterrupted sleep</li>
       <li>{{ check_circle }}Wake up feeling rested and refreshed</li>
     </ul>
+    {%- else -%}
+    {%- comment -%} Calm / Lutein / D3+K2: the product's own description + the specs from their previous buy box. {%- endcomment -%}
+    <p class="pbb__desc">{{ currentProduct.description | strip_html | strip }}</p>
+
+    <ul class="pbb__benefits">
+      <li>{{ check_circle }}Absorbs Fast</li>
+      <li>{{ check_circle }}Fresh Mint Taste</li>
+      <li>{{ check_circle }}30 Servings Per Spray</li>
+      <li>{{ check_circle }}100% All-Natural</li>
+    </ul>
+    {%- endif -%}
   </div>
 
   {%- comment -%} 2. Quantity {%- endcomment -%}
@@ -278,7 +295,7 @@
           {%- endif -%}
           <span class="pbb__qname">{{ bottles }} Bottle{% if bottles > 1 %}s{% endif %}</span>
           <span class="pbb__qpb" data-pbb-qpb>{{ qpbs[forloop.index0] }}</span>
-          <span class="pbb__qsup">{{ servings }}-Night Supply</span>
+          <span class="pbb__qsup">{{ servings }}-{% if is_sleep %}Night{% else %}Day{% endif %} Supply</span>
         </button>
       {%- endfor -%}
     </div>
@@ -388,7 +405,7 @@
   if (!root) return;
   var V = JSON.parse(root.querySelector('[data-pbb-data]').textContent);
   var state = { q: 0, plan: V[0] && V[0].sub ? 'subscribe' : 'onetime' };
-  var FREQ = { 1: 'every month', 3: 'every 3 months', 6: 'every 6 months' };
+  var FREQ = { 1: 'every month', 2: 'every 2 months', 3: 'every 3 months', 6: 'every 6 months' };
   function money(c) { var d = c / 100; return '$' + (d % 1 === 0 ? d.toFixed(0) : d.toFixed(2)); }
   function pct(p, c) { return c > p ? Math.round((1 - p / c) * 100) : 0; }
   function $(s) { return root.querySelector(s); }

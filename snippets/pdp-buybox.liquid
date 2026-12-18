@@ -9,7 +9,6 @@
 {%- endcomment -%}
 {%- liquid
   assign pbb = 'pbb-' | append: section.id
-  assign max_save = 0
   assign rating = currentProduct.metafields.okendo.summaryData.reviewAverageValue | plus: 0
   if rating == 0
     assign rating = 4.5
@@ -94,10 +93,6 @@
     assign card_price = v.price
     if sub_price
       assign card_price = sub_price
-      assign s_pct = compare | minus: sub_price | times: 100.0 | divided_by: compare | round
-      if s_pct > max_save
-        assign max_save = s_pct
-      endif
     endif
     assign card_pb = card_price | divided_by: bottles | money_without_trailing_zeros
     assign qpb_list = qpb_list | append: card_pb | append: '/bottle' | append: '|'

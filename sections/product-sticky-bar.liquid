@@ -274,14 +274,6 @@
 
   var cta = bar.querySelector('[data-psb-cta]');
 
-  /* "{max_save}" in the button text = this product's best SAVE %, published by
-     the product widget on .pss-tiers. */
-  var ctaText = {{ psb_cta_text | json }};
-  var maxEl = document.querySelector('[data-pss-max-save]');
-  var maxSave = maxEl ? parseInt(maxEl.getAttribute('data-pss-max-save'), 10) : 0;
-  if (ctaText.indexOf('{max_save}') !== -1 && maxSave > 0) {
-    bar.querySelector('[data-psb-cta-text]').textContent = ctaText.replace('{max_save}', maxSave);
-  }
   var action = {{ section.settings.cta_action | json }};
   var targets = {{ section.settings.scroll_target | json }}.split(',');
   cta.addEventListener('click', function () {
@@ -366,7 +358,7 @@
       "id": "cta_text",
       "label": "Button text",
       "default": "Get Up To 40% OFF",
-      "info": "{max_save} = this product's best SAVE % from the buy box (e.g. 59 on Sleep Spray, 40 on Lutein)."
+      "info": "'Save Up To {max_save}% Today' shows as 'Get Up To 40% OFF' (Sleep Spray: its best Subscribe & Save %)."
     },
     {
       "type": "text",

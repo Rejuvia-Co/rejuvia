@@ -51,7 +51,6 @@
 .gs-{{ section.id }} .gs__guarantee img { width: 18px; height: 18px; object-fit: contain; display: block; }
 .gs-{{ section.id }} .gs__guarantee svg { width: 18px; height: 18px; display: block; }
 
-.gs-{{ section.id }} .gs__desc--lead { margin-bottom: 14px; }
 @media (min-width: 750px) { .gs-{{ section.id }} .gs__inner { max-width: 760px; } .gs-{{ section.id }} .gs__desc { max-width: 720px; } }
 
 @media (max-width: 749px) {
@@ -60,7 +59,6 @@
   .gs-{{ section.id }} .gs__icon img, .gs-{{ section.id }} .gs__icon svg { width: 56px; height: 56px; }
   .gs-{{ section.id }} .gs__title { font-size: 26px; line-height: 1.2; margin: 0 0 12px; }
   .gs-{{ section.id }} .gs__desc { font-size: 16px; margin: 0 auto 28px; }
-  .gs-{{ section.id }} .gs__desc--lead { margin-bottom: 12px; }
   .gs-{{ section.id }} .gs__cta { display: block; }
   .gs-{{ section.id }} .gs__btn { width: 100%; padding: 20px 24px; }
   .gs-{{ section.id }} .gs__guarantee { font-size: 15px; margin-top: 14px; }
@@ -87,9 +85,7 @@
   comment
     Homepage: objection-led copy (Dec 17 2026 brief). Icon, background and button destination stay as set.
   endcomment
-  assign gs_home = false
   if template.name == 'index'
-    assign gs_home = true
     assign gs_title = 'Already Tried Sleep Products That Didn’t Work?'
     assign gs_btn = 'Give Rejuvia a Try'
     assign gs_sub = '90-Day Money-Back Guarantee'

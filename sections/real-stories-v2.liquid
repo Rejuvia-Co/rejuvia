@@ -397,7 +397,7 @@
             {% endfor %}
         </div>
         <span class="rs-v2-rating-text">
-            Trusted by <span class="rs-v2-accent">{{ rs_trusted }}</span>
+            {% unless product.handle == 'oral-stress-spray' and template.name == 'product' %}Trusted by {% endunless %}<span class="rs-v2-accent">{{ rs_trusted }}</span>
         </span>
     </div>
 

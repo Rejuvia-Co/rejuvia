@@ -58,6 +58,20 @@
   if template.name == 'index'
     assign title_tag = 'h2'
   endif
+  comment
+    Calm / D3+K2 (Dec 18 2026 copy brief): their own first-dropdown title, the taste sits inside
+    their Ingredients text, and the guarantee reads "on Your First Order". Lutein/Sleep unchanged.
+  endcomment
+  assign why_title = 'Why Rejuvia Works'
+  assign brief_copy = false
+  case currentProduct.handle
+    when 'oral-stress-spray'
+      assign why_title = 'What Does Calm Spray Do?'
+      assign brief_copy = true
+    when 'vitamin-d3-k2-spray'
+      assign why_title = 'Why Take D3 and K2 Together?'
+      assign brief_copy = true
+  endcase
 -%}
 {%- capture star_path -%}M3.85124 15.9392C3.43952 16.1504 2.97233 15.7803 3.05553 15.3078L3.94083 10.2626L0.183091 6.68298C-0.167831 6.34806 0.0145632 5.73581 0.484948 5.66968L5.70931 4.9273L8.03883 0.31199C8.24895 -0.103997 8.81747 -0.103997 9.0276 0.31199L11.3571 4.9273L16.5815 5.66968C17.0519 5.73581 17.2343 6.34806 16.8823 6.68298L13.1256 10.2626L14.0109 15.3078C14.0941 15.7803 13.6269 16.1504 13.2152 15.9392L8.53161 13.5329L3.85124 15.9392Z{%- endcapture -%}
 {%- capture check_circle -%}<svg class="pbb__cc" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="currentColor"/><path d="M6.5 11.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
@@ -232,6 +246,7 @@
     #{{ pbb }} .pbb__perks li { font-size:13px; }
     #{{ pbb }} .pbb__atc { height:58px; font-size:18px; }
     #{{ pbb }} .pbb__guar { font-size:15px; }
+    #{{ pbb }} .pbb__guar--long { font-size:14px; text-align:center; text-wrap:balance; }
     #{{ pbb }} .pbb__abtn { padding:16px 2px; font-size:16px; }
     #{{ pbb }} .pbb__apanel { font-size:15px; }
     #{{ pbb }} .trusted-by { border-radius:16px; padding:14px 16px; gap:12px; }
@@ -285,10 +300,23 @@
     <p class="pbb__desc">{{ currentProduct.description | strip_html | strip }}</p>
 
     <ul class="pbb__benefits">
+      {%- case currentProduct.handle -%}
+        {%- when 'oral-stress-spray' -%}
+      <li>{{ check_circle }}Made for daytime use</li>
+      <li>{{ check_circle }}Melatonin-free</li>
+      <li>{{ check_circle }}Fresh peppermint taste</li>
+      <li>{{ check_circle }}30 servings per bottle</li>
+        {%- when 'vitamin-d3-k2-spray' -%}
+      <li>{{ check_circle }}Supports bone health</li>
+      <li>{{ check_circle }}Supports immune function</li>
+      <li>{{ check_circle }}No pills to swallow</li>
+      <li>{{ check_circle }}30 servings per bottle</li>
+        {%- else -%}
       <li>{{ check_circle }}Absorbs Fast</li>
       <li>{{ check_circle }}Fresh Mint Taste</li>
       <li>{{ check_circle }}30 Servings Per Spray</li>
       <li>{{ check_circle }}100% All-Natural</li>
+      {%- endcase -%}
     </ul>
     {%- endif -%}
   </div>
@@ -362,7 +390,7 @@
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </form>
-    <p class="pbb__guar"><svg viewBox="0 0 14 11" aria-hidden="true"><path d="M1.5 5.5l3.8 3.8L12.5 1.5" fill="none" stroke="#c9a14a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>90-Day Money-Back Guarantee</p>
+    <p class="pbb__guar{% if brief_copy %} pbb__guar--long{% endif %}"><svg viewBox="0 0 14 11" aria-hidden="true"><path d="M1.5 5.5l3.8 3.8L12.5 1.5" fill="none" stroke="#c9a14a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>90-Day Money-Back Guarantee{% if brief_copy %} on Your First Order{% endif %}</p>
     {%- assign hidden_pay = section.settings.hidden_payments | default: '' | downcase | replace: ' ', '' | split: ',' -%}
     <div class="pbb__pay">
       {%- for type in shop.enabled_payment_types -%}{%- unless hidden_pay contains type -%}{{ type | payment_type_svg_tag: class: 'payment-icon' }}{%- endunless -%}{%- endfor -%}
@@ -376,7 +404,7 @@
       {%- assign a_title = '' -%}{%- assign a_body = '' -%}
       {%- case i -%}
         {%- when 1 -%}
-          {%- if currentProduct.metafields.custom.why_rejuvia_works != blank -%}{%- assign a_title = 'Why Rejuvia Works' -%}{%- capture a_body -%}{{ currentProduct.metafields.custom.why_rejuvia_works | metafield_tag }}{%- endcapture -%}{%- endif -%}
+          {%- if currentProduct.metafields.custom.why_rejuvia_works != blank -%}{%- assign a_title = why_title -%}{%- capture a_body -%}{{ currentProduct.metafields.custom.why_rejuvia_works | metafield_tag }}{%- endcapture -%}{%- endif -%}
         {%- when 2 -%}
           {%- if currentProduct.metafields.tabs.directions_for_use != blank -%}{%- assign a_title = 'How To Use' -%}{%- capture a_body -%}<p>{{ currentProduct.metafields.tabs.directions_for_use | newline_to_br }}</p>{%- endcapture -%}{%- endif -%}
         {%- when 3 -%}
@@ -388,11 +416,11 @@
             {%- elsif currentProduct.metafields.tabs.ingredients != blank -%}
               <p>{{ currentProduct.metafields.tabs.ingredients }}</p>
             {%- endif -%}
-            <p><strong>Taste:</strong> A refreshing mint flavor.</p>
+            {%- unless brief_copy -%}<p><strong>Taste:</strong> A refreshing mint flavor.</p>{%- endunless -%}
             {% render 'supplement-label-button', product: currentProduct %}
           {%- endcapture -%}
         {%- when 4 -%}
-          {%- if currentProduct.metafields.custom.guarantee_90_day != blank -%}{%- assign a_title = '90-Day Guarantee' -%}{%- capture a_body -%}{{ currentProduct.metafields.custom.guarantee_90_day | metafield_tag }}{%- endcapture -%}{%- endif -%}
+          {%- if currentProduct.metafields.custom.guarantee_90_day != blank -%}{%- if brief_copy -%}{%- assign a_title = '90-Day Money-Back Guarantee' -%}{%- else -%}{%- assign a_title = '90-Day Guarantee' -%}{%- endif -%}{%- capture a_body -%}{{ currentProduct.metafields.custom.guarantee_90_day | metafield_tag }}{%- endcapture -%}{%- endif -%}
         {%- when 5 -%}
           {%- if currentProduct.metafields.tabs.key_benefits != blank -%}{%- assign a_title = 'Shipping &amp; Returns' -%}{%- capture a_body -%}<p>{{ currentProduct.metafields.tabs.key_benefits }}</p>{%- endcapture -%}{%- endif -%}
         {%- when 6 -%}

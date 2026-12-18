@@ -1,6 +1,6 @@
-{%- comment -%} Sleep Spray: this slot shows the homepage 'Tried Everything For Sleep?' content instead of the speed checklist (Dec 17 2026 copy brief). Other products keep the metafield-driven intro. {%- endcomment -%}
-{%- if product.handle == 'sleep-spray' -%}
-{%- render 'tried-everything', te_id: section.id -%}
+{%- comment -%} Sleep / Calm / D3+K2: this slot shows the 'Tried Everything' design (Sleep Dec 17, Calm + D3+K2 Dec 18 2026 copy briefs). Other products keep the metafield-driven intro. {%- endcomment -%}
+{%- if product.handle == 'sleep-spray' or product.handle == 'oral-stress-spray' or product.handle == 'vitamin-d3-k2-spray' -%}
+{%- render 'tried-everything', te_id: section.id, te_product: product -%}
 {%- else -%}
 {{ 'product-intro-v3.css' | asset_url | stylesheet_tag }}
 

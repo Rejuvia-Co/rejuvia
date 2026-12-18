@@ -4,18 +4,25 @@
 
 {% assign featured = product.metafields.custom.feature_products.value %}
 {% assign fp_limit = section.settings.product_limit | default: 3 %}
+{%- comment -%} Calm / D3+K2 PDPs: own supporting line (Dec 18 2026 copy brief). {%- endcomment -%}
+{%- assign fp_sub = section.settings.subheading -%}
+{%- if template.name == 'product' -%}
+  {%- if product.handle == 'oral-stress-spray' or product.handle == 'vitamin-d3-k2-spray' -%}
+    {%- assign fp_sub = 'Find a spray for your morning, your workday or bedtime.' -%}
+  {%- endif -%}
+{%- endif -%}
 
 {% if featured != blank %}
 <section class="fp-v2-section">
   <div class="fp-v2-container">
 
-    {% if section.settings.heading != blank or section.settings.subheading != blank %}
+    {% if section.settings.heading != blank or fp_sub != blank %}
       <div class="fp-v2-header">
         {% if section.settings.heading != blank %}
           <h2 class="fp-v2-heading">{{ section.settings.heading }}</h2>
         {% endif %}
-        {% if section.settings.subheading != blank %}
-          <div class="fp-v2-sub">{{ section.settings.subheading }}</div>
+        {% if fp_sub != blank %}
+          <div class="fp-v2-sub">{{ fp_sub }}</div>
         {% endif %}
       </div>
     {% endif %}

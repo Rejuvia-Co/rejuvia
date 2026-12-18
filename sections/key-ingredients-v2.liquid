@@ -10,6 +10,13 @@
   assign ki_heading = section.settings.heading | default: 'The key ingredients'
   assign ki_btn = section.settings.button_label
   assign ki_cta = section.settings.cta_text
+  # Calm / D3+K2 headings (Dec 18 2026 copy brief)
+  case product.handle
+    when 'oral-stress-spray'
+      assign ki_heading = 'What’s Inside Calm Spray?'
+    when 'vitamin-d3-k2-spray'
+      assign ki_heading = 'What Does Each Vitamin Do?'
+  endcase
   if product.handle == 'sleep-spray' and ingredients.size == 6
     assign ki_ss = true
     assign ki_heading = 'What’s in 8 Sprays?'

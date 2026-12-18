@@ -125,8 +125,19 @@
     {%- if section.settings.eyebrow != blank -%}
       <p class="pfaq-v2-eyebrow">{{ section.settings.eyebrow }}</p>
     {%- endif -%}
-    {%- if section.settings.heading != blank -%}
-      <h2 class="pfaq-v2-heading">{{ section.settings.heading }}</h2>
+    {%- liquid
+      assign pfaq_heading = section.settings.heading
+      if template.name == 'product'
+        case product.handle
+          when 'oral-stress-spray'
+            assign pfaq_heading = 'More About Calm Spray'
+          when 'vitamin-d3-k2-spray'
+            assign pfaq_heading = 'More About Vitamin D3 + K2'
+        endcase
+      endif
+    -%}
+    {%- if pfaq_heading != blank -%}
+      <h2 class="pfaq-v2-heading">{{ pfaq_heading }}</h2>
     {%- endif -%}
     {%- if section.settings.description != blank -%}
       <div class="pfaq-v2-sub">{{ section.settings.description }}</div>

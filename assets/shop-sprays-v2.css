@@ -1,4 +1,4 @@
-/* Shop The Sprays V2 — 4 product cards on the ingredients page */
+/* Shop The Sprays V2 — product cards on the ingredients page (column count = cards shown, via --ss-cols) */
 
 .shop-sprays-v2 {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -17,8 +17,11 @@
 /* Grid */
 .shop-sprays-v2__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--ss-cols, 4), minmax(0, 1fr));
   gap: 24px;
+  /* Keep cards at the 4-up size when fewer are shown, centred (3 cards = 948px) */
+  max-width: calc(var(--ss-cols, 4) * 300px + (var(--ss-cols, 4) - 1) * 24px);
+  margin: 0 auto;
 }
 
 /* Card */

@@ -29,6 +29,8 @@
 
     <div class="fp-v2-grid" data-fp-v2-grid>
       {% for item in featured limit: fp_limit %}
+        {%- comment -%} Lutein Spray discontinued Dec 22 2026: never show its card. {%- endcomment -%}
+        {% if item.handle == 'lutein' %}{% continue %}{% endif %}
         {% assign item_base_colour = item.metafields.custom.base_colour | default: '#672666' %}
         {% assign item_rating = item.metafields.okendo.summaryData.reviewAverageValue | default: 4.6 %}
         {% assign item_reviews = item.metafields.okendo.summaryData.reviewCount | default: 0 %}
@@ -110,6 +112,7 @@
 
     <div class="fp-v2-indicators" data-fp-v2-indicators>
       {% for item in featured limit: fp_limit %}
+        {% if item.handle == 'lutein' %}{% continue %}{% endif %}
         <div class="fp-v2-indicator{% if forloop.first %} is-active{% endif %}"></div>
       {% endfor %}
     </div>

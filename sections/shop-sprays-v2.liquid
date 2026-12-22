@@ -4,18 +4,30 @@
   assign star_fill = '#eac78b'
   assign star_empty = '#e3e0ee'
   assign product_blocks = section.blocks | where: 'type', 'product'
+  comment
+    Lutein Spray was discontinued (Dec 22 2026): its block is skipped wherever it is still set,
+    and the grid takes its column count from the cards that actually render.
+  endcomment
+  assign ss_count = 0
+  for block in product_blocks
+    if block.settings.product == blank or block.settings.product.handle == 'lutein'
+      continue
+    endif
+    assign ss_count = ss_count | plus: 1
+  endfor
 -%}
 
 <section
   class="shop-sprays-v2"
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id }}"{% endif %}
+  style="--ss-cols: {{ ss_count | at_least: 1 }};"
   data-shop-sprays>
   <div class="shop-sprays-v2__container">
 
     <div class="shop-sprays-v2__grid" data-shop-sprays-track>
       {%- for block in product_blocks -%}
         {%- assign product = block.settings.product -%}
-        {%- if product == blank -%}{%- continue -%}{%- endif -%}
+        {%- if product == blank or product.handle == 'lutein' -%}{%- continue -%}{%- endif -%}
 
         {%- liquid
           # ---- Price: lowest subscription (selling plan) price, strike the one-time ----
@@ -132,10 +144,10 @@
       {%- endfor -%}
     </div>
 
-    {%- if product_blocks.size > 1 -%}
+    {%- if ss_count > 1 -%}
       <div class="shop-sprays-v2__dots" data-shop-sprays-dots aria-hidden="true">
         {%- for block in product_blocks -%}
-          {%- if block.settings.product != blank -%}
+          {%- if block.settings.product != blank and block.settings.product.handle != 'lutein' -%}
             <button type="button" class="shop-sprays-v2__dot{% if forloop.first %} is-active{% endif %}" tabindex="-1"></button>
           {%- endif -%}
         {%- endfor -%}
@@ -217,8 +229,7 @@
       "blocks": [
         { "type": "product", "settings": { "description": "Fall asleep faster and wake feeling restored.", "badge_text": "Best Seller" } },
         { "type": "product", "settings": { "description": "Calm your mind during the day, sleep deeply at night." } },
-        { "type": "product", "settings": { "description": "Support immunity, bone strength, and heart health." } },
-        { "type": "product", "settings": { "description": "Protect eye tissues and filter blue light." } }
+        { "type": "product", "settings": { "description": "Support immunity, bone strength, and heart health." } }
       ]
     }
   ]

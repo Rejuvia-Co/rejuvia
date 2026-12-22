@@ -14,12 +14,12 @@
         assign currentProduct = product
     endif
     comment
-      Sleep, Calm, Lutein and D3+K2 on the product page (+ the homepage widget): new buy box
+      Sleep, Calm and D3+K2 on the product page (+ the homepage widget): new buy box
       (snippets/pdp-buybox) replaces the block loop. Other products, the story page and other
       templates keep the blocks.
     endcomment
     assign use_pbb = false
-    assign pbb_handles = 'sleep-spray,oral-stress-spray,lutein,vitamin-d3-k2-spray' | split: ','
+    assign pbb_handles = 'sleep-spray,oral-stress-spray,vitamin-d3-k2-spray' | split: ','
     if pbb_handles contains currentProduct.handle
         if template.name == 'product' or template.name == 'index'
             assign use_pbb = true

@@ -66,12 +66,40 @@
       .main-faq-new__heading,
       .collection-intro__title,
       .why-better-v2-heading,
+      .clean-formula-v2__title,
+      .abs-cmp-v2__title,
       .rj-rev__title
     ) {
       font-family: var(--rj-title-font-family, 'HelveticaNeueL', 'Helvetica Neue', Helvetica, Arial, sans-serif) !important;
       font-weight: var(--rj-title-weight, 600) !important;
       letter-spacing: var(--rj-title-letter-spacing, normal) !important;
     }
+    {%- if template.suffix == 'ingredients' -%}
+    /* Ingredients page: every section headline matches the hero headline
+       (.ing-hero__heading): 36px / 1.4 desktop, 26px at <=900px, #141414. */
+    body :is(
+      .key-ingredients-v2__title,
+      .clean-formula-v2__title,
+      .why-better-v2-heading,
+      .abs-cmp-v2__title,
+      .gs__title,
+      .pfaq-v2-heading
+    ) {
+      font-size: 36px !important;
+      line-height: 1.4 !important;
+      color: #141414 !important;
+    }
+    @media (max-width: 900px) {
+      body :is(
+        .key-ingredients-v2__title,
+        .clean-formula-v2__title,
+        .why-better-v2-heading,
+        .abs-cmp-v2__title,
+        .gs__title,
+        .pfaq-v2-heading
+      ) { font-size: 26px !important; }
+    }
+    {%- endif -%}
   </style>
 
   {%- unless template.suffix == 'bogo' or template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' or template.suffix == 'senior' -%}

@@ -45,10 +45,16 @@
 .fp-v2-sub em { font-style: normal; color: #672666; font-weight: 600; }
 
 /* Grid */
+/* Capped at 1024px on desktop so the cards (and their square images) are
+   ~15% smaller than at the full 1200px container; keeps the section from
+   running too tall. Mobile overrides this with the carousel below. */
 .fp-v2-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
 }
 
 /* Card */

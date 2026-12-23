@@ -485,7 +485,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
             {%- elsif tier_variant != blank and tier_variant.compare_at_price and tier_variant.compare_at_price > tier_variant.price -%}{{ tier_variant.compare_at_price | money_without_trailing_zeros }}{%- endif -%}
           {%- endcapture -%}
 
-          {%- comment -%} Tier box: the retired bogo-og design. SAVE $X = strikethrough minus live price; + FREE Shipping on boxes 2 and 3 (both clear the $59 threshold); per night = box price over 2N bottles x 30 nights. {%- endcomment -%}
+          {%- comment -%} Tier box: the retired bogo-og design. SAVE $X = strikethrough minus live price; + FREE Shipping only on boxes priced $59+ (the free-shipping threshold); per night = box price over 2N bottles x 30 nights. {%- endcomment -%}
           {%- assign tc = tier_compare | strip -%}
           {%- assign t_sp = tier_price | replace: '$','' | replace: ',','' | strip | plus: 0.0 -%}{%- assign t_sc = tc | replace: '$','' | replace: ',','' | strip | plus: 0.0 -%}
           {%- assign t_save = b.settings.savings_text -%}{%- assign t_su = t_save | upcase -%}
@@ -514,15 +514,15 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
                 {%- if t_save != blank -%}<span class="obs__save">{{ t_save }}</span>{%- endif -%}
               </span>
               {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}
-                {%- comment -%} B1G1: supply + per-bottle line (2 bottles a month's worth each), then free shipping on boxes 2 and 3. {%- endcomment -%}
+                {%- comment -%} B1G1: supply + per-bottle line (2 bottles a month's worth each), then free shipping on boxes priced $59+. {%- endcomment -%}
                 {%- assign t_bottles = t_pw[1] | plus: 0 | times: 2 -%}
                 {%- if t_bottles > 0 -%}
                   {%- assign t_per_bottle = t_sp | times: 100 | divided_by: t_bottles | round | money_without_trailing_zeros -%}
                   <span class="obs__b1-supply">{{ t_bottles }}-Month Supply · {{ t_per_bottle }}/Bottle</span>
                 {%- endif -%}
-                {%- if tier_n >= 2 -%}<span class="obs__ship">+ FREE Shipping</span>{%- endif -%}
+                {%- if t_sp >= 59 -%}<span class="obs__ship">+ FREE Shipping</span>{%- endif -%}
               {%- else -%}
-              {%- if tier_n >= 2 -%}<span class="obs__ship">+ FREE Shipping</span>{%- endif -%}
+              {%- if t_sp >= 59 -%}<span class="obs__ship">+ FREE Shipping</span>{%- endif -%}
               {%- if t_night != blank -%}<span class="obs__pernight">{{ t_night }}</span>{%- endif -%}
               {%- endif -%}
             </span>

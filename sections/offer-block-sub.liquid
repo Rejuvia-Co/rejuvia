@@ -482,7 +482,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
           <span class="obs__sp-save">Save {{ sp_compare | minus: sp_price | money_without_trailing_zeros }}</span>
           {%- endif -%}
         </div>
-        <div class="obs__sp-pill"><span>2 Sprays</span><span class="obs__sp-dot" aria-hidden="true"></span><span>{{ sp_price | divided_by: 2 | money_without_trailing_zeros }} Each</span><span class="obs__sp-dot" aria-hidden="true"></span><span>60 Nights</span></div>
+        <div class="obs__sp-pill"><span>2 Sprays</span><span class="obs__sp-dot" aria-hidden="true"></span><span>{{ sp_price | divided_by: 2 | money_without_trailing_zeros }} Each</span><span class="obs__sp-dot" aria-hidden="true"></span><span>30 Nights Per Spray</span></div>
         {%- endif -%}
         {%- if obs_subtitle != blank -%}<p class="obs__subtitle">{{ obs_subtitle }}</p>{%- endif -%}
       {%- elsif obs_subtitle != blank -%}<p class="obs__subtitle">{{ obs_subtitle }}</p>{%- endif -%}

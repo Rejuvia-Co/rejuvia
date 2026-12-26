@@ -192,6 +192,35 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
   .obs__b1-tiers .obs__b1-supply { font-size: 13.5px; }
 }
 
+/* ---- bogo-single template: one offer (Buy 1, Get 1 FREE), no bundle choice, plus the risk-free promise list from the Iceland founder video ---- */
+.obs__single-tiers .obs__tier { cursor: default; padding: 24px 26px; }
+.obs__single-tiers .obs__radio { display: none; }
+.obs__single-tiers .obs__bundle { width: 124px; }
+.obs__single-tiers .obs__tinfo { gap: 10px; }
+.obs__single-supply { font-size: 18px; font-weight: 600; color: #141414; line-height: 1.3; }
+.obs__promise { margin-top: 18px; border: 1.5px solid #e6dcea; border-radius: 13px; background: #fbf8fc; padding: 20px 22px 6px; text-align: left; }
+.obs__promise-title { font-size: 20px; font-weight: 800; color: #171512; margin: 0 0 14px; line-height: 1.2; }
+.obs__promise ul { list-style: none; margin: 0; padding: 0; }
+.obs__promise li { display: flex; gap: 14px; align-items: flex-start; padding: 0 0 14px; }
+.obs__promise li + li { border-top: 1px solid #eee4f1; padding-top: 14px; }
+.obs__promise-ico { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #f0e3f2; color: var(--obs-accent, #672666); display: inline-flex; align-items: center; justify-content: center; }
+.obs__promise-ico svg { width: 19px; height: 19px; display: block; }
+.obs__promise-txt { font-size: 16.5px; line-height: 1.45; color: #4a4550; }
+.obs__promise-txt strong { display: block; font-size: 17.5px; color: #171512; font-weight: 800; margin-bottom: 1px; }
+@media (max-width: 749px) {
+  .obs__single-tiers .obs__tier { gap: 16px; padding: 18px 16px; }
+  .obs__single-tiers .obs__bundle { width: 92px; }
+  .obs__single-supply { font-size: 16px; }
+  .obs__promise { padding: 16px 16px 4px; }
+  .obs__promise-title { font-size: 18px; margin-bottom: 12px; }
+  .obs__promise li { gap: 12px; padding-bottom: 12px; }
+  .obs__promise li + li { padding-top: 12px; }
+  .obs__promise-ico { width: 30px; height: 30px; }
+  .obs__promise-ico svg { width: 17px; height: 17px; }
+  .obs__promise-txt { font-size: 15.5px; }
+  .obs__promise-txt strong { font-size: 16.5px; }
+}
+
 /* ---- CTA (purple, with arrow) ---- */
 .obs__cta-wrap { margin-top: 18px; }
 /* Ships-by bar above Buy Now, spaced as on the senior page. */
@@ -389,11 +418,17 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
       {%- else -%}
         {%- assign obs_subtitle = 'For a limited time, claim our holiday BOGO free offer on our Sleep Spray today!' -%}
       {%- endif -%}
+      {%- comment -%} bogo-single template: one offer only (Buy 1, Get 1 FREE). Copy follows the Iceland founder video. {%- endcomment -%}
+      {%- assign obs_single = false -%}{%- if template.suffix == 'bogo-single' -%}{%- assign obs_single = true -%}{%- endif -%}
+      {%- if obs_single -%}
+        {%- assign obs_headline = 'Claim Your Buy 1, Get 1 FREE on Rejuvia Today' -%}
+        {%- assign obs_subtitle = "2 bottles for $30, just $15 each. It's a one-time purchase, never a subscription, and it's backed by our 90-day money-back guarantee." -%}
+      {%- endif -%}
       {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign obs_headline = 'Rejuvia Sleep Spray' -%}{%- endif -%}
       {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}<h2 class="obs__headline obs__b1-title">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray</h2>
       {%- elsif obs_headline != blank -%}<h2 class="obs__headline">{{ obs_headline }}</h2>{%- endif -%}
       {%- comment -%} Pre-select the middle box; page.bogo pre-selects the first box (Buy 1, Get 1 FREE). Done in code, not the settings, because Shopify reverts template JSON edits from git. {%- endcomment -%}
-      {%- assign pb_per_spray = false -%}{%- if template.suffix == 'bogo' or template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign pb_per_spray = true -%}{%- endif -%}
+      {%- assign pb_per_spray = false -%}{%- if template.suffix == 'bogo' or template.suffix == 'bogo-single' or template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign pb_per_spray = true -%}{%- endif -%}
       {%- assign ob_tier_count = 0 -%}{%- for b in section.blocks -%}{%- if b.type == 'tier' -%}{%- assign ob_tier_count = ob_tier_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
       {%- assign ob_default_tier = ob_tier_count | plus: 1 | divided_by: 2 -%}
       {%- if pb_per_spray -%}{%- assign ob_default_tier = 1 -%}{%- endif -%}
@@ -451,10 +486,11 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 
 
       {%- comment -%} Tier rows — each carries its own variant + Skio selling plan {%- endcomment -%}
-      <div class="obs__tiers{% if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' %} obs__b1-tiers{% endif %}" role="radiogroup" aria-label="Choose your bundle">
+      <div class="obs__tiers{% if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' %} obs__b1-tiers{% endif %}{% if obs_single %} obs__single-tiers{% endif %}" role="radiogroup" aria-label="Choose your bundle">
         {%- assign tier_n = 0 -%}
         {%- for b in section.blocks -%}{%- if b.type == 'tier' -%}
           {%- assign tier_n = tier_n | plus: 1 -%}
+          {%- if obs_single and tier_n > 1 -%}{%- continue -%}{%- endif -%}
           {%- assign tier_sel = false -%}
           {%- if tier_n == ob_default_tier -%}{%- assign tier_sel = true -%}{%- endif -%}
 
@@ -521,6 +557,10 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
                   <span class="obs__b1-supply">{{ t_bottles }}-Month Supply · {{ t_per_bottle }}/Bottle</span>
                 {%- endif -%}
                 {%- if t_sp >= 59 -%}<span class="obs__ship">+ FREE Shipping</span>{%- endif -%}
+              {%- elsif obs_single -%}
+                {%- assign t_bottles = t_pw[1] | plus: 0 | times: 2 -%}
+                {%- if t_bottles > 0 -%}{%- assign t_per_bottle = t_sp | times: 100 | divided_by: t_bottles | round | money_without_trailing_zeros -%}<span class="obs__single-supply">{{ t_bottles }} Bottles · Just {{ t_per_bottle }} Each</span>{%- endif -%}
+                {%- if t_night != blank -%}<span class="obs__pernight">{{ t_night }}</span>{%- endif -%}
               {%- else -%}
               {%- if t_sp >= 59 -%}<span class="obs__ship">+ FREE Shipping</span>{%- endif -%}
               {%- if t_night != blank -%}<span class="obs__pernight">{{ t_night }}</span>{%- endif -%}
@@ -530,11 +570,24 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
         {%- endif -%}{%- endfor -%}
       </div>
 
+      {%- if obs_single -%}
+      <div class="obs__promise">
+        <p class="obs__promise-title">Why it's risk-free to try:</p>
+        <ul>
+          <li><span class="obs__promise-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M3 3l18 18"/></svg></span><span class="obs__promise-txt"><strong>One-time purchase, not a subscription</strong>No auto-renewals, no surprise charges, nothing to cancel.</span></li>
+          <li><span class="obs__promise-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></span><span class="obs__promise-txt"><strong>90-day money-back guarantee</strong>If it doesn't work for you, get every penny back on your first order. No questions asked.</span></li>
+          <li><span class="obs__promise-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 17.5s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z"/></svg></span><span class="obs__promise-txt"><strong>A real family business</strong>Co-founded by RC and his mom, Kristen. Named to the Inc. 5000 list of America's fastest-growing companies.</span></li>
+          <li><span class="obs__promise-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span><span class="obs__promise-txt"><strong>Made in the USA</strong>Ships within 1 business day from Chicago or Las Vegas.</span></li>
+          <li><span class="obs__promise-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></span><span class="obs__promise-txt"><strong>Natural, clean and non-habit-forming</strong>13 natural ingredients and just 2mg of melatonin. 6–8 sprays under your tongue at bedtime.</span></li>
+        </ul>
+      </div>
+      {%- endif -%}
+
       <div class="obs__cta-wrap">
         {% render 'shipping-bar', extra_class: 'ship-bar--stack' %}
         <button type="button" class="obs__buy" data-obs-buy data-obs-discount="{{ obs_code }}">
           <span class="obs__spinner" aria-hidden="true"></span>
-          <span class="obs__buy-label">BUY NOW</span>
+          <span class="obs__buy-label">{% if obs_single %}CLAIM MY FREE BOTTLE{% else %}BUY NOW{% endif %}</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
 

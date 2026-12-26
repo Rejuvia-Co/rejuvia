@@ -319,6 +319,9 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 {%- comment -%} sc-bogo-v2 template (the B1G1 design for audience discount pages): the audience comes from the page URL, military or nurse if the handle says so, otherwise senior. {%- endcomment -%}
 {%- liquid
   assign aud = ''
+  if template.suffix == 'senior-single'
+    assign aud = 'senior'
+  endif
   if template.suffix == 'sc-bogo-v2'
     assign aud = 'senior'
     if page.handle contains 'military'
@@ -408,14 +411,18 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
         {%- assign obs_subtitle = 'For a limited time, claim our holiday BOGO free offer on our Sleep Spray today!' -%}
       {%- endif -%}
       {%- comment -%} bogo-single template: one offer only (Buy 1, Get 1 FREE). Copy follows the Iceland founder video. {%- endcomment -%}
-      {%- assign obs_single = false -%}{%- if template.suffix == 'bogo-single' -%}{%- assign obs_single = true -%}{%- endif -%}
-      {%- if obs_single -%}
+      {%- assign obs_single = false -%}{%- if template.suffix == 'bogo-single' or template.suffix == 'senior-single' -%}{%- assign obs_single = true -%}{%- endif -%}
+      {%- if template.suffix == 'senior-single' -%}
+        {%- comment -%} senior-single: the single-offer page for senior ads. SENIOR10 (extra 10%) is applied on the way to the cart, so the price row shows $27 / $13.50 each. {%- endcomment -%}
+        {%- assign obs_headline = 'Rejuvia Sleep Spray: Senior BOGO + 10% Off' -%}
+        {%- assign obs_subtitle = 'Seniors only: your extra 10% comes off automatically. Fall asleep faster, or get every penny back for 90 days.' -%}
+      {%- elsif obs_single -%}
         {%- assign obs_headline = 'Rejuvia Sleep Spray: Buy 1, Get 1 FREE' -%}
         {%- assign obs_subtitle = "This is your sign to try America's fastest-growing sleep spray, completely risk-free." -%}
       {%- endif -%}
       {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign obs_headline = 'Rejuvia Sleep Spray' -%}{%- endif -%}
       {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}<h2 class="obs__headline obs__b1-title">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray</h2>
-      {%- elsif obs_single -%}<h2 class="obs__headline">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray <span class="obs__sp-offer">Buy 1, Get 1 FREE</span></h2>
+      {%- elsif obs_single -%}<h2 class="obs__headline">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray <span class="obs__sp-offer">{% if aud == 'senior' %}Senior BOGO + 10% Off{% else %}Buy 1, Get 1 FREE{% endif %}</span></h2>
       {%- elsif obs_headline != blank -%}<h2 class="obs__headline">{{ obs_headline }}</h2>{%- endif -%}
       {%- comment -%} Pre-select the middle box; page.bogo pre-selects the first box (Buy 1, Get 1 FREE). Done in code, not the settings, because Shopify reverts template JSON edits from git. {%- endcomment -%}
       {%- assign pb_per_spray = false -%}{%- if template.suffix == 'bogo' or template.suffix == 'bogo-single' or template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign pb_per_spray = true -%}{%- endif -%}
@@ -474,6 +481,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
           {%- if b.settings.compare_price != blank -%}{%- assign sp_compare = b.settings.compare_price | remove: '$' | remove: ',' | times: 100 -%}{%- endif -%}
           {%- break -%}
         {%- endif -%}{%- endfor -%}
+        {%- if sp_price != blank and aud != '' -%}{%- assign sp_price = sp_price | times: 9 | divided_by: 10 -%}{%- endif -%}
         {%- if sp_price != blank -%}
         <div class="obs__sp-row">
           <span class="obs__sp-amt">{{ sp_price | money_without_trailing_zeros }}</span>
@@ -623,7 +631,10 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
       {%- elsif has_tabs -%}
         <div class="obs__tabs">
           {%- assign obs_why_lead = '' -%}{%- assign obs_faq_lead = '' -%}
-          {%- if page.handle == 'nightshift-bogo' -%}
+          {%- if template.suffix == 'senior-single' -%}
+            {%- assign obs_why_lead = '<p>No pills to swallow: just 6–8 sprays under your tongue.</p>' -%}
+            {%- capture obs_faq_lead -%}<p><strong>Is it really just $13.50 a bottle?</strong></p><p>Yes. Your extra 10% senior discount comes off automatically, so Buy 1, Get 1 FREE works out to $13.50 a bottle, about 45¢ a night. It's a one-time purchase, not a subscription.</p>{%- endcapture -%}
+          {%- elsif page.handle == 'nightshift-bogo' -%}
             {%- assign obs_why_lead = '<p>Your bedtime is when the sun comes up. The spray absorbs under your tongue, straight into your bloodstream, so most people fall asleep faster than with pills and gummies.</p>' -%}
             {%- capture obs_faq_lead -%}<p><strong>Will it leave me groggy for my next shift?</strong></p><p>No. Rejuvia uses 2mg of melatonin, not the 10–12mg in many gummies, so you wake up clear, not foggy on the drive in. Use 6–8 sprays under your tongue whenever you're ready to sleep, day or night.</p>{%- endcapture -%}
           {%- elsif page.handle == '3am-wake-up-bogo' -%}

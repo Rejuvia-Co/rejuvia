@@ -199,6 +199,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 .obs__sp-was { font-size: 24px; color: #a9a6ae; text-decoration: line-through; line-height: 1; }
 .obs__sp-save { font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--obs-accent, #672666); border-radius: 999px; padding: 7px 13px 6px; line-height: 1; }
 .obs__sp-pill { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 12px 0 0; padding: 9px 16px; border-radius: 999px; background: #f4ecf7; color: #4a1b49; font-size: 16px; font-weight: 700; line-height: 1.2; }
+.obs__sp-pill span { white-space: nowrap; }
 .obs__sp-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .55; }
 @media (max-width: 749px) {
   .obs__sp-row { margin-top: 10px; gap: 6px 10px; }
@@ -409,7 +410,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
       {%- assign obs_single = false -%}{%- if template.suffix == 'bogo-single' -%}{%- assign obs_single = true -%}{%- endif -%}
       {%- if obs_single -%}
         {%- assign obs_headline = 'Rejuvia Sleep Spray: Buy 1, Get 1 FREE' -%}
-        {%- assign obs_subtitle = "This is your sign to try America's fastest-growing sleep spray for just $15 a bottle. One-time purchase, no subscription, 90-day money-back guarantee." -%}
+        {%- assign obs_subtitle = "This is your sign to try America's fastest-growing sleep spray, completely risk-free." -%}
       {%- endif -%}
       {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign obs_headline = 'Rejuvia Sleep Spray' -%}{%- endif -%}
       {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}<h2 class="obs__headline obs__b1-title">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray</h2>
@@ -479,7 +480,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
           <span class="obs__sp-save">Save {{ sp_compare | minus: sp_price | money_without_trailing_zeros }}</span>
           {%- endif -%}
         </div>
-        <div class="obs__sp-pill"><span>2 Sprays Included</span><span class="obs__sp-dot" aria-hidden="true"></span><span>{{ sp_price | divided_by: 2 | money_without_trailing_zeros }} Each</span><span class="obs__sp-dot" aria-hidden="true"></span><span>60 Nights Total</span></div>
+        <div class="obs__sp-pill"><span>2 Sprays</span><span class="obs__sp-dot" aria-hidden="true"></span><span>{{ sp_price | divided_by: 2 | money_without_trailing_zeros }} Each</span><span class="obs__sp-dot" aria-hidden="true"></span><span>60 Nights</span></div>
         {%- endif -%}
         {%- if obs_subtitle != blank -%}<p class="obs__subtitle">{{ obs_subtitle }}</p>{%- endif -%}
       {%- elsif obs_subtitle != blank -%}<p class="obs__subtitle">{{ obs_subtitle }}</p>{%- endif -%}

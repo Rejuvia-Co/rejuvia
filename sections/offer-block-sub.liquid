@@ -200,6 +200,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
 .obs__sp-save { font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--obs-accent, #672666); border-radius: 999px; padding: 7px 13px 6px; line-height: 1; }
 .obs__sp-pill { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 12px 0 0; padding: 9px 16px; border-radius: 999px; background: #f4ecf7; color: #4a1b49; font-size: 16px; font-weight: 700; line-height: 1.2; }
 .obs__sp-pill span { white-space: nowrap; }
+.obs__sp-offer { display: block; color: var(--obs-accent, #672666); }
 .obs__sp-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .55; }
 @media (max-width: 749px) {
   .obs__sp-row { margin-top: 10px; gap: 6px 10px; }
@@ -414,6 +415,7 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
       {%- endif -%}
       {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign obs_headline = 'Rejuvia Sleep Spray' -%}{%- endif -%}
       {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}<h2 class="obs__headline obs__b1-title">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray</h2>
+      {%- elsif obs_single -%}<h2 class="obs__headline">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray <span class="obs__sp-offer">Buy 1, Get 1 FREE</span></h2>
       {%- elsif obs_headline != blank -%}<h2 class="obs__headline">{{ obs_headline }}</h2>{%- endif -%}
       {%- comment -%} Pre-select the middle box; page.bogo pre-selects the first box (Buy 1, Get 1 FREE). Done in code, not the settings, because Shopify reverts template JSON edits from git. {%- endcomment -%}
       {%- assign pb_per_spray = false -%}{%- if template.suffix == 'bogo' or template.suffix == 'bogo-single' or template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign pb_per_spray = true -%}{%- endif -%}

@@ -192,33 +192,20 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
   .obs__b1-tiers .obs__b1-supply { font-size: 13.5px; }
 }
 
-/* ---- bogo-single template: one offer (Buy 1, Get 1 FREE), no bundle choice, plus the risk-free promise list from the Iceland founder video ---- */
-.obs__single-tiers .obs__tier { cursor: default; padding: 24px 26px; }
-.obs__single-tiers .obs__radio { display: none; }
-.obs__single-tiers .obs__bundle { width: 124px; }
-.obs__single-tiers .obs__tinfo { gap: 10px; }
-.obs__single-supply { font-size: 18px; font-weight: 600; color: #141414; line-height: 1.3; }
-.obs__promise { margin-top: 18px; border: 1.5px solid #e6dcea; border-radius: 13px; background: #fbf8fc; padding: 20px 22px 6px; text-align: left; }
-.obs__promise-title { font-size: 20px; font-weight: 800; color: #171512; margin: 0 0 14px; line-height: 1.2; }
-.obs__promise ul { list-style: none; margin: 0; padding: 0; }
-.obs__promise li { display: flex; gap: 14px; align-items: flex-start; padding: 0 0 14px; }
-.obs__promise li + li { border-top: 1px solid #eee4f1; padding-top: 14px; }
-.obs__promise-ico { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #f0e3f2; color: var(--obs-accent, #672666); display: inline-flex; align-items: center; justify-content: center; }
-.obs__promise-ico svg { width: 19px; height: 19px; display: block; }
-.obs__promise-txt { font-size: 16.5px; line-height: 1.45; color: #4a4550; }
-.obs__promise-txt strong { display: block; font-size: 17.5px; color: #171512; font-weight: 800; margin-bottom: 1px; }
+/* ---- bogo-single template: one offer (Buy 1, Get 1 FREE). No bundle box: the price row and pill sit under the headline, and the hidden tier keeps Buy Now working. ---- */
+.obs__single-tiers { display: none; }
+.obs__sp-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; }
+.obs__sp-amt { font-size: 40px; font-weight: 800; color: #171512; line-height: 1; letter-spacing: -0.5px; }
+.obs__sp-was { font-size: 24px; color: #a9a6ae; text-decoration: line-through; line-height: 1; }
+.obs__sp-save { font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--obs-accent, #672666); border-radius: 999px; padding: 7px 13px 6px; line-height: 1; }
+.obs__sp-pill { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 12px 0 0; padding: 9px 16px; border-radius: 999px; background: #f4ecf7; color: #4a1b49; font-size: 16px; font-weight: 700; line-height: 1.2; }
+.obs__sp-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .55; }
 @media (max-width: 749px) {
-  .obs__single-tiers .obs__tier { gap: 16px; padding: 18px 16px; }
-  .obs__single-tiers .obs__bundle { width: 92px; }
-  .obs__single-supply { font-size: 16px; }
-  .obs__promise { padding: 16px 16px 4px; }
-  .obs__promise-title { font-size: 18px; margin-bottom: 12px; }
-  .obs__promise li { gap: 12px; padding-bottom: 12px; }
-  .obs__promise li + li { padding-top: 12px; }
-  .obs__promise-ico { width: 30px; height: 30px; }
-  .obs__promise-ico svg { width: 17px; height: 17px; }
-  .obs__promise-txt { font-size: 15.5px; }
-  .obs__promise-txt strong { font-size: 16.5px; }
+  .obs__sp-row { margin-top: 10px; gap: 6px 10px; }
+  .obs__sp-amt { font-size: 34px; }
+  .obs__sp-was { font-size: 20px; }
+  .obs__sp-save { font-size: 13px; padding: 6px 11px 5px; }
+  .obs__sp-pill { font-size: 14.5px; padding: 8px 13px; gap: 4px 8px; margin-top: 10px; }
 }
 
 /* ---- CTA (purple, with arrow) ---- */
@@ -473,6 +460,28 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
           <li>{{ obs_b1_check }}<span>13 natural ingredients in one easy spray</span></li>
           {%- endcase -%}
         </ul>
+      {%- elsif obs_single -%}
+        {%- comment -%} bogo-single: price row and pill from the first tier (live variant price; the block's compare-at wins when set). {%- endcomment -%}
+        {%- assign sp_price = blank -%}{%- assign sp_compare = blank -%}
+        {%- for b in section.blocks -%}{%- if b.type == 'tier' -%}
+          {%- assign sp_vid = b.settings.variant_id | strip -%}
+          {%- assign sp_prod = b.settings.product | default: section.settings.product -%}
+          {%- for v in sp_prod.variants -%}{%- assign sp_vstr = v.id | append: '' -%}{%- if sp_vstr == sp_vid -%}{%- assign sp_price = v.price -%}{%- if v.compare_at_price > v.price -%}{%- assign sp_compare = v.compare_at_price -%}{%- endif -%}{%- break -%}{%- endif -%}{%- endfor -%}
+          {%- if sp_price == blank and b.settings.price != blank -%}{%- assign sp_price = b.settings.price | remove: '$' | remove: ',' | times: 100 -%}{%- endif -%}
+          {%- if b.settings.compare_price != blank -%}{%- assign sp_compare = b.settings.compare_price | remove: '$' | remove: ',' | times: 100 -%}{%- endif -%}
+          {%- break -%}
+        {%- endif -%}{%- endfor -%}
+        {%- if sp_price != blank -%}
+        <div class="obs__sp-row">
+          <span class="obs__sp-amt">{{ sp_price | money_without_trailing_zeros }}</span>
+          {%- if sp_compare != blank and sp_compare > sp_price -%}
+          <span class="obs__sp-was">{{ sp_compare | money_without_trailing_zeros }}</span>
+          <span class="obs__sp-save">Save {{ sp_compare | minus: sp_price | money_without_trailing_zeros }}</span>
+          {%- endif -%}
+        </div>
+        <div class="obs__sp-pill"><span>2 Sprays Included</span><span class="obs__sp-dot" aria-hidden="true"></span><span>{{ sp_price | divided_by: 2 | money_without_trailing_zeros }} Each</span><span class="obs__sp-dot" aria-hidden="true"></span><span>60 Nights Total</span></div>
+        {%- endif -%}
+        {%- if obs_subtitle != blank -%}<p class="obs__subtitle">{{ obs_subtitle }}</p>{%- endif -%}
       {%- elsif obs_subtitle != blank -%}<p class="obs__subtitle">{{ obs_subtitle }}</p>{%- endif -%}
     </div>
 
@@ -569,19 +578,6 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
           </label>
         {%- endif -%}{%- endfor -%}
       </div>
-
-      {%- if obs_single -%}
-      <div class="obs__promise">
-        <p class="obs__promise-title">Why it's risk-free to try:</p>
-        <ul>
-          <li><span class="obs__promise-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M3 3l18 18"/></svg></span><span class="obs__promise-txt"><strong>One-time purchase, not a subscription</strong>No auto-renewals, no surprise charges, nothing to cancel.</span></li>
-          <li><span class="obs__promise-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></span><span class="obs__promise-txt"><strong>90-day money-back guarantee</strong>If it doesn't work for you, get every penny back on your first order. No questions asked.</span></li>
-          <li><span class="obs__promise-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 17.5s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z"/></svg></span><span class="obs__promise-txt"><strong>A real family business</strong>Co-founded by RC and his mom, Kristen. Named to the Inc. 5000 list of America's fastest-growing companies.</span></li>
-          <li><span class="obs__promise-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span><span class="obs__promise-txt"><strong>Made in the USA</strong>Ships within 1 business day from Chicago or Las Vegas.</span></li>
-          <li><span class="obs__promise-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></span><span class="obs__promise-txt"><strong>Natural, clean and non-habit-forming</strong>13 natural ingredients and just 2mg of melatonin. 6–8 sprays under your tongue at bedtime.</span></li>
-        </ul>
-      </div>
-      {%- endif -%}
 
       <div class="obs__cta-wrap">
         {% render 'shipping-bar', extra_class: 'ship-bar--stack' %}

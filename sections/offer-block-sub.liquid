@@ -421,8 +421,8 @@ body:has(#header.is-hidden) .obs-{{ section.id }} .obs__left-inner { top: 16px; 
       {%- comment -%} bogo-single template: one offer only (Buy 1, Get 1 FREE). Copy follows the Iceland founder video. {%- endcomment -%}
       {%- assign obs_single = false -%}{%- if template.suffix == 'bogo-single' -%}{%- assign obs_single = true -%}{%- endif -%}
       {%- if obs_single -%}
-        {%- assign obs_headline = 'Claim Your Buy 1, Get 1 FREE on Rejuvia Today' -%}
-        {%- assign obs_subtitle = "2 bottles for $30, just $15 each. It's a one-time purchase, never a subscription, and it's backed by our 90-day money-back guarantee." -%}
+        {%- assign obs_headline = 'Rejuvia Sleep Spray: Buy 1, Get 1 FREE' -%}
+        {%- assign obs_subtitle = "This is your sign to try America's fastest-growing sleep spray for just $15 a bottle. One-time purchase, no subscription, 90-day money-back guarantee." -%}
       {%- endif -%}
       {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}{%- assign obs_headline = 'Rejuvia Sleep Spray' -%}{%- endif -%}
       {%- if template.suffix == 'b1g1' or template.suffix == 'sc-bogo-v2' -%}<h2 class="obs__headline obs__b1-title">Rejuvia<sup class="obs__tm">™</sup> Sleep Spray</h2>
